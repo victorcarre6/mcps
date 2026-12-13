@@ -1,0 +1,22 @@
+# Environnement de test du monorepo (make test, make tnr) — verrouillé par uv.lock.
+# Dépendances = chiron/requirements.txt (image Docker), recopiées ici pour être figées.
+# Règles :
+# - pas un paquet installable (tool.uv.package = false) ;
+# - toute modification de chiron/requirements.txt se reporte ici, puis `uv lock`.
+
+[project]
+name = "mcps-tests"
+version = "0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastmcp>=3,<4",
+    "psycopg[binary]>=3.1",
+    "psycopg-pool>=3.2",
+    "pgvector>=0.3",
+    "ollama>=0.3",
+    "llama-index-core>=0.11",
+    "llama-index-embeddings-ollama>=0.3",
+]
+
+[tool.uv]
+package = false
