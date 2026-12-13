@@ -1,0 +1,69 @@
+# chiron — base de connaissances de cours (pgvector). 3 services :
+#   chiron-db     : Postgres + pgvector (schema.sql injecté au 1er init)
+#   chiron-mcp    : serveur MCP HTTP :8782 (read-only)
+#   chiron-ingest : ingestion one-shot du corpus (profil `ingest`, NAS :ro)
+#
+# Déploiement Mcphost :
+#   docker compose up -d --build                          # db + mcp
+#   docker compose --profile ingest run --rm chiron-ingest  # (ré)indexation
+services:
+  chiron-db:
+    image: pgvector/pgvector:pg17
+    container_name: chiron-db
+    environment:
+      POSTGRES_DB: ${PG_DB:-chiron}
+      POSTGRES_USER: ${PG_USER:-chiron}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-chiron}
+    volumes:
+      - chiron-pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro
+    ports:
+      - "${PG_PORT:-5433}:5432"          # exposé pour l'ingestion / psql d'entraînement
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-chiron} -d ${PG_DB:-chiron}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  chiron-mcp:
+    build: .
+    container_name: chiron
+    depends_on:
+      chiron-db:
+        condition: service_healthy
+    environment:
+      PG_HOST: chiron-db
+      PG_PORT: 5432
+      PG_DB: ${PG_DB:-chiron}
+      PG_USER: ${PG_USER:-chiron}
+      PG_PASSWORD: ${PG_PASSWORD:-chiron}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://gpuhost:11434}
+      EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text-v2-moe}
+      CHIRON_PORT: 8782
+    ports:
+      - "8782:8782"
+    restart: unless-stopped
+
+  chiron-ingest:
+    build: .
+    profiles: ["ingest"]
+    depends_on:
+      chiron-db:
+        condition: service_healthy
+    environment:
+      PG_HOST: chiron-db
+      PG_PORT: 5432
+      PG_DB: ${PG_DB:-chiron}
+      PG_USER: ${PG_USER:-chiron}
+      PG_PASSWORD: ${PG_PASSWORD:-chiron}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://gpuhost:11434}
+      EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text-v2-moe}
+      SOURCE_PATH: /data/cours
+    volumes:
+      - ${CHIRON_SOURCE_DIR:-/srv/nas/Chiron/cards/cours}:/data/cours:ro
+    command: ["python", "ingest.py"]
+    restart: "no"
+
+volumes:
+  chiron-pgdata:

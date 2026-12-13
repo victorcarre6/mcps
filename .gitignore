@@ -1,0 +1,13 @@
+# Secrets et valeurs propres à une machine
+.env
+*.local.*
+!*.local.*.example
+
+# Environnements et caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Bruit OS
+.DS_Store
