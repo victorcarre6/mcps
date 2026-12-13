@@ -1,0 +1,24 @@
+{
+ "cases_sha256": "5319a6b4edb53d9d61a54206c5c4491ce8ef81502eaff86054734c973bbbe786",
+ "sample_sha256": "751da65c85eaef421e5616c7d5ae9f9e34c9d6f620f1f324defe3ca96a7c01fa",
+ "full": {
+  "chunks_v1": 1.5333333333333334,
+  "chunks_v2": 1.0,
+  "hits_defaut": 1.5,
+  "score_top1": 0.491969925,
+  "fenetre": 1.3111111111111111,
+  "identique": 100.0,
+  "global_identique": 100.0,
+  "healthz_down_503": 100.0
+ },
+ "sample": {
+  "chunks_v1": 1.2666666666666666,
+  "chunks_v2": 0.8666666666666667,
+  "hits_defaut": 1.2666666666666666,
+  "score_top1": 0.4822271111111111,
+  "fenetre": 1.1333333333333333,
+  "identique": 100.0,
+  "global_identique": 100.0,
+  "healthz_down_503": 100.0
+ }
+}
