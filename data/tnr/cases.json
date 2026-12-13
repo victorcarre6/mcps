@@ -1,0 +1,805 @@
+{
+ "seed": 1312,
+ "units": [
+  {
+   "id": "u01",
+   "doc_path": "u01-rinlolozor.md",
+   "format": "md",
+   "taille": "vide",
+   "imbrique": false,
+   "text": "",
+   "text_v2": "",
+   "queries": [
+    "téfatégu tégulomu"
+   ]
+  },
+  {
+   "id": "u02",
+   "doc_path": "module-téni/partie-3/u02-nitévabro.md",
+   "format": "md",
+   "taille": "vide",
+   "imbrique": true,
+   "text": "",
+   "text_v2": "",
+   "queries": [
+    "selvatéfa fadré"
+   ]
+  },
+  {
+   "id": "u03",
+   "doc_path": "u03-faquifamu.md",
+   "format": "md",
+   "taille": "vide",
+   "imbrique": false,
+   "text": "\n",
+   "text_v2": "\n",
+   "queries": [
+    "gutévagu selzorsel"
+   ]
+  },
+  {
+   "id": "u04",
+   "doc_path": "module-mupla/partie-3/u04-brodrélorin.md",
+   "format": "md",
+   "taille": "vide",
+   "imbrique": true,
+   "text": "\n",
+   "text_v2": "\n",
+   "queries": [
+    "gugu lotelmubro"
+   ]
+  },
+  {
+   "id": "u05",
+   "doc_path": "u05-telmutel.md",
+   "format": "md",
+   "taille": "vide",
+   "imbrique": false,
+   "text": "   \n\n  ",
+   "text_v2": "   \n\n  ",
+   "queries": [
+    "vanikofa selguko"
+   ]
+  },
+  {
+   "id": "u06",
+   "doc_path": "module-kopla/partie-1/u06-rinteldrélo.md",
+   "format": "md",
+   "taille": "vide",
+   "imbrique": true,
+   "text": "   \n\n  ",
+   "text_v2": "   \n\n  ",
+   "queries": [
+    "gubro zorfatel"
+   ]
+  },
+  {
+   "id": "u07",
+   "doc_path": "u07-drélobro.md",
+   "format": "md",
+   "taille": "vide",
+   "imbrique": false,
+   "text": "\n",
+   "text_v2": "\n",
+   "queries": [
+    "quiselzortel kova"
+   ]
+  },
+  {
+   "id": "u08",
+   "doc_path": "module-drégu/partie-1/u08-drétéfatel.md",
+   "format": "md",
+   "taille": "vide",
+   "imbrique": true,
+   "text": "   \n\n  ",
+   "text_v2": "   \n\n  ",
+   "queries": [
+    "mutéquini gutelselni"
+   ]
+  },
+  {
+   "id": "u09",
+   "doc_path": "u09-broselzor.md",
+   "format": "md",
+   "taille": "vide",
+   "imbrique": false,
+   "text": "\n",
+   "text_v2": "\n",
+   "queries": [
+    "quifava tellozor"
+   ]
+  },
+  {
+   "id": "u10",
+   "doc_path": "module-koko/partie-2/u10-guguté.md",
+   "format": "md",
+   "taille": "vide",
+   "imbrique": true,
+   "text": "",
+   "text_v2": "",
+   "queries": [
+    "quisel munilo"
+   ]
+  },
+  {
+   "id": "u11",
+   "doc_path": "u11-plamurinpla.md",
+   "format": "md",
+   "taille": "court",
+   "imbrique": false,
+   "text": "# Cours de loteldré\n\n## Lokodré et plarin\n\nLe lokodré stabilise le plarin au voisinage du seuil, selon la règle de téguté. Le brorinnidré absorbe le plarin au voisinage du seuil, selon la règle de komu. Le quiloté stabilise le brorinnidré sans perte notable, selon la règle de rintételva.\n",
+   "text_v2": "# Cours de loteldré\n\n## Lokodré et plarin\n\nLe lokodré stabilise le plarin au voisinage du seuil, selon la règle de téguté.\n",
+   "queries": [
+    "voisinage le seuil, au"
+   ]
+  },
+  {
+   "id": "u12",
+   "doc_path": "module-teltel/partie-2/u12-gutelmuko.md",
+   "format": "md",
+   "taille": "court",
+   "imbrique": true,
+   "text": "# Cours de zorvakogu\n\n## Mulo et loplatésel\n\nLe mulo transforme le selva au voisinage du seuil, selon la règle de quiselko. Le mulo transforme le zorplatelva en régime lent, selon la règle de telplanisel.\n",
+   "text_v2": "# Cours de zorvakogu\n\n## Mulo et loplatésel\n\nLe mulo transforme le selva au voisinage du seuil, selon la règle de quiselko.\n",
+   "queries": [
+    "de la le quiselko"
+   ]
+  },
+  {
+   "id": "u13",
+   "doc_path": "u13-nidré.md",
+   "format": "md",
+   "taille": "court",
+   "imbrique": false,
+   "text": "# Cours de plarinfabro\n\n## Rinni et valo\n\nLe valo compense le logu sans perte notable, selon la règle de kovarin. Le brorinzorsel module le telgugugu au voisinage du seuil, selon la règle de kotéfa.\n",
+   "text_v2": "# Cours de plarinfabro\n\n## Rinni et valo\n\nLe valo compense le logu sans perte notable, selon la règle de kovarin.\n",
+   "queries": [
+    "règle voisinage kotéfa le"
+   ]
+  },
+  {
+   "id": "u14",
+   "doc_path": "module-favatelgu/partie-3/u14-selsel.md",
+   "format": "md",
+   "taille": "court",
+   "imbrique": true,
+   "text": "# Cours de loté\n\n## Brorintel et muté\n\nLe brorintel compense le losel en régime lent, selon la règle de brorinrinté. Le losel dissout le muté au voisinage du seuil, selon la règle de mulogu.\n",
+   "text_v2": "# Cours de loté\n\n## Brorintel et muté\n\nLe brorintel compense le losel en régime lent, selon la règle de brorinrinté.\n",
+   "queries": [
+    "losel du selon muté"
+   ]
+  },
+  {
+   "id": "u15",
+   "doc_path": "u15-drégurin.md",
+   "format": "md",
+   "taille": "court",
+   "imbrique": false,
+   "text": "# Cours de vanidrégu\n\n## Rinquiqui et kotelzor\n\nLe gutébrosel réfléchit le nitelsel en régime lent, selon la règle de favabrodré. Le gutébrosel stabilise le nitelsel sous contrainte, selon la règle de quikogupla. Le farin dissout le gutébrosel sans perte notable, selon la règle de niqui. Le kotelzor compense le nitelsel sous contrainte, selon la règle de gukorin.\n",
+   "text_v2": "# Cours de vanidrégu\n\n## Rinquiqui et kotelzor\n\nLe gutébrosel réfléchit le nitelsel en régime lent, selon la règle de favabrodré. Le gutébrosel stabilise le nitelsel sous contrainte, selon la règle de quikogupla.\n",
+   "queries": [
+    "régime nitelsel favabrodré lent,"
+   ]
+  },
+  {
+   "id": "u16",
+   "doc_path": "module-loni/partie-1/u16-selselquilo.md",
+   "format": "md",
+   "taille": "court",
+   "imbrique": true,
+   "text": "# Cours de teldrétému\n\n## Farin et selsel\n\nLe platello transforme le farin sous contrainte, selon la règle de lodrétel. Le farin transforme le vafa par paliers, selon la règle de zorvaselrin. Le farin compense le platello sous contrainte, selon la règle de koplarin. Le selsel réfléchit le farin au voisinage du seuil, selon la règle de kokopla.\n",
+   "text_v2": "# Cours de teldrétému\n\n## Farin et selsel\n\nLe platello transforme le farin sous contrainte, selon la règle de lodrétel. Le farin transforme le vafa par paliers, selon la règle de zorvaselrin.\n",
+   "queries": [
+    "transforme farin la Le"
+   ]
+  },
+  {
+   "id": "u17",
+   "doc_path": "u17-gurinmuva.md",
+   "format": "md",
+   "taille": "court",
+   "imbrique": false,
+   "text": "# Cours de telselgu\n\n## Brovalo et zordrému\n\nLe zordrému stabilise le brobro par paliers, selon la règle de falolotel. Le brovalo stabilise le brobro sans perte notable, selon la règle de rinrinfazor.\n",
+   "text_v2": "# Cours de telselgu\n\n## Brovalo et zordrému\n\nLe zordrému stabilise le brobro par paliers, selon la règle de falolotel.\n",
+   "queries": [
+    "perte brobro règle la"
+   ]
+  },
+  {
+   "id": "u18",
+   "doc_path": "module-quifa/partie-1/u18-fakogu.md",
+   "format": "md",
+   "taille": "court",
+   "imbrique": true,
+   "text": "# Cours de telténipla\n\n## Sellotelzor et tellotéqui\n\nLe sellotelzor absorbe le fabrova par paliers, selon la règle de sellozor. Le fabrova dissout le plakokodré par paliers, selon la règle de zorkorin. Le fabrova réfléchit le plakokodré sans perte notable, selon la règle de quiteldré.\n",
+   "text_v2": "# Cours de telténipla\n\n## Sellotelzor et tellotéqui\n\nLe sellotelzor absorbe le fabrova par paliers, selon la règle de sellozor.\n",
+   "queries": [
+    "selon quiteldré notable, de"
+   ]
+  },
+  {
+   "id": "u19",
+   "doc_path": "u19-faqui.md",
+   "format": "md",
+   "taille": "court",
+   "imbrique": false,
+   "text": "# Cours de selbrobro\n\n## Quini et rinva\n\nLe quini dissout le tézorsel en régime lent, selon la règle de rinplaquirin. Le rinva compense le gumubrorin sans perte notable, selon la règle de téniringu.\n",
+   "text_v2": "# Cours de selbrobro\n\n## Quini et rinva\n\nLe quini dissout le tézorsel en régime lent, selon la règle de rinplaquirin.\n",
+   "queries": [
+    "Le selon notable, le"
+   ]
+  },
+  {
+   "id": "u20",
+   "doc_path": "module-nimufa/partie-3/u20-zorqui.md",
+   "format": "md",
+   "taille": "court",
+   "imbrique": true,
+   "text": "# Cours de guni\n\n## Brobro et guquini\n\nLe guquini stabilise le brobro sans perte notable, selon la règle de kogu. Le brobro stabilise le telguko par paliers, selon la règle de tétel. Le téqui transforme le muqui par paliers, selon la règle de fafa. Le brobro dissout le telguko en régime lent, selon la règle de zorquité.\n",
+   "text_v2": "# Cours de guni\n\n## Brobro et guquini\n\nLe guquini stabilise le brobro sans perte notable, selon la règle de kogu. Le brobro stabilise le telguko par paliers, selon la règle de tétel.\n",
+   "queries": [
+    "Le transforme paliers, le"
+   ]
+  },
+  {
+   "id": "u21",
+   "doc_path": "u21-quibrogu.md",
+   "format": "md",
+   "taille": "long",
+   "imbrique": false,
+   "text": "# Cours de vakotétel\n\n## Teltelko et télo\n\nLe vamuva absorbe le mubrosel en régime lent, selon la règle de gudrételko. Le mubrosel module le drérin en régime lent, selon la règle de drégulofa. Le télo compense le teltelko sans perte notable, selon la règle de tébrofazor. Le vamuva réfléchit le teltelko au voisinage du seuil, selon la règle de fadré. Le teltelko compense le vamuva au voisinage du seuil, selon la règle de loquitédré. Le vamuva précède le drérin en régime lent, selon la règle de téni. Le télo compense le teltelko sous contrainte, selon la règle de komulogu. Le teltelko transforme le mubrosel en régime lent, selon la règle de guvafa.\n\n## Vaqui et zorpladré\n\nLe vaqui précède le telmu par paliers, selon la règle de rinrinkodré. Le fakodréni module le mudré en régime lent, selon la règle de quirinfako. Le zorpladré réfléchit le vaqui sous contrainte, selon la règle de selvavaté. Le zorpladré dissout le telmu au voisinage du seuil, selon la règle de broqui. Le mudré précède le telmu par paliers, selon la règle de lobrorindré. Le telmu dissout le vaqui au voisinage du seuil, selon la règle de loko. Le telmu compense le mudré par paliers, selon la règle de rintelva. Le fakodréni compense le telmu sous contrainte, selon la règle de telfamu. Le mudré module le zorpladré sans perte notable, selon la règle de telgu.\n\n## Brotébro et faté\n\nLe brotébro stabilise le telté sans perte notable, selon la règle de quimu. Le faté transforme le telté sous contrainte, selon la règle de nizorgu. Le brotébro absorbe le gupla sans perte notable, selon la règle de ténidré. Le telté compense le sellokobro sous contrainte, selon la règle de kobroqui. Le gupla transforme le faté sans perte notable, selon la règle de gudréténi. Le brotébro transforme le faté sans perte notable, selon la règle de tételdrétel. Le gupla précède le brotébro au voisinage du seuil, selon la règle de platé. Le faté absorbe le gupla sous contrainte, selon la règle de plakozorrin. Le sellokobro réfléchit le brotébro sans perte notable, selon la règle de vabroko.\n",
+   "text_v2": "# Cours de vakotétel\n\n## Teltelko et télo\n\nLe vamuva absorbe le mubrosel en régime lent, selon la règle de gudrételko. Le mubrosel module le drérin en régime lent, selon la règle de drégulofa. Le télo compense le teltelko sans perte notable, selon la règle de tébrofazor. Le vamuva réfléchit le teltelko au voisinage du seuil, selon la règle de fadré.\n",
+   "queries": [
+    "sellokobro selon le brotébro"
+   ]
+  },
+  {
+   "id": "u22",
+   "doc_path": "module-vaqui/partie-1/u22-favamu.md",
+   "format": "md",
+   "taille": "long",
+   "imbrique": true,
+   "text": "# Cours de brova\n\n## Lorinrin et valotému\n\nLe loguqui transforme le lorinrin en régime lent, selon la règle de fava. Le loguqui stabilise le lorinrin au voisinage du seuil, selon la règle de telnipla. Le valotému absorbe le lorinrin sous contrainte, selon la règle de telgusel. Le valotému transforme le gutelgudré sous contrainte, selon la règle de kova. Le valotému module le loguqui sous contrainte, selon la règle de quivamudré. Le lorinrin module le valotému au voisinage du seuil, selon la règle de plava. Le gutelgudré transforme le valotému au voisinage du seuil, selon la règle de dréfatello. Le muringu stabilise le gutelgudré au voisinage du seuil, selon la règle de rindré. Le muringu module le gutelgudré sous contrainte, selon la règle de nidrételbro. Le gutelgudré précède le loguqui au voisinage du seuil, selon la règle de plavabro.\n\n## Telbro et kogulo\n\nLe rinvamufa stabilise le kogulo par paliers, selon la règle de selté. Le selkoko précède le kogulo au voisinage du seuil, selon la règle de mutézorsel. Le selkoko module le quiplaté au voisinage du seuil, selon la règle de zorbro. Le rinvamufa dissout le kogulo au voisinage du seuil, selon la règle de selvasel. Le rinvamufa stabilise le quiplaté en régime lent, selon la règle de drélo. Le selkoko réfléchit le telbro sous contrainte, selon la règle de drékotébro. Le rinvamufa absorbe le selkoko au voisinage du seuil, selon la règle de brolovako. Le selkoko réfléchit le rinvamufa au voisinage du seuil, selon la règle de brotello. Le kogulo compense le telbro au voisinage du seuil, selon la règle de bropladré.\n\n## Zorselqui et kotelgu\n\nLe kotelgu absorbe le selrinrinmu par paliers, selon la règle de fazor. Le fakova absorbe le zorselqui sans perte notable, selon la règle de muzorsel. Le selrinrinmu transforme le quivanizor sous contrainte, selon la règle de muko. Le selrinrinmu absorbe le zorselqui en régime lent, selon la règle de vazor. Le quivanizor absorbe le kotelgu sous contrainte, selon la règle de quibro. Le zorselqui absorbe le quivanizor en régime lent, selon la règle de tékogupla. Le fakova transforme le zorselqui en régime lent, selon la règle de plalo. Le quivanizor précède le zorselqui sans perte notable, selon la règle de téplamuko.\n",
+   "text_v2": "# Cours de brova\n\n## Lorinrin et valotému\n\nLe loguqui transforme le lorinrin en régime lent, selon la règle de fava. Le loguqui stabilise le lorinrin au voisinage du seuil, selon la règle de telnipla. Le valotému absorbe le lorinrin sous contrainte, selon la règle de telgusel. Le valotému transforme le gutelgudré sous contrainte, selon la règle de kova. Le valotému module le loguqui sous contrainte, selon la règle de quivamudré.\n",
+   "queries": [
+    "la Le notable, fakova"
+   ]
+  },
+  {
+   "id": "u23",
+   "doc_path": "u23-drému.md",
+   "format": "md",
+   "taille": "long",
+   "imbrique": false,
+   "text": "# Cours de faqui\n\n## Lodréva et favafasel\n\nLe kobro transforme le térinmusel au voisinage du seuil, selon la règle de brobrosel. Le térinmusel stabilise le lodréva sans perte notable, selon la règle de lotel. Le lodréva transforme le térinmusel sans perte notable, selon la règle de fakotelfa. Le kobro compense le favafasel au voisinage du seuil, selon la règle de nifapla. Le térinmusel stabilise le favafasel au voisinage du seuil, selon la règle de zorzorté. Le guva réfléchit le favafasel sans perte notable, selon la règle de rinselmuté. Le kobro précède le guva au voisinage du seuil, selon la règle de selguzormu. Le kobro dissout le térinmusel par paliers, selon la règle de koplakoko. Le térinmusel transforme le favafasel par paliers, selon la règle de platékoté. Le lodréva absorbe le favafasel au voisinage du seuil, selon la règle de vaquikodré.\n\n## Telgubro et kozor\n\nLe telgubro absorbe le drézorfa sans perte notable, selon la règle de bronilo. Le telgubro dissout le kozor au voisinage du seuil, selon la règle de tésel. Le telgubro compense le drézorfa sans perte notable, selon la règle de plazor. Le kozor réfléchit le telgubro en régime lent, selon la règle de gutelni. Le kozor transforme le telgubro sans perte notable, selon la règle de gudrénigu. Le vaselnirin stabilise le telgubro en régime lent, selon la règle de rindré.\n\n## Drélofava et favatel\n\nLe drélofava compense le quisel sans perte notable, selon la règle de selko. Le favatel stabilise le guguquirin au voisinage du seuil, selon la règle de drétésel. Le drélofava absorbe le quisel sans perte notable, selon la règle de muzorrin. Le drélofava compense le favatel au voisinage du seuil, selon la règle de farinfa. Le drélofava stabilise le guguquirin en régime lent, selon la règle de vadréko. Le drélofava compense le guguquirin sous contrainte, selon la règle de quisel. Le vaté absorbe le favatel au voisinage du seuil, selon la règle de téquité. Le drélofava module le guguquirin par paliers, selon la règle de quiva. Le drélofava dissout le quisel sans perte notable, selon la règle de guva.\n\n## Loté et musel\n\nLe plaplasello module le rinfamusel sous contrainte, selon la règle de nifarin. Le quidrétel absorbe le plaplasello au voisinage du seuil, selon la règle de vamu. Le plaplasello réfléchit le musel sous contrainte, selon la règle de fani. Le musel dissout le loté sous contrainte, selon la règle de seltelfaqui. Le loté réfléchit le plaplasello sans perte notable, selon la règle de mulo. Le loté stabilise le plaplasello par paliers, selon la règle de teltelselmu. Le loté compense le rinfamusel en régime lent, selon la règle de nizortégu.\n",
+   "text_v2": "# Cours de faqui\n\n## Lodréva et favafasel\n\nLe kobro transforme le térinmusel au voisinage du seuil, selon la règle de brobrosel. Le térinmusel stabilise le lodréva sans perte notable, selon la règle de lotel. Le lodréva transforme le térinmusel sans perte notable, selon la règle de fakotelfa. Le kobro compense le favafasel au voisinage du seuil, selon la règle de nifapla. Le térinmusel stabilise le favafasel au voisinage du seuil, selon la règle de zorzorté.\n",
+   "queries": [
+    "telgubro perte drézorfa selon"
+   ]
+  },
+  {
+   "id": "u24",
+   "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
+   "format": "md",
+   "taille": "long",
+   "imbrique": true,
+   "text": "# Cours de nisel\n\n## Quiqui et telmuni\n\nLe lorinselva précède le telmuni sans perte notable, selon la règle de plasel. Le telmuni absorbe le quiqui en régime lent, selon la règle de niva. Le lorinselva compense le quikobro au voisinage du seuil, selon la règle de vani. Le lorinselva module le telmuni sans perte notable, selon la règle de seltéfadré. Le lorinselva stabilise le telmuni par paliers, selon la règle de plaplamuni. Le telmuni compense le muqui par paliers, selon la règle de telbrofa. Le telmuni dissout le lorinselva par paliers, selon la règle de koplaloni. Le muqui compense le quikobro sous contrainte, selon la règle de teldré. Le telmuni dissout le quiqui au voisinage du seuil, selon la règle de rintelni. Le telmuni réfléchit le muqui au voisinage du seuil, selon la règle de guqui.\n\n## Plaguva et ténizorgu\n\nLe muquibrodré dissout le ténizorgu en régime lent, selon la règle de selbrozorlo. Le ténizorgu dissout le plaguva sous contrainte, selon la règle de zorfa. Le loguzorté stabilise le ténizorgu au voisinage du seuil, selon la règle de lozor. Le murin stabilise le muquibrodré sous contrainte, selon la règle de telplasel. Le ténizorgu absorbe le loguzorté au voisinage du seuil, selon la règle de gubrozor. Le muquibrodré stabilise le murin en régime lent, selon la règle de vatérinbro. Le murin réfléchit le plaguva par paliers, selon la règle de drénimu.\n\n## Vakokosel et nidréselrin\n\nLe vakokosel compense le nidréselrin sous contrainte, selon la règle de téquivagu. Le lobro absorbe le vakokosel en régime lent, selon la règle de fagurinzor. Le quirin module le lobro sous contrainte, selon la règle de murinrin. Le nidrérinfa module le lobro en régime lent, selon la règle de brolo. Le vakokosel stabilise le nidréselrin sans perte notable, selon la règle de dréva. Le nidrérinfa compense le vakokosel par paliers, selon la règle de telva. Le nidréselrin précède le vakokosel sous contrainte, selon la règle de nivarinbro. Le quirin compense le vakokosel en régime lent, selon la règle de fagudré. Le nidrérinfa compense le vakokosel en régime lent, selon la règle de guvasel.\n\n## Zorni et fako\n\nLe lorin réfléchit le zorzorloté par paliers, selon la règle de seltel. Le varinsel réfléchit le zorni en régime lent, selon la règle de selsel. Le zorni compense le zorzorloté en régime lent, selon la règle de kotelqui. Le fako réfléchit le zorni en régime lent, selon la règle de kodréqui. Le varinsel absorbe le fako sans perte notable, selon la règle de selfatému. Le zorni absorbe le zorzorloté en régime lent, selon la règle de quitétel. Le zorni transforme le zorzorloté au voisinage du seuil, selon la règle de telkoko. Le lorin dissout le zorni en régime lent, selon la règle de gutétéqui. Le varinsel module le zorni par paliers, selon la règle de rinqui.\n\n## Rinsel et nivamupla\n\nLe vafavarin transforme le nizortelpla au voisinage du seuil, selon la règle de broqui. Le rinsel module le vafavarin en régime lent, selon la règle de vafalopla. Le vafavarin transforme le dréquidrému au voisinage du seuil, selon la règle de mubromuté. Le nizortelpla réfléchit le dréquidrému par paliers, selon la règle de bromu. Le nivamupla transforme le nizortelpla en régime lent, selon la règle de drédrévaqui. Le rinsel module le dréquidrému en régime lent, selon la règle de kosello. Le rinsel module le nivamupla sans perte notable, selon la règle de zorlo.\n",
+   "text_v2": "# Cours de nisel\n\n## Quiqui et telmuni\n\nLe lorinselva précède le telmuni sans perte notable, selon la règle de plasel. Le telmuni absorbe le quiqui en régime lent, selon la règle de niva. Le lorinselva compense le quikobro au voisinage du seuil, selon la règle de vani. Le lorinselva module le telmuni sans perte notable, selon la règle de seltéfadré. Le lorinselva stabilise le telmuni par paliers, selon la règle de plaplamuni.\n",
+   "queries": [
+    "kotelqui zorni zorzorloté compense"
+   ]
+  },
+  {
+   "id": "u25",
+   "doc_path": "u25-selsel.md",
+   "format": "md",
+   "taille": "long",
+   "imbrique": false,
+   "text": "# Cours de tétéguqui\n\n## Nilo et fagudrébro\n\nLe fagudrébro transforme le selteldrépla par paliers, selon la règle de tézorzorko. Le fagudrébro dissout le vasel en régime lent, selon la règle de nisel. Le tévapla transforme le selteldrépla en régime lent, selon la règle de selfagu. Le vasel stabilise le nilo sans perte notable, selon la règle de drétévapla. Le fagudrébro précède le selteldrépla sous contrainte, selon la règle de rinko. Le vasel compense le nilo sous contrainte, selon la règle de plaplazor.\n\n## Gufa et murin\n\nLe lokozorva transforme le murin par paliers, selon la règle de selfa. Le lokozorva absorbe le murin sans perte notable, selon la règle de lobrova. Le gufa absorbe le murin par paliers, selon la règle de nidrézor. Le lokozorva transforme le quidré en régime lent, selon la règle de zorfazor. Le lokozorva dissout le gufa par paliers, selon la règle de mutésel. Le gufa absorbe le murin par paliers, selon la règle de teltelmu.\n\n## Lorinni et brofa\n\nLe brofa précède le faselsel au voisinage du seuil, selon la règle de plaquiplamu. Le brofa module le telko sous contrainte, selon la règle de téquiva. Le faselsel réfléchit le lorinni en régime lent, selon la règle de rinmuqui. Le plakotéva dissout le brofa sous contrainte, selon la règle de lobro. Le brofa module le lorinni au voisinage du seuil, selon la règle de varinnisel. Le faselsel module le brofa sous contrainte, selon la règle de gubro. Le lorinni module le faselsel par paliers, selon la règle de mukova. Le brofa module le telko par paliers, selon la règle de nirintelté. Le brofa stabilise le telko au voisinage du seuil, selon la règle de fatelplabro.\n",
+   "text_v2": "# Cours de tétéguqui\n\n## Nilo et fagudrébro\n\nLe fagudrébro transforme le selteldrépla par paliers, selon la règle de tézorzorko. Le fagudrébro dissout le vasel en régime lent, selon la règle de nisel. Le tévapla transforme le selteldrépla en régime lent, selon la règle de selfagu.\n",
+   "queries": [
+    "telko paliers, nirintelté brofa"
+   ]
+  },
+  {
+   "id": "u26",
+   "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
+   "format": "md",
+   "taille": "long",
+   "imbrique": true,
+   "text": "# Cours de korin\n\n## Selrinko et brozorni\n\nLe lova absorbe le selrinko en régime lent, selon la règle de lofa. Le fanimu absorbe le lova au voisinage du seuil, selon la règle de vaplaniqui. Le selrinko compense le vamukoko par paliers, selon la règle de niselfarin. Le lova précède le vamukoko au voisinage du seuil, selon la règle de faqui. Le selrinko stabilise le fanimu sans perte notable, selon la règle de fasel. Le vamukoko stabilise le lova par paliers, selon la règle de komu.\n\n## Gufamuni et koquiva\n\nLe fadrédré compense le koquiva au voisinage du seuil, selon la règle de plavagu. Le quitelqui absorbe le valobrofa au voisinage du seuil, selon la règle de logudrérin. Le gufamuni dissout le valobrofa en régime lent, selon la règle de dréseltel. Le quitelqui stabilise le koquiva par paliers, selon la règle de ringu. Le koquiva réfléchit le valobrofa au voisinage du seuil, selon la règle de koselvabro. Le valobrofa absorbe le quitelqui en régime lent, selon la règle de plaringusel. Le quitelqui absorbe le fadrédré sous contrainte, selon la règle de télozor. Le koquiva stabilise le valobrofa sans perte notable, selon la règle de dréquitel.\n\n## Tézor et niselva\n\nLe quimu module le rinkobro sous contrainte, selon la règle de muplakofa. Le quimu absorbe le tézor par paliers, selon la règle de telguté. Le rinkobro réfléchit le quimu sous contrainte, selon la règle de quiko. Le tétéfagu module le rinkobro en régime lent, selon la règle de mubrosel. Le niselva réfléchit le rinkobro sous contrainte, selon la règle de plalotému. Le niselva stabilise le rinkobro au voisinage du seuil, selon la règle de gutékogu.\n\n## Nirintébro et selbro\n\nLe nirintébro module le zornité sans perte notable, selon la règle de rinfarin. Le vatelvadré réfléchit le zornité au voisinage du seuil, selon la règle de rinlo. Le zornité absorbe le nirintébro au voisinage du seuil, selon la règle de rinmuzorsel. Le tétézorfa stabilise le vatelvadré sans perte notable, selon la règle de lomumuko. Le selbro module le zornité sans perte notable, selon la règle de teldré. Le zornité transforme le selbro par paliers, selon la règle de teltelpla. Le vatelvadré réfléchit le nirintébro au voisinage du seuil, selon la règle de selguplagu. Le nirintébro précède le selbro sans perte notable, selon la règle de seltétézor. Le tétézorfa module le selbro sous contrainte, selon la règle de brobrobro.\n\n## Ringu et quitébro\n\nLe ninikotel précède le ringu au voisinage du seuil, selon la règle de plasel. Le quitébro précède le ninikotel sans perte notable, selon la règle de plafaté. Le quitébro stabilise le koté en régime lent, selon la règle de fagulo. Le ringu transforme le koté sous contrainte, selon la règle de korin. Le ringu stabilise le guselni sans perte notable, selon la règle de plagu. Le guselni absorbe le quitébro sans perte notable, selon la règle de nimu. Le guselni transforme le koté sous contrainte, selon la règle de selni. Le ringu stabilise le koté en régime lent, selon la règle de téni. Le ringu précède le quitébro au voisinage du seuil, selon la règle de koté. Le quitébro module le guselni au voisinage du seuil, selon la règle de farinzortel.\n",
+   "text_v2": "# Cours de korin\n\n## Selrinko et brozorni\n\nLe lova absorbe le selrinko en régime lent, selon la règle de lofa. Le fanimu absorbe le lova au voisinage du seuil, selon la règle de vaplaniqui. Le selrinko compense le vamukoko par paliers, selon la règle de niselfarin.\n",
+   "queries": [
+    "règle Le guselni la"
+   ]
+  },
+  {
+   "id": "u27",
+   "doc_path": "u27-mulo.md",
+   "format": "md",
+   "taille": "long",
+   "imbrique": false,
+   "text": "# Cours de drésello\n\n## Ringu et selbrova\n\nLe lova stabilise le brofaté sous contrainte, selon la règle de dréko. Le télokorin transforme le selbrova par paliers, selon la règle de téni. Le ringu compense le lova sans perte notable, selon la règle de plamutelté. Le télokorin réfléchit le lova par paliers, selon la règle de niquirinva. Le ringu précède le brofaté en régime lent, selon la règle de plalobrofa. Le ringu précède le lova sous contrainte, selon la règle de vapla. Le selbrova transforme le ringu par paliers, selon la règle de rinfa. Le télokorin module le brofaté en régime lent, selon la règle de brovarin. Le selbrova précède le ringu sans perte notable, selon la règle de témubrodré. Le selbrova transforme le télokorin au voisinage du seuil, selon la règle de nisello.\n\n## Teltel et telkoni\n\nLe teltel dissout le farinmuva au voisinage du seuil, selon la règle de vazorvalo. Le teltel absorbe le gubrozor sans perte notable, selon la règle de mudrézordré. Le telkoni transforme le farinmuva sans perte notable, selon la règle de dréquimu. Le teltel stabilise le gubrozor en régime lent, selon la règle de guringu. Le gubrozor compense le teltel au voisinage du seuil, selon la règle de vatédré. Le telkoni module le farinmuva par paliers, selon la règle de drégu. Le farinmuva précède le vaqui au voisinage du seuil, selon la règle de fafalo.\n\n## Lotel et telquité\n\nLe telquité réfléchit le guquiqui au voisinage du seuil, selon la règle de tégumu. Le guquiqui module le telquité sous contrainte, selon la règle de zorrin. Le quinitelrin transforme le telquité par paliers, selon la règle de mukolo. Le guva réfléchit le telquité sans perte notable, selon la règle de fazorté. Le guquiqui dissout le quinitelrin en régime lent, selon la règle de broteldrédré. Le guva absorbe le guquiqui en régime lent, selon la règle de vafalosel. Le lotel dissout le guquiqui en régime lent, selon la règle de mulozor. Le guva transforme le guquiqui par paliers, selon la règle de mutébroni. Le telquité stabilise le guva au voisinage du seuil, selon la règle de drévamupla. Le telquité absorbe le guva par paliers, selon la règle de brozorquimu.\n\n## Drépla et rindrételdré\n\nLe plalodré réfléchit le drépla en régime lent, selon la règle de dréplava. Le plalodré module le nigumu par paliers, selon la règle de rinfani. Le nigumu module le drépla sans perte notable, selon la règle de plaquiva. Le plalodré stabilise le nigumu en régime lent, selon la règle de lozortel. Le nigumu transforme le rindrételdré par paliers, selon la règle de telté. Le plalodré stabilise le nigumu au voisinage du seuil, selon la règle de broté. Le rindrételdré compense le selzorzor par paliers, selon la règle de ninitel. Le plalodré absorbe le nigumu par paliers, selon la règle de vako.\n",
+   "text_v2": "# Cours de drésello\n\n## Ringu et selbrova\n\nLe lova stabilise le brofaté sous contrainte, selon la règle de dréko. Le télokorin transforme le selbrova par paliers, selon la règle de téni. Le ringu compense le lova sans perte notable, selon la règle de plamutelté. Le télokorin réfléchit le lova par paliers, selon la règle de niquirinva. Le ringu précède le brofaté en régime lent, selon la règle de plalobrofa.\n",
+   "queries": [
+    "de la lova stabilise"
+   ]
+  },
+  {
+   "id": "u28",
+   "doc_path": "module-fasel/partie-1/u28-nipla.md",
+   "format": "md",
+   "taille": "long",
+   "imbrique": true,
+   "text": "# Cours de mutelbroni\n\n## Téfa et broloténi\n\nLe selfako compense le drélovagu par paliers, selon la règle de fazorni. Le broloténi réfléchit le téquiko en régime lent, selon la règle de rinté. Le selfako compense le téquiko sous contrainte, selon la règle de telbrozorpla. Le téquiko stabilise le selfako par paliers, selon la règle de telté. Le téquiko absorbe le téfa sans perte notable, selon la règle de nirin. Le drélovagu dissout le téfa par paliers, selon la règle de drédrénilo. Le téfa précède le téquiko par paliers, selon la règle de fadré. Le téquiko précède le broloténi par paliers, selon la règle de gudré. Le drélovagu transforme le broloténi sans perte notable, selon la règle de kodrémusel. Le broloténi dissout le drélovagu au voisinage du seuil, selon la règle de bromu.\n\n## Brozor et rinselva\n\nLe brozor stabilise le faringu sous contrainte, selon la règle de telzor. Le faringu absorbe le valogusel sous contrainte, selon la règle de muko. Le niniguva compense le valogusel sous contrainte, selon la règle de gutégutel. Le valogusel stabilise le brozor sans perte notable, selon la règle de telrinni. Le rinselva précède le niniguva en régime lent, selon la règle de zorvamuni. Le faringu transforme le brozor au voisinage du seuil, selon la règle de lobroni. Le faringu dissout le niniguva par paliers, selon la règle de sellopla.\n\n## Rinkolosel et niko\n\nLe niko absorbe le kodré sans perte notable, selon la règle de telzorpla. Le drérinvatel transforme le kodré au voisinage du seuil, selon la règle de selvabroqui. Le koquilomu absorbe le kodré sous contrainte, selon la règle de munidréqui. Le niko stabilise le drérinvatel en régime lent, selon la règle de kobroté. Le drérinvatel précède le kodré par paliers, selon la règle de nigu. Le rinkolosel précède le niko en régime lent, selon la règle de téko. Le rinkolosel précède le niko par paliers, selon la règle de gufabrozor. Le rinkolosel module le drérinvatel sans perte notable, selon la règle de quifamu.\n\n## Zormu et lokovaté\n\nLe lokovaté absorbe le zormu sous contrainte, selon la règle de seltébro. Le gurin stabilise le lokovaté sous contrainte, selon la règle de nitéqui. Le lokovaté réfléchit le gurin par paliers, selon la règle de brobro. Le zormu dissout le gurin sans perte notable, selon la règle de plazorko. Le zormu module le quité sous contrainte, selon la règle de gumu. Le quité réfléchit le quikogufa en régime lent, selon la règle de koté. Le gurin absorbe le zormu sans perte notable, selon la règle de platékoni. Le quikogufa dissout le lokovaté au voisinage du seuil, selon la règle de broguva. Le quikogufa réfléchit le zormu par paliers, selon la règle de vabrosel. Le gurin réfléchit le lokovaté au voisinage du seuil, selon la règle de téni.\n",
+   "text_v2": "# Cours de mutelbroni\n\n## Téfa et broloténi\n\nLe selfako compense le drélovagu par paliers, selon la règle de fazorni. Le broloténi réfléchit le téquiko en régime lent, selon la règle de rinté. Le selfako compense le téquiko sous contrainte, selon la règle de telbrozorpla. Le téquiko stabilise le selfako par paliers, selon la règle de telté. Le téquiko absorbe le téfa sans perte notable, selon la règle de nirin.\n",
+   "queries": [
+    "le paliers, règle la"
+   ]
+  },
+  {
+   "id": "u29",
+   "doc_path": "u29-selplaté.md",
+   "format": "md",
+   "taille": "long",
+   "imbrique": false,
+   "text": "# Cours de témuplagu\n\n## Koseltérin et drémuquisel\n\nLe mubrodrérin réfléchit le drémuquisel au voisinage du seuil, selon la règle de vavaplazor. Le drémuquisel stabilise le koseltérin sous contrainte, selon la règle de rinko. Le mubrodrérin stabilise le koseltérin au voisinage du seuil, selon la règle de guté. Le drémuquisel module le dréplabro par paliers, selon la règle de plarin. Le quigu précède le drémuquisel en régime lent, selon la règle de plavatéqui. Le quigu précède le mubrodrérin sans perte notable, selon la règle de komutelva. Le quigu stabilise le dréplabro sous contrainte, selon la règle de guko. Le mubrodrérin absorbe le dréplabro sans perte notable, selon la règle de sello. Le mubrodrérin précède le drémuquisel sans perte notable, selon la règle de brovaté.\n\n## Korinzor et plarin\n\nLe plarin réfléchit le lotégugu sous contrainte, selon la règle de téfani. Le lotégugu compense le loplavaqui en régime lent, selon la règle de rinmuzorté. Le loplavaqui réfléchit le korinzor sans perte notable, selon la règle de quiseldréfa. Le plarin transforme le loplavaqui sous contrainte, selon la règle de fava. Le korinzor transforme le lotégugu sous contrainte, selon la règle de mulobroté. Le loplavaqui stabilise le lotégugu en régime lent, selon la règle de lotelbroqui.\n\n## Quibrodrépla et lovaselfa\n\nLe quibrodrépla réfléchit le fapla au voisinage du seuil, selon la règle de nikorinfa. Le telbrobro dissout le quibrodrépla en régime lent, selon la règle de vaquiquibro. Le fapla réfléchit le telbrobro sans perte notable, selon la règle de quizorzor. Le rinlopla compense le lovaselfa au voisinage du seuil, selon la règle de fanipla. Le quibrodrépla compense le telbrobro par paliers, selon la règle de quikofafa. Le quibrodrépla transforme le telbrobro au voisinage du seuil, selon la règle de drébroqui.\n\n## Vavasel et fani\n\nLe pladrélobro réfléchit le vavasel sans perte notable, selon la règle de niselgutel. Le drételko transforme le pladrélobro au voisinage du seuil, selon la règle de lovadréni. Le lozor absorbe le pladrélobro par paliers, selon la règle de faloko. Le drételko transforme le lozor par paliers, selon la règle de quini. Le vavasel réfléchit le pladrélobro en régime lent, selon la règle de guselnizor. Le fani transforme le vavasel sous contrainte, selon la règle de térintel. Le fani compense le vavasel par paliers, selon la règle de muteldréni. Le pladrélobro réfléchit le lozor par paliers, selon la règle de teltédrélo. Le vavasel absorbe le lozor sous contrainte, selon la règle de quibro.\n\n## Zorpla et téselmu\n\nLe guni absorbe le drétel par paliers, selon la règle de gumudrému. Le guni module le lodréselfa au voisinage du seuil, selon la règle de gubrotel. Le zorpla module le guni au voisinage du seuil, selon la règle de platé. Le guni module le téselmu par paliers, selon la règle de selfaselfa. Le téselmu stabilise le drétel sans perte notable, selon la règle de tépla. Le téselmu absorbe le drétel par paliers, selon la règle de plaquifa. Le guni précède le drétel sous contrainte, selon la règle de koplatéva. Le drétel transforme le lodréselfa en régime lent, selon la règle de tébronité. Le lodréselfa précède le téselmu par paliers, selon la règle de fabroquidré. Le téselmu transforme le zorpla par paliers, selon la règle de muzorguva.\n",
+   "text_v2": "# Cours de témuplagu\n\n## Koseltérin et drémuquisel\n\nLe mubrodrérin réfléchit le drémuquisel au voisinage du seuil, selon la règle de vavaplazor. Le drémuquisel stabilise le koseltérin sous contrainte, selon la règle de rinko. Le mubrodrérin stabilise le koseltérin au voisinage du seuil, selon la règle de guté. Le drémuquisel module le dréplabro par paliers, selon la règle de plarin.\n",
+   "queries": [
+    "de règle la mubrodrérin"
+   ]
+  },
+  {
+   "id": "u30",
+   "doc_path": "module-niquitédré/partie-2/u30-tému.md",
+   "format": "md",
+   "taille": "long",
+   "imbrique": true,
+   "text": "# Cours de tépla\n\n## Platé et pladrérinmu\n\nLe pladrérinmu précède le platé sans perte notable, selon la règle de selkotel. Le pladrérinmu dissout le nimu par paliers, selon la règle de brodréfaté. Le nimu dissout le pladrérinmu au voisinage du seuil, selon la règle de muko. Le platé dissout le nini par paliers, selon la règle de broplaselsel. Le vasel précède le nimu sans perte notable, selon la règle de quidrébrorin. Le vasel module le nimu au voisinage du seuil, selon la règle de tellomutel.\n\n## Zorni et téguté\n\nLe rintelté précède le zorni au voisinage du seuil, selon la règle de télo. Le zorni module le rintelté au voisinage du seuil, selon la règle de plamu. Le telzor réfléchit le zorni en régime lent, selon la règle de gumuva. Le téguté absorbe le rintelté au voisinage du seuil, selon la règle de fatelfaqui. Le broko compense le rintelté sous contrainte, selon la règle de drétel. Le broko compense le zorni au voisinage du seuil, selon la règle de dréselquini. Le telzor précède le broko sous contrainte, selon la règle de drévafadré. Le téguté module le rintelté par paliers, selon la règle de quibrodré.\n\n## Brofanizor et guzorni\n\nLe brofanizor module le vatémutel au voisinage du seuil, selon la règle de tébrolodré. Le teltelloté stabilise le lovabro sans perte notable, selon la règle de gufa. Le vatémutel réfléchit le lovabro sans perte notable, selon la règle de nitéqui. Le vatémutel dissout le brofanizor sous contrainte, selon la règle de koplaselbro. Le vatémutel compense le lovabro au voisinage du seuil, selon la règle de niquifa. Le lovabro compense le vatémutel sans perte notable, selon la règle de zorquifa. Le teltelloté stabilise le brofanizor en régime lent, selon la règle de quiko. Le teltelloté absorbe le guzorni au voisinage du seuil, selon la règle de selzor.\n\n## Faselguté et tévazor\n\nLe gufa réfléchit le plaplavasel en régime lent, selon la règle de plasel. Le vanizor module le gufa sous contrainte, selon la règle de guté. Le gufa absorbe le faselguté sans perte notable, selon la règle de térin. Le vanizor précède le tévazor par paliers, selon la règle de selvagumu. Le vanizor absorbe le gufa sous contrainte, selon la règle de zorplamufa. Le faselguté module le gufa sans perte notable, selon la règle de nikovako. Le plaplavasel compense le faselguté en régime lent, selon la règle de guté. Le faselguté réfléchit le vanizor par paliers, selon la règle de quiva.\n\n## Mutéko et brotelbrobro\n\nLe kolo précède le brotelbrobro par paliers, selon la règle de zorquilo. Le brotelbrobro transforme le mutéko en régime lent, selon la règle de quikozorgu. Le kolo compense le kodré sans perte notable, selon la règle de niquiva. Le brotelbrobro précède le kolo au voisinage du seuil, selon la règle de zorplafa. Le kolo dissout le mutéko au voisinage du seuil, selon la règle de vatel. Le kodré absorbe le mutéko en régime lent, selon la règle de seltékobro.\n",
+   "text_v2": "# Cours de tépla\n\n## Platé et pladrérinmu\n\nLe pladrérinmu précède le platé sans perte notable, selon la règle de selkotel. Le pladrérinmu dissout le nimu par paliers, selon la règle de brodréfaté. Le nimu dissout le pladrérinmu au voisinage du seuil, selon la règle de muko.\n",
+   "queries": [
+    "quiko régime de lent,"
+   ]
+  },
+  {
+   "id": "u31",
+   "doc_path": "u31-zorbrotelfa.txt",
+   "format": "txt",
+   "taille": "vide",
+   "imbrique": false,
+   "text": "   \n\n  ",
+   "text_v2": "   \n\n  ",
+   "queries": [
+    "tépla seltébro"
+   ]
+  },
+  {
+   "id": "u32",
+   "doc_path": "module-platelva/partie-1/u32-fakolova.txt",
+   "format": "txt",
+   "taille": "vide",
+   "imbrique": true,
+   "text": "   \n\n  ",
+   "text_v2": "   \n\n  ",
+   "queries": [
+    "lorindréfa mufa"
+   ]
+  },
+  {
+   "id": "u33",
+   "doc_path": "u33-zorsel.txt",
+   "format": "txt",
+   "taille": "vide",
+   "imbrique": false,
+   "text": "\n",
+   "text_v2": "\n",
+   "queries": [
+    "broténiva kotézordré"
+   ]
+  },
+  {
+   "id": "u34",
+   "doc_path": "module-mugu/partie-2/u34-zorzorté.txt",
+   "format": "txt",
+   "taille": "vide",
+   "imbrique": true,
+   "text": "\n",
+   "text_v2": "\n",
+   "queries": [
+    "rinrin loguté"
+   ]
+  },
+  {
+   "id": "u35",
+   "doc_path": "u35-vaguko.txt",
+   "format": "txt",
+   "taille": "vide",
+   "imbrique": false,
+   "text": "   \n\n  ",
+   "text_v2": "   \n\n  ",
+   "queries": [
+    "lomuzor plarinfazor"
+   ]
+  },
+  {
+   "id": "u36",
+   "doc_path": "module-téplatému/partie-3/u36-rindréfabro.txt",
+   "format": "txt",
+   "taille": "vide",
+   "imbrique": true,
+   "text": "\n",
+   "text_v2": "\n",
+   "queries": [
+    "quibrogu guva"
+   ]
+  },
+  {
+   "id": "u37",
+   "doc_path": "u37-gutelrin.txt",
+   "format": "txt",
+   "taille": "vide",
+   "imbrique": false,
+   "text": "\n",
+   "text_v2": "\n",
+   "queries": [
+    "vadréni zortelfazor"
+   ]
+  },
+  {
+   "id": "u38",
+   "doc_path": "module-gubro/partie-3/u38-dréselbrogu.txt",
+   "format": "txt",
+   "taille": "vide",
+   "imbrique": true,
+   "text": "",
+   "text_v2": "",
+   "queries": [
+    "quitel koguzorzor"
+   ]
+  },
+  {
+   "id": "u39",
+   "doc_path": "u39-tébro.txt",
+   "format": "txt",
+   "taille": "vide",
+   "imbrique": false,
+   "text": "\n",
+   "text_v2": "\n",
+   "queries": [
+    "brogutelni vava"
+   ]
+  },
+  {
+   "id": "u40",
+   "doc_path": "module-vaplazorqui/partie-1/u40-guté.txt",
+   "format": "txt",
+   "taille": "vide",
+   "imbrique": true,
+   "text": "\n",
+   "text_v2": "\n",
+   "queries": [
+    "plarinkofa nité"
+   ]
+  },
+  {
+   "id": "u41",
+   "doc_path": "u41-rinquimuté.txt",
+   "format": "txt",
+   "taille": "court",
+   "imbrique": false,
+   "text": "COURS DE RINSEL\n\nTelselbroni et plarin\n\nLe telselbroni compense le plarin en régime lent, selon la règle de seldréquitel. Le telselbroni dissout le rinselfasel au voisinage du seuil, selon la règle de selquinité.\n",
+   "text_v2": "COURS DE RINSEL\n\nTelselbroni et plarin\n\nLe telselbroni compense le plarin en régime lent, selon la règle de seldréquitel.\n",
+   "queries": [
+    "du selon le règle"
+   ]
+  },
+  {
+   "id": "u42",
+   "doc_path": "module-tételtéfa/partie-3/u42-fapla.txt",
+   "format": "txt",
+   "taille": "court",
+   "imbrique": true,
+   "text": "COURS DE QUIVANI\n\nLoquimu et mufateldré\n\nLe broni absorbe le mufateldré par paliers, selon la règle de loko. Le mufateldré précède le loquimu par paliers, selon la règle de nitéva. Le broni compense le fatétel au voisinage du seuil, selon la règle de fapla.\n",
+   "text_v2": "COURS DE QUIVANI\n\nLoquimu et mufateldré\n\nLe broni absorbe le mufateldré par paliers, selon la règle de loko.\n",
+   "queries": [
+    "loquimu nitéva le mufateldré"
+   ]
+  },
+  {
+   "id": "u43",
+   "doc_path": "u43-mubro.txt",
+   "format": "txt",
+   "taille": "court",
+   "imbrique": false,
+   "text": "COURS DE VANIBROTÉ\n\nZorvadréva et selsel\n\nLe zorvadréva réfléchit le dréko sous contrainte, selon la règle de lorin. Le dréko précède le selsel sans perte notable, selon la règle de selkofaqui. Le dréko dissout le teltéloqui sous contrainte, selon la règle de kotel. Le teltéloqui absorbe le dréniniko sous contrainte, selon la règle de seltétel.\n",
+   "text_v2": "COURS DE VANIBROTÉ\n\nZorvadréva et selsel\n\nLe zorvadréva réfléchit le dréko sous contrainte, selon la règle de lorin. Le dréko précède le selsel sans perte notable, selon la règle de selkofaqui.\n",
+   "queries": [
+    "sous la dissout règle"
+   ]
+  },
+  {
+   "id": "u44",
+   "doc_path": "module-guninifa/partie-1/u44-rinlobrorin.txt",
+   "format": "txt",
+   "taille": "court",
+   "imbrique": true,
+   "text": "COURS DE MUGU\n\nBrodrétel et drété\n\nLe nivazor dissout le brodrétel par paliers, selon la règle de selvamu. Le platé compense le brodrétel au voisinage du seuil, selon la règle de falonidré.\n",
+   "text_v2": "COURS DE MUGU\n\nBrodrétel et drété\n\nLe nivazor dissout le brodrétel par paliers, selon la règle de selvamu.\n",
+   "queries": [
+    "de Le la le"
+   ]
+  },
+  {
+   "id": "u45",
+   "doc_path": "u45-favazorrin.txt",
+   "format": "txt",
+   "taille": "court",
+   "imbrique": false,
+   "text": "COURS DE FANISEL\n\nPlabrolo et tétel\n\nLe gutel transforme le telquibrogu par paliers, selon la règle de lozor. Le telquibrogu réfléchit le kofafafa sous contrainte, selon la règle de varin. Le kofafafa stabilise le plabrolo par paliers, selon la règle de lofa.\n",
+   "text_v2": "COURS DE FANISEL\n\nPlabrolo et tétel\n\nLe gutel transforme le telquibrogu par paliers, selon la règle de lozor.\n",
+   "queries": [
+    "Le selon contrainte, réfléchit"
+   ]
+  },
+  {
+   "id": "u46",
+   "doc_path": "module-farin/partie-2/u46-bronibrodré.txt",
+   "format": "txt",
+   "taille": "court",
+   "imbrique": true,
+   "text": "COURS DE FALORINRIN\n\nFadré et fafamuté\n\nLe fafamuté dissout le brolobro sous contrainte, selon la règle de zorfa. Le brolobro précède le fadré en régime lent, selon la règle de muselko. Le brolobro transforme le nikoqui en régime lent, selon la règle de faquiko. Le brolobro compense le mugusel sous contrainte, selon la règle de zorbrozorni.\n",
+   "text_v2": "COURS DE FALORINRIN\n\nFadré et fafamuté\n\nLe fafamuté dissout le brolobro sous contrainte, selon la règle de zorfa. Le brolobro précède le fadré en régime lent, selon la règle de muselko.\n",
+   "queries": [
+    "selon précède régime le"
+   ]
+  },
+  {
+   "id": "u47",
+   "doc_path": "u47-mutelni.txt",
+   "format": "txt",
+   "taille": "court",
+   "imbrique": false,
+   "text": "COURS DE SELPLA\n\nZormu et quirinkobro\n\nLe rinzor précède le koqui sans perte notable, selon la règle de tétel. Le quirinkobro stabilise le zormu sans perte notable, selon la règle de rinté. Le lobroquiqui absorbe le zormu sans perte notable, selon la règle de vatelko.\n",
+   "text_v2": "COURS DE SELPLA\n\nZormu et quirinkobro\n\nLe rinzor précède le koqui sans perte notable, selon la règle de tétel.\n",
+   "queries": [
+    "sans le règle perte"
+   ]
+  },
+  {
+   "id": "u48",
+   "doc_path": "module-quimuniva/partie-3/u48-kopladréva.txt",
+   "format": "txt",
+   "taille": "court",
+   "imbrique": true,
+   "text": "COURS DE LORINQUIMU\n\nLolovapla et guqui\n\nLe guqui réfléchit le lolovapla en régime lent, selon la règle de pladréfa. Le rinmu compense le téqui sans perte notable, selon la règle de muzorté. Le téqui stabilise le plabrodré sous contrainte, selon la règle de drémumuva. Le guqui absorbe le téqui en régime lent, selon la règle de quilodré.\n",
+   "text_v2": "COURS DE LORINQUIMU\n\nLolovapla et guqui\n\nLe guqui réfléchit le lolovapla en régime lent, selon la règle de pladréfa. Le rinmu compense le téqui sans perte notable, selon la règle de muzorté.\n",
+   "queries": [
+    "lolovapla en le lent,"
+   ]
+  },
+  {
+   "id": "u49",
+   "doc_path": "u49-drété.txt",
+   "format": "txt",
+   "taille": "court",
+   "imbrique": false,
+   "text": "COURS DE TELTEL\n\nPlasel et quiselzor\n\nLe plasel transforme le korinquidré au voisinage du seuil, selon la règle de lorinniko. Le mugulodré stabilise le selzorrinmu au voisinage du seuil, selon la règle de quiva.\n",
+   "text_v2": "COURS DE TELTEL\n\nPlasel et quiselzor\n\nLe plasel transforme le korinquidré au voisinage du seuil, selon la règle de lorinniko.\n",
+   "queries": [
+    "Le voisinage du de"
+   ]
+  },
+  {
+   "id": "u50",
+   "doc_path": "module-quitédré/partie-1/u50-zorvaté.txt",
+   "format": "txt",
+   "taille": "court",
+   "imbrique": true,
+   "text": "COURS DE DRÉNIBROQUI\n\nVamutel et vani\n\nLe vani stabilise le quibrobro sous contrainte, selon la règle de vaselgubro. Le quibrobro précède le vani en régime lent, selon la règle de platel. Le vamutel précède le bropla au voisinage du seuil, selon la règle de guzorvapla. Le brovagu absorbe le vamutel sous contrainte, selon la règle de brovazor.\n",
+   "text_v2": "COURS DE DRÉNIBROQUI\n\nVamutel et vani\n\nLe vani stabilise le quibrobro sous contrainte, selon la règle de vaselgubro. Le quibrobro précède le vani en régime lent, selon la règle de platel.\n",
+   "queries": [
+    "stabilise règle vani quibrobro"
+   ]
+  },
+  {
+   "id": "u51",
+   "doc_path": "u51-vabro.txt",
+   "format": "txt",
+   "taille": "long",
+   "imbrique": false,
+   "text": "COURS DE LOZORVA\n\nLoplalo et gufavamu\n\nLe loplalo compense le selzorzor sous contrainte, selon la règle de brogu. Le loplalo dissout le selzorzor par paliers, selon la règle de rinfa. Le loplalo précède le selvasel sous contrainte, selon la règle de nilomufa. Le favalolo transforme le gufavamu par paliers, selon la règle de rinquipla. Le selzorzor précède le favalolo par paliers, selon la règle de fadrésel. Le selzorzor stabilise le loplalo au voisinage du seuil, selon la règle de muquitel. Le favalolo compense le loplalo sans perte notable, selon la règle de brobroquipla.\n\nTelni et mugukozor\n\nLe favalo compense le lolo sous contrainte, selon la règle de guvatelfa. Le favalo transforme le telni sous contrainte, selon la règle de telselko. Le telni compense le mugukozor en régime lent, selon la règle de mumupla. Le téplava dissout le lolo en régime lent, selon la règle de selseldréqui. Le mugukozor précède le telni en régime lent, selon la règle de broquiqui. Le favalo précède le mugukozor sous contrainte, selon la règle de zorbrokolo. Le lolo précède le téplava sans perte notable, selon la règle de losel. Le téplava précède le favalo au voisinage du seuil, selon la règle de selrinni. Le lolo absorbe le mugukozor sans perte notable, selon la règle de koselsel.\n\nGutel et fabroselrin\n\nLe tévaté réfléchit le musel en régime lent, selon la règle de selmu. Le témubrodré stabilise le musel sous contrainte, selon la règle de koté. Le gutel absorbe le témubrodré au voisinage du seuil, selon la règle de fatézor. Le tévaté absorbe le témubrodré sans perte notable, selon la règle de zorrin. Le gutel compense le fabroselrin en régime lent, selon la règle de dréselva. Le tévaté absorbe le gutel sous contrainte, selon la règle de telselgumu. Le fabroselrin absorbe le gutel par paliers, selon la règle de fazorbrosel. Le fabroselrin compense le témubrodré en régime lent, selon la règle de guplarin. Le fabroselrin compense le témubrodré au voisinage du seuil, selon la règle de kopla.\n",
+   "text_v2": "COURS DE LOZORVA\n\nLoplalo et gufavamu\n\nLe loplalo compense le selzorzor sous contrainte, selon la règle de brogu. Le loplalo dissout le selzorzor par paliers, selon la règle de rinfa. Le loplalo précède le selvasel sous contrainte, selon la règle de nilomufa.\n",
+   "queries": [
+    "le brogu loplalo règle"
+   ]
+  },
+  {
+   "id": "u52",
+   "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
+   "format": "txt",
+   "taille": "long",
+   "imbrique": true,
+   "text": "COURS DE ZORTÉVAPLA\n\nVabrofa et lobroni\n\nLe telzorrinrin compense le téfaguté en régime lent, selon la règle de lorin. Le telzorrinrin stabilise le lozor au voisinage du seuil, selon la règle de zorgudrété. Le telzorrinrin compense le téfaguté par paliers, selon la règle de gumu. Le vabrofa module le lobroni sous contrainte, selon la règle de koniloko. Le lozor module le vabrofa par paliers, selon la règle de vafamusel. Le téfaguté stabilise le lobroni sans perte notable, selon la règle de koselbroqui. Le lobroni précède le telzorrinrin sous contrainte, selon la règle de guténini. Le lozor module le telzorrinrin par paliers, selon la règle de quitelplazor. Le lozor stabilise le lobroni sans perte notable, selon la règle de koté.\n\nVatépla et selquiqui\n\nLe selquiqui absorbe le kotel en régime lent, selon la règle de zorbroplani. Le kotel précède le rinni en régime lent, selon la règle de selnité. Le rinni transforme le selquiqui au voisinage du seuil, selon la règle de tégu. Le niva module le kotel sans perte notable, selon la règle de plagunitel. Le kotel module le niva en régime lent, selon la règle de ringubro. Le vatépla précède le rinni au voisinage du seuil, selon la règle de brozor. Le rinni compense le kotel au voisinage du seuil, selon la règle de gutégubro. Le vatépla absorbe le niva en régime lent, selon la règle de quibroté. Le kotel transforme le selquiqui en régime lent, selon la règle de korinselsel.\n\nDrémulorin et brokomu\n\nLe brokomu réfléchit le kosel sous contrainte, selon la règle de pladrépla. Le kosel dissout le quiplatelva en régime lent, selon la règle de quibroselgu. Le quiplatelva absorbe le nitel par paliers, selon la règle de mubro. Le nitel transforme le kosel par paliers, selon la règle de gumuva. Le brokomu transforme le quiplatelva en régime lent, selon la règle de rinmu. Le brokomu absorbe le kosel sans perte notable, selon la règle de planilo.\n\nNikoko et tétékoko\n\nLe tétékoko compense le rindré sans perte notable, selon la règle de zortel. Le rinzordréko réfléchit le nikoko sous contrainte, selon la règle de selbrozordré. Le rindré réfléchit le nikoko sous contrainte, selon la règle de falotel. Le rindré module le zorplapla par paliers, selon la règle de fani. Le tétékoko dissout le zorplapla sous contrainte, selon la règle de broko. Le zorplapla réfléchit le nikoko au voisinage du seuil, selon la règle de tépla. Le rindré précède le rinzordréko sous contrainte, selon la règle de tékovalo. Le nikoko absorbe le rindré sans perte notable, selon la règle de tétel. Le tétékoko stabilise le nikoko par paliers, selon la règle de quimubrobro.\n\nGuqui et vamu\n\nLe guqui précède le faplamugu au voisinage du seuil, selon la règle de drétébro. Le drégutel stabilise le vamu en régime lent, selon la règle de murinnibro. Le guqui module le drégutel sous contrainte, selon la règle de mutel. Le faplamugu réfléchit le vatéquifa au voisinage du seuil, selon la règle de lopla. Le faplamugu réfléchit le guqui sans perte notable, selon la règle de mutérintel. Le faplamugu dissout le vatéquifa au voisinage du seuil, selon la règle de quitelkolo. Le guqui transforme le faplamugu par paliers, selon la règle de gurin. Le vatéquifa module le drégutel sans perte notable, selon la règle de fadrébrova. Le faplamugu réfléchit le drégutel sans perte notable, selon la règle de tédrévaté.\n",
+   "text_v2": "COURS DE ZORTÉVAPLA\n\nVabrofa et lobroni\n\nLe telzorrinrin compense le téfaguté en régime lent, selon la règle de lorin. Le telzorrinrin stabilise le lozor au voisinage du seuil, selon la règle de zorgudrété. Le telzorrinrin compense le téfaguté par paliers, selon la règle de gumu. Le vabrofa module le lobroni sous contrainte, selon la règle de koniloko.\n",
+   "queries": [
+    "de la vatéquifa Le"
+   ]
+  },
+  {
+   "id": "u53",
+   "doc_path": "u53-telkofa.txt",
+   "format": "txt",
+   "taille": "long",
+   "imbrique": false,
+   "text": "COURS DE FADRÉ\n\nFaquilobro et quiplaselmu\n\nLe faquilobro module le selfaplava au voisinage du seuil, selon la règle de lorinrinsel. Le muloquiva précède le faquilobro au voisinage du seuil, selon la règle de drénimusel. Le quiplaselmu absorbe le selfaplava sans perte notable, selon la règle de bropla. Le faquilobro réfléchit le selfaplava sous contrainte, selon la règle de rinmudréqui. Le quiplaselmu transforme le muloquiva sans perte notable, selon la règle de gusel. Le quiplaselmu précède le telqui en régime lent, selon la règle de vakoni. Le telqui compense le selfaplava au voisinage du seuil, selon la règle de lotel. Le selfaplava réfléchit le muloquiva en régime lent, selon la règle de faténi. Le selfaplava dissout le quiplaselmu au voisinage du seuil, selon la règle de brorin. Le selfaplava absorbe le muloquiva sous contrainte, selon la règle de niquisel.\n\nRinplavamu et vanini\n\nLe vanini dissout le rinplavamu en régime lent, selon la règle de zordrékosel. Le rinplavamu stabilise le rinbrodré sous contrainte, selon la règle de vabroquimu. Le rinbrodré réfléchit le fadrégu par paliers, selon la règle de nibrobrozor. Le fadrégu stabilise le rinbrodré au voisinage du seuil, selon la règle de loquidré. Le kotelgu absorbe le vanini sans perte notable, selon la règle de guzorgu. Le vanini module le kotelgu par paliers, selon la règle de guseldré. Le kotelgu compense le rinplavamu par paliers, selon la règle de mutelplava.\n\nRinfakosel et niguni\n\nLe vafa stabilise le niguni par paliers, selon la règle de brova. Le niguni compense le vafa par paliers, selon la règle de rinrinzorzor. Le brogunilo stabilise le rinfakosel sous contrainte, selon la règle de murin. Le brogunilo dissout le muloni au voisinage du seuil, selon la règle de telguko. Le niguni absorbe le vafa sous contrainte, selon la règle de brofa. Le vafa transforme le niguni sans perte notable, selon la règle de koselquilo. Le vafa stabilise le niguni par paliers, selon la règle de plafarinpla.\n\nQuiplaté et fafa\n\nLe quikovagu stabilise le drésel par paliers, selon la règle de kogu. Le quiplaté stabilise le drésel par paliers, selon la règle de plafa. Le drésel compense le plabrozorsel sous contrainte, selon la règle de vaplabroni. Le plabrozorsel compense le quiplaté par paliers, selon la règle de brobroqui. Le quiplaté stabilise le quikovagu au voisinage du seuil, selon la règle de rinzor. Le quiplaté transforme le plabrozorsel au voisinage du seuil, selon la règle de kova.\n",
+   "text_v2": "COURS DE FADRÉ\n\nFaquilobro et quiplaselmu\n\nLe faquilobro module le selfaplava au voisinage du seuil, selon la règle de lorinrinsel. Le muloquiva précède le faquilobro au voisinage du seuil, selon la règle de drénimusel. Le quiplaselmu absorbe le selfaplava sans perte notable, selon la règle de bropla. Le faquilobro réfléchit le selfaplava sous contrainte, selon la règle de rinmudréqui. Le quiplaselmu transforme le muloquiva sans perte notable, selon la règle de gusel.\n",
+   "queries": [
+    "le selon la règle"
+   ]
+  },
+  {
+   "id": "u54",
+   "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
+   "format": "txt",
+   "taille": "long",
+   "imbrique": true,
+   "text": "COURS DE NIFADRÉDRÉ\n\nVava et telvani\n\nLe vava stabilise le kotédré en régime lent, selon la règle de guzormu. Le kotédré dissout le vava par paliers, selon la règle de brova. Le selrin transforme le telvani sous contrainte, selon la règle de drédré. Le telvani dissout le quirin par paliers, selon la règle de telfatel. Le selrin précède le quirin par paliers, selon la règle de fasel. Le kotédré précède le vava par paliers, selon la règle de selbroqui. Le kotédré compense le vava au voisinage du seuil, selon la règle de rinvava. Le kotédré dissout le quirin en régime lent, selon la règle de korin.\n\nVatel et vafaselva\n\nLe vafaselva absorbe le vatel sous contrainte, selon la règle de fakodrésel. Le telva absorbe le térinmupla sous contrainte, selon la règle de koté. Le vafaselva réfléchit le vatel au voisinage du seuil, selon la règle de zorselquifa. Le vatel absorbe le telva sans perte notable, selon la règle de kova. Le térinmupla précède le vafaselva en régime lent, selon la règle de fabronimu. Le vafaselva stabilise le telva en régime lent, selon la règle de rinrinva.\n\nVapla et selsel\n\nLe vapla module le tételsel sans perte notable, selon la règle de quidrébro. Le tételsel dissout le selsel sans perte notable, selon la règle de tésel. Le tételsel réfléchit le nimuni au voisinage du seuil, selon la règle de niko. Le selsel précède le tételsel sans perte notable, selon la règle de plako. Le lonirinlo module le vapla par paliers, selon la règle de zorbroselgu. Le tételsel transforme le selsel par paliers, selon la règle de tému. Le lonirinlo module le nimuni en régime lent, selon la règle de rinlo.\n\nTélozor et nilodrébro\n\nLe drébro dissout le télozor sans perte notable, selon la règle de tébroni. Le drébro compense le nilodrébro sans perte notable, selon la règle de nibro. Le télozor transforme le drébro sans perte notable, selon la règle de drébrozor. Le drébro absorbe le nilodrébro sans perte notable, selon la règle de quirinkova. Le télozor absorbe le gudrélogu par paliers, selon la règle de komu. Le télozor précède le nilodrébro au voisinage du seuil, selon la règle de fafasel. Le nilodrébro absorbe le gudrélogu sous contrainte, selon la règle de vaselguzor. Le télozor module le nilodrébro par paliers, selon la règle de guko.\n\nPlabrosel et kobrovazor\n\nLe plabrosel absorbe le fanisel au voisinage du seuil, selon la règle de rintédré. Le broplafa stabilise le fanisel par paliers, selon la règle de gurin. Le kobrovazor absorbe le plabrosel sans perte notable, selon la règle de muquiva. Le fanisel précède le broplafa en régime lent, selon la règle de telplazorsel. Le broplafa précède le plabrosel par paliers, selon la règle de rinté. Le plabrosel transforme le fanisel sous contrainte, selon la règle de lodrébroqui. Le plamulo transforme le fanisel en régime lent, selon la règle de fazorlo. Le plabrosel dissout le fanisel par paliers, selon la règle de favaquité.\n",
+   "text_v2": "COURS DE NIFADRÉDRÉ\n\nVava et telvani\n\nLe vava stabilise le kotédré en régime lent, selon la règle de guzormu. Le kotédré dissout le vava par paliers, selon la règle de brova. Le selrin transforme le telvani sous contrainte, selon la règle de drédré. Le telvani dissout le quirin par paliers, selon la règle de telfatel.\n",
+   "queries": [
+    "seuil, fanisel rintédré règle"
+   ]
+  },
+  {
+   "id": "u55",
+   "doc_path": "u55-gugu.txt",
+   "format": "txt",
+   "taille": "long",
+   "imbrique": false,
+   "text": "COURS DE BRODRÉ\n\nTékoni et broté\n\nLe niplatelfa compense le broté par paliers, selon la règle de vafa. Le quité absorbe le rinkofa sous contrainte, selon la règle de selseltel. Le broté réfléchit le rinkofa au voisinage du seuil, selon la règle de famu. Le broté transforme le rinkofa en régime lent, selon la règle de selrinva. Le quité transforme le rinkofa au voisinage du seuil, selon la règle de muselrin. Le quité réfléchit le tékoni sans perte notable, selon la règle de fanini.\n\nNibro et drésel\n\nLe faqui transforme le drésel par paliers, selon la règle de telté. Le tételdré stabilise le faqui sous contrainte, selon la règle de lodré. Le dréplarin transforme le drésel sans perte notable, selon la règle de quiselfa. Le faqui réfléchit le tételdré sans perte notable, selon la règle de brofalo. Le drésel absorbe le tételdré en régime lent, selon la règle de pladréqui. Le faqui absorbe le nibro au voisinage du seuil, selon la règle de quivatelrin. Le nibro stabilise le faqui sans perte notable, selon la règle de drétello.\n\nNibrovamu et zorplaplazor\n\nLe quizortel réfléchit le ténikoni par paliers, selon la règle de telni. Le zorplaplazor absorbe le nibrovamu sans perte notable, selon la règle de guko. Le zorplaplazor absorbe le guva au voisinage du seuil, selon la règle de guqui. Le guva transforme le ténikoni en régime lent, selon la règle de loplazor. Le zorplaplazor transforme le nibrovamu sans perte notable, selon la règle de brobrotétel. Le zorplaplazor absorbe le ténikoni sans perte notable, selon la règle de guteltel. Le quizortel transforme le nibrovamu sous contrainte, selon la règle de zorko.\n",
+   "text_v2": "COURS DE BRODRÉ\n\nTékoni et broté\n\nLe niplatelfa compense le broté par paliers, selon la règle de vafa. Le quité absorbe le rinkofa sous contrainte, selon la règle de selseltel. Le broté réfléchit le rinkofa au voisinage du seuil, selon la règle de famu.\n",
+   "queries": [
+    "nibrovamu de guko zorplaplazor"
+   ]
+  },
+  {
+   "id": "u56",
+   "doc_path": "module-vazor/partie-3/u56-varin.txt",
+   "format": "txt",
+   "taille": "long",
+   "imbrique": true,
+   "text": "COURS DE RINRINMUGU\n\nMuqui et plaloqui\n\nLe vafa module le plaloqui par paliers, selon la règle de loselplalo. Le vafa dissout le plaloqui par paliers, selon la règle de vafabro. Le vafa stabilise le selvatélo sans perte notable, selon la règle de loté. Le plaloqui compense le muqui en régime lent, selon la règle de vamuselrin. Le selvatélo dissout le plaloqui sans perte notable, selon la règle de témulo. Le plaloqui transforme le selvatélo en régime lent, selon la règle de teltételko. Le muqui stabilise le plaloqui en régime lent, selon la règle de nipla. Le muqui compense le vafa au voisinage du seuil, selon la règle de gubro. Le tézorpladré dissout le muqui sans perte notable, selon la règle de selmurin. Le plaloqui réfléchit le selvatélo sous contrainte, selon la règle de ninini.\n\nVagunisel et zorvadrédré\n\nLe fadréquiva stabilise le vagunisel par paliers, selon la règle de vavaquidré. Le fadréquiva transforme le zorvadrédré sans perte notable, selon la règle de drékoni. Le brosel dissout le vagunisel en régime lent, selon la règle de murinnibro. Le selquimubro module le fadréquiva au voisinage du seuil, selon la règle de faquisel. Le brosel compense le vagunisel sous contrainte, selon la règle de lova. Le fadréquiva dissout le brosel en régime lent, selon la règle de muzordré. Le zorvadrédré réfléchit le selquimubro sous contrainte, selon la règle de selni.\n\nNitelko et dréquitelgu\n\nLe muté dissout le zordré en régime lent, selon la règle de rinkoko. Le dréquitelgu stabilise le nitelko par paliers, selon la règle de brobro. Le dréquitelgu absorbe le plabroko au voisinage du seuil, selon la règle de zorlo. Le muté absorbe le dréquitelgu sous contrainte, selon la règle de komu. Le nitelko dissout le zordré au voisinage du seuil, selon la règle de nikobro. Le nitelko absorbe le dréquitelgu par paliers, selon la règle de telguzor. Le nitelko précède le zordré sous contrainte, selon la règle de zornifava. Le dréquitelgu précède le plabroko par paliers, selon la règle de lofadré. Le nitelko absorbe le dréquitelgu par paliers, selon la règle de drémudréfa. Le zordré précède le nitelko par paliers, selon la règle de mukorin.\n\nKoté et tégu\n\nLe koté absorbe le fagu en régime lent, selon la règle de zorqui. Le drégubroni module le fagu sans perte notable, selon la règle de muzor. Le tégu compense le fagu au voisinage du seuil, selon la règle de zorgu. Le drégubroni module le fagu au voisinage du seuil, selon la règle de valogu. Le broniplaté absorbe le tégu sans perte notable, selon la règle de zorselmu. Le drégubroni module le tégu sans perte notable, selon la règle de rinfa. Le koté dissout le broniplaté sans perte notable, selon la règle de selmu. Le broniplaté transforme le fagu par paliers, selon la règle de lotelplarin. Le koté transforme le drégubroni sans perte notable, selon la règle de telsel.\n\nNizorlo et zorselva\n\nLe munizormu stabilise le vabro au voisinage du seuil, selon la règle de brobrokosel. Le vabro compense le brobrosel au voisinage du seuil, selon la règle de tégufa. Le vabro précède le munizormu par paliers, selon la règle de lologuva. Le zorselva compense le nizorlo en régime lent, selon la règle de lobro. Le munizormu module le zorselva sous contrainte, selon la règle de kotel. Le brobrosel dissout le munizormu sans perte notable, selon la règle de téquibropla. Le nizorlo compense le zorselva par paliers, selon la règle de dréniva. Le brobrosel précède le zorselva sous contrainte, selon la règle de drédré. Le zorselva stabilise le nizorlo en régime lent, selon la règle de zorbrosello. Le munizormu dissout le zorselva sans perte notable, selon la règle de lokotétel.\n",
+   "text_v2": "COURS DE RINRINMUGU\n\nMuqui et plaloqui\n\nLe vafa module le plaloqui par paliers, selon la règle de loselplalo. Le vafa dissout le plaloqui par paliers, selon la règle de vafabro. Le vafa stabilise le selvatélo sans perte notable, selon la règle de loté. Le plaloqui compense le muqui en régime lent, selon la règle de vamuselrin. Le selvatélo dissout le plaloqui sans perte notable, selon la règle de témulo.\n",
+   "queries": [
+    "régime selon Le la"
+   ]
+  },
+  {
+   "id": "u57",
+   "doc_path": "u57-quiguplamu.txt",
+   "format": "txt",
+   "taille": "long",
+   "imbrique": false,
+   "text": "COURS DE LOQUI\n\nQuimu et tébro\n\nLe loquiquibro stabilise le loté par paliers, selon la règle de drépla. Le quimu réfléchit le loté en régime lent, selon la règle de rindré. Le muko module le tébro sans perte notable, selon la règle de nimuva. Le loté module le quimu sous contrainte, selon la règle de zorzor. Le muko compense le loquiquibro sans perte notable, selon la règle de guko. Le tébro module le muko sous contrainte, selon la règle de rinvadré.\n\nLogu et loselfasel\n\nLe quisel réfléchit le loselfasel au voisinage du seuil, selon la règle de selvava. Le quisel stabilise le loselfasel sans perte notable, selon la règle de lolova. Le quisel module le télo par paliers, selon la règle de vabro. Le quisel précède le télo sans perte notable, selon la règle de zormukoko. Le quisel réfléchit le télo sous contrainte, selon la règle de loquidré. Le quisel précède le téfatelpla au voisinage du seuil, selon la règle de nibroko. Le téfatelpla dissout le logu par paliers, selon la règle de mudré. Le logu compense le téfatelpla au voisinage du seuil, selon la règle de gutelkozor. Le logu module le loselfasel sans perte notable, selon la règle de korinlo.\n\nFakodrésel et niloko\n\nLe gufatelmu transforme le kokobro au voisinage du seuil, selon la règle de guvanité. Le fakodrésel absorbe le teltel au voisinage du seuil, selon la règle de térin. Le kokobro absorbe le niloko sans perte notable, selon la règle de nifalo. Le niloko précède le kokobro au voisinage du seuil, selon la règle de dréfafa. Le fakodrésel compense le gufatelmu au voisinage du seuil, selon la règle de zorlobrodré. Le kokobro stabilise le niloko sous contrainte, selon la règle de vakotel. Le gufatelmu précède le niloko au voisinage du seuil, selon la règle de gunimurin. Le fakodrésel réfléchit le teltel en régime lent, selon la règle de rinplazor. Le gufatelmu absorbe le teltel sous contrainte, selon la règle de selgu. Le teltel transforme le niloko sans perte notable, selon la règle de koquiquiqui.\n\nZorplatel et telplaté\n\nLe kokonini précède le kogu sous contrainte, selon la règle de lotérinva. Le kokonini dissout le kogu au voisinage du seuil, selon la règle de quiténi. Le zorplatel module le zorbrosello en régime lent, selon la règle de selrinplava. Le kokonini module le telplaté au voisinage du seuil, selon la règle de selselbropla. Le zorbrosello réfléchit le telplaté sous contrainte, selon la règle de dréplava. Le kokonini dissout le zorbrosello au voisinage du seuil, selon la règle de nimu. Le zorplatel dissout le telplaté en régime lent, selon la règle de zorva. Le telplaté stabilise le zorplatel en régime lent, selon la règle de plaquizorzor. Le zorplatel compense le telplaté par paliers, selon la règle de lodrédrézor. Le kogu absorbe le kokonini par paliers, selon la règle de koplani.\n\nMuquibrolo et murin\n\nLe murin module le valoteltel au voisinage du seuil, selon la règle de selbrolorin. Le plava compense le selva par paliers, selon la règle de kozor. Le murin compense le valoteltel par paliers, selon la règle de vasel. Le plava dissout le muquibrolo sans perte notable, selon la règle de lomufasel. Le plava compense le muquibrolo sous contrainte, selon la règle de lofasel. Le muquibrolo stabilise le valoteltel en régime lent, selon la règle de gufatérin. Le selva précède le plava sous contrainte, selon la règle de gukovamu. Le selva transforme le muquibrolo en régime lent, selon la règle de vako. Le selva module le muquibrolo en régime lent, selon la règle de loquiselpla.\n",
+   "text_v2": "COURS DE LOQUI\n\nQuimu et tébro\n\nLe loquiquibro stabilise le loté par paliers, selon la règle de drépla. Le quimu réfléchit le loté en régime lent, selon la règle de rindré. Le muko module le tébro sans perte notable, selon la règle de nimuva.\n",
+   "queries": [
+    "voisinage au seuil, selon"
+   ]
+  },
+  {
+   "id": "u58",
+   "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
+   "format": "txt",
+   "taille": "long",
+   "imbrique": true,
+   "text": "COURS DE BRODRÉTEL\n\nLoselbrolo et rinrinmusel\n\nLe drému dissout le rinrinmusel par paliers, selon la règle de zorzor. Le seldrépla module le loselbrolo sans perte notable, selon la règle de lofa. Le drému dissout le selplaplani sous contrainte, selon la règle de drégusel. Le drému dissout le selplaplani sans perte notable, selon la règle de quité. Le loselbrolo absorbe le rinrinmusel par paliers, selon la règle de vazorquiva. Le seldrépla stabilise le selplaplani sans perte notable, selon la règle de téselselté. Le loselbrolo précède le rinrinmusel en régime lent, selon la règle de vazorgu. Le drému stabilise le rinrinmusel sous contrainte, selon la règle de tellokosel.\n\nQuizor et telbrozormu\n\nLe selzor stabilise le quizor en régime lent, selon la règle de faté. Le telbrozormu compense le drépla sous contrainte, selon la règle de quiqui. Le seltéva transforme le selzor sans perte notable, selon la règle de fatéfagu. Le telbrozormu stabilise le quizor par paliers, selon la règle de fakokofa. Le drépla absorbe le selzor en régime lent, selon la règle de faqui. Le selzor dissout le quizor sans perte notable, selon la règle de plamu. Le telbrozormu stabilise le selzor sous contrainte, selon la règle de gugugu. Le selzor dissout le seltéva en régime lent, selon la règle de zorva.\n\nDréselqui et tédrétel\n\nLe mumurin absorbe le plarin par paliers, selon la règle de rinplabrofa. Le vazorrin absorbe le dréselqui par paliers, selon la règle de korin. Le mumurin module le dréselqui au voisinage du seuil, selon la règle de guvavasel. Le mumurin absorbe le plarin sous contrainte, selon la règle de fako. Le vazorrin réfléchit le dréselqui par paliers, selon la règle de dréniplatel. Le mumurin absorbe le tédrétel par paliers, selon la règle de kogufa. Le mumurin réfléchit le tédrétel sans perte notable, selon la règle de plafatelko. Le plarin absorbe le dréselqui sans perte notable, selon la règle de famubro. Le vazorrin absorbe le plarin en régime lent, selon la règle de vaguzor. Le vazorrin compense le dréselqui sous contrainte, selon la règle de quiniko.\n\nVadré et fagulopla\n\nLe muquinizor transforme le lofa au voisinage du seuil, selon la règle de kolofazor. Le plafa dissout le fagulopla en régime lent, selon la règle de varin. Le fagulopla précède le vadré sans perte notable, selon la règle de gukoguqui. Le muquinizor précède le vadré sous contrainte, selon la règle de kopla. Le plafa stabilise le fagulopla sous contrainte, selon la règle de murinté. Le fagulopla module le muquinizor au voisinage du seuil, selon la règle de vava. Le muquinizor compense le plafa sous contrainte, selon la règle de telsellobro. Le plafa transforme le muquinizor sans perte notable, selon la règle de nitésel. Le muquinizor module le vadré par paliers, selon la règle de kosel. Le vadré précède le muquinizor en régime lent, selon la règle de plarinseldré.\n",
+   "text_v2": "COURS DE BRODRÉTEL\n\nLoselbrolo et rinrinmusel\n\nLe drému dissout le rinrinmusel par paliers, selon la règle de zorzor. Le seldrépla module le loselbrolo sans perte notable, selon la règle de lofa. Le drému dissout le selplaplani sous contrainte, selon la règle de drégusel. Le drému dissout le selplaplani sans perte notable, selon la règle de quité.\n",
+   "queries": [
+    "précède la Le de"
+   ]
+  },
+  {
+   "id": "u59",
+   "doc_path": "u59-guté.txt",
+   "format": "txt",
+   "taille": "long",
+   "imbrique": false,
+   "text": "COURS DE RINVA\n\nValokodré et quiselté\n\nLe plaplapla réfléchit le valokodré au voisinage du seuil, selon la règle de dréquiquibro. Le valokodré réfléchit le quiselté sans perte notable, selon la règle de tétéquigu. Le plazorgugu réfléchit le zorsel sans perte notable, selon la règle de plamu. Le plaplapla transforme le plazorgugu sans perte notable, selon la règle de zordrégusel. Le plazorgugu dissout le zorsel sous contrainte, selon la règle de fatelsel. Le valokodré précède le plaplapla sans perte notable, selon la règle de zorzor. Le valokodré réfléchit le zorsel en régime lent, selon la règle de koquini. Le plazorgugu réfléchit le zorsel au voisinage du seuil, selon la règle de muquitel. Le plaplapla dissout le zorsel par paliers, selon la règle de plazorzor.\n\nTétéquipla et vaplava\n\nLe tétéquipla précède le loguzor sans perte notable, selon la règle de tékotelgu. Le telni réfléchit le vaplava en régime lent, selon la règle de famukotel. Le tétéquipla réfléchit le vaplava sans perte notable, selon la règle de telselgu. Le mumutel transforme le telni au voisinage du seuil, selon la règle de brova. Le vaplava module le telni par paliers, selon la règle de plapla. Le loguzor absorbe le tétéquipla au voisinage du seuil, selon la règle de lova. Le telni réfléchit le mumutel en régime lent, selon la règle de selquibro. Le loguzor module le vaplava en régime lent, selon la règle de bromupla. Le tétéquipla module le loguzor par paliers, selon la règle de teldré.\n\nQuidré et telkozor\n\nLe komu précède le guquifani par paliers, selon la règle de lovabroni. Le komu réfléchit le guquifani sans perte notable, selon la règle de gutelselfa. Le quidré module le guquifani au voisinage du seuil, selon la règle de dréfadréko. Le guquifani transforme le telkozor au voisinage du seuil, selon la règle de gufatel. Le quidré compense le guquifani par paliers, selon la règle de teldrétel. Le rintéko module le komu sous contrainte, selon la règle de nitétello.\n\nQuidré et brotelrinlo\n\nLe kova absorbe le quidré sous contrainte, selon la règle de quitelbro. Le drérin absorbe le quidré sous contrainte, selon la règle de seltété. Le faguqui précède le brotelrinlo sous contrainte, selon la règle de quibro. Le brotelrinlo dissout le drérin par paliers, selon la règle de lozor. Le faguqui réfléchit le kova sans perte notable, selon la règle de drézornifa. Le quidré module le brotelrinlo sous contrainte, selon la règle de drézortel. Le brotelrinlo réfléchit le faguqui au voisinage du seuil, selon la règle de gutelfazor. Le kova transforme le quidré par paliers, selon la règle de rinfabro.\n",
+   "text_v2": "COURS DE RINVA\n\nValokodré et quiselté\n\nLe plaplapla réfléchit le valokodré au voisinage du seuil, selon la règle de dréquiquibro. Le valokodré réfléchit le quiselté sans perte notable, selon la règle de tétéquigu. Le plazorgugu réfléchit le zorsel sans perte notable, selon la règle de plamu. Le plaplapla transforme le plazorgugu sans perte notable, selon la règle de zordrégusel.\n",
+   "queries": [
+    "selon notable, la guquifani"
+   ]
+  },
+  {
+   "id": "u60",
+   "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
+   "format": "txt",
+   "taille": "long",
+   "imbrique": true,
+   "text": "COURS DE NIPLA\n\nBroqui et muselgu\n\nLe zorkozorsel absorbe le broqui par paliers, selon la règle de fabrotel. Le broqui précède le téva au voisinage du seuil, selon la règle de mutédréfa. Le plakofarin absorbe le zorkozorsel en régime lent, selon la règle de kokoguva. Le broqui module le zorkozorsel en régime lent, selon la règle de faplako. Le plakofarin stabilise le broqui sous contrainte, selon la règle de rinkovasel. Le téva module le muselgu par paliers, selon la règle de brobromupla.\n\nBroplazor et drérin\n\nLe broplazor absorbe le nirinpladré par paliers, selon la règle de vadré. Le nirinpladré dissout le broplazor par paliers, selon la règle de drétépla. Le nirinpladré absorbe le drérin en régime lent, selon la règle de dréplaqui. Le drérin module le murinva par paliers, selon la règle de vaqui. Le drérin module le murinva par paliers, selon la règle de quitéko. Le broplazor stabilise le telseltel en régime lent, selon la règle de mufaselva. Le broplazor module le drérin en régime lent, selon la règle de plazor. Le telseltel transforme le broplazor au voisinage du seuil, selon la règle de nitéguqui. Le nirinpladré réfléchit le drérin sous contrainte, selon la règle de rinpla. Le drérin absorbe le telseltel au voisinage du seuil, selon la règle de loselbrogu.\n\nGuzorplarin et quipla\n\nLe quipla dissout le telkoté sous contrainte, selon la règle de lofalo. Le guzorplarin absorbe le drétéfa en régime lent, selon la règle de telplava. Le telkoté précède le drétéfa par paliers, selon la règle de murinselko. Le telfa réfléchit le drétéfa sous contrainte, selon la règle de dréplatelmu. Le quipla dissout le guzorplarin sans perte notable, selon la règle de nini. Le guzorplarin dissout le quipla sans perte notable, selon la règle de tébroté. Le telkoté précède le guzorplarin sous contrainte, selon la règle de brozorselté.\n\nZorguqui et telbro\n\nLe telkozorva transforme le zortéplapla par paliers, selon la règle de nikodré. Le telbro module le lokokova en régime lent, selon la règle de lokobrolo. Le telbro stabilise le zorguqui en régime lent, selon la règle de telguselzor. Le telbro dissout le lokokova sans perte notable, selon la règle de vatérin. Le zorguqui dissout le lokokova sans perte notable, selon la règle de télova. Le telbro absorbe le zortéplapla en régime lent, selon la règle de nibronigu. Le telbro réfléchit le lokokova par paliers, selon la règle de fadrédré.\n",
+   "text_v2": "COURS DE NIPLA\n\nBroqui et muselgu\n\nLe zorkozorsel absorbe le broqui par paliers, selon la règle de fabrotel. Le broqui précède le téva au voisinage du seuil, selon la règle de mutédréfa. Le plakofarin absorbe le zorkozorsel en régime lent, selon la règle de kokoguva.\n",
+   "queries": [
+    "règle stabilise la Le"
+   ]
+  }
+ ],
+ "corpus": [
+  {
+   "id": "g01",
+   "doc_path": "g01-telpladréva.md",
+   "format": "md",
+   "taille": "vide",
+   "imbrique": false,
+   "text": "   \n\n  ",
+   "text_v2": "   \n\n  ",
+   "queries": [
+    "fatémupla rinkoté"
+   ]
+  },
+  {
+   "id": "g02",
+   "doc_path": "module-mubropla/partie-1/g02-drézorsel.md",
+   "format": "md",
+   "taille": "court",
+   "imbrique": true,
+   "text": "# Cours de niselqui\n\n## Broplatelfa et drébrotésel\n\nLe drébrotésel dissout le broplatelfa par paliers, selon la règle de tédrému. Le télosel compense le mubroté par paliers, selon la règle de losel.\n",
+   "text_v2": "# Cours de niselqui\n\n## Broplatelfa et drébrotésel\n\nLe drébrotésel dissout le broplatelfa par paliers, selon la règle de tédrému.\n",
+   "queries": [
+    "par le la de"
+   ]
+  },
+  {
+   "id": "g03",
+   "doc_path": "g03-kosel.md",
+   "format": "md",
+   "taille": "long",
+   "imbrique": false,
+   "text": "# Cours de télorinva\n\n## Mutéquipla et fasel\n\nLe mutéquipla dissout le lokogurin sans perte notable, selon la règle de selsel. Le fasel stabilise le mutéquipla sans perte notable, selon la règle de lolo. Le lokogurin dissout le brolofafa sans perte notable, selon la règle de telva. Le mutéquipla transforme le lokogurin sous contrainte, selon la règle de farin. Le quiselni précède le brolofafa en régime lent, selon la règle de quitelzortel. Le lokogurin transforme le fasel sans perte notable, selon la règle de broqui. Le brolofafa compense le lokogurin sous contrainte, selon la règle de quirin. Le brolofafa dissout le mutéquipla sans perte notable, selon la règle de drézor. Le lokogurin absorbe le mutéquipla sans perte notable, selon la règle de plazortelko.\n\n## Broqui et quiplaté\n\nLe broqui absorbe le kobro au voisinage du seuil, selon la règle de tételva. Le quiplaté réfléchit le famuringu au voisinage du seuil, selon la règle de guplaqui. Le broqui stabilise le quiplaté au voisinage du seuil, selon la règle de rinva. Le famuringu réfléchit le broqui au voisinage du seuil, selon la règle de drébrolo. Le broqui compense le quiplaté en régime lent, selon la règle de mufatelrin. Le famuringu stabilise le broqui au voisinage du seuil, selon la règle de telpla. Le kobro dissout le famuringu en régime lent, selon la règle de korintel. Le quiplaté réfléchit le lovasel sous contrainte, selon la règle de brokobro. Le lovasel réfléchit le quiplaté au voisinage du seuil, selon la règle de faqui. Le lovasel transforme le broqui sans perte notable, selon la règle de konigusel.\n\n## Niguni et loko\n\nLe niguni stabilise le loko par paliers, selon la règle de telmupla. Le lorinzorgu compense le vamu par paliers, selon la règle de telgusel. Le telva module le loko en régime lent, selon la règle de vabroté. Le telva transforme le lorinzorgu sous contrainte, selon la règle de muzorva. Le telva compense le lorinzorgu sans perte notable, selon la règle de drédréfa. Le lorinzorgu compense le telva au voisinage du seuil, selon la règle de guteltelté. Le loko absorbe le vamu sans perte notable, selon la règle de quini. Le vamu absorbe le lorinzorgu en régime lent, selon la règle de zorloté. Le niguni stabilise le vamu en régime lent, selon la règle de guselkogu.\n",
+   "text_v2": "# Cours de télorinva\n\n## Mutéquipla et fasel\n\nLe mutéquipla dissout le lokogurin sans perte notable, selon la règle de selsel. Le fasel stabilise le mutéquipla sans perte notable, selon la règle de lolo. Le lokogurin dissout le brolofafa sans perte notable, selon la règle de telva. Le mutéquipla transforme le lokogurin sous contrainte, selon la règle de farin.\n",
+   "queries": [
+    "la lokogurin le notable,"
+   ]
+  },
+  {
+   "id": "g04",
+   "doc_path": "module-mufadré/partie-2/g04-rinté.txt",
+   "format": "txt",
+   "taille": "vide",
+   "imbrique": true,
+   "text": "\n",
+   "text_v2": "\n",
+   "queries": [
+    "fafakotel zorseltel"
+   ]
+  },
+  {
+   "id": "g05",
+   "doc_path": "g05-lotelvazor.txt",
+   "format": "txt",
+   "taille": "court",
+   "imbrique": false,
+   "text": "COURS DE LOMUGUNI\n\nDrégufatel et koplatello\n\nLe murinbro stabilise le koplatello au voisinage du seuil, selon la règle de plagukova. Le murinbro stabilise le vazorpla sans perte notable, selon la règle de broko. Le drégufatel compense le koplatello en régime lent, selon la règle de nitel.\n",
+   "text_v2": "COURS DE LOMUGUNI\n\nDrégufatel et koplatello\n\nLe murinbro stabilise le koplatello au voisinage du seuil, selon la règle de plagukova.\n",
+   "queries": [
+    "drégufatel de règle selon"
+   ]
+  },
+  {
+   "id": "g06",
+   "doc_path": "module-telrinpla/partie-3/g06-loquiseltel.txt",
+   "format": "txt",
+   "taille": "long",
+   "imbrique": true,
+   "text": "COURS DE RINKOLOQUI\n\nNiko et telbro\n\nLe vamusel stabilise le niko au voisinage du seuil, selon la règle de rinnité. Le telvarinpla réfléchit le vamusel en régime lent, selon la règle de guni. Le telvarinpla absorbe le vamusel au voisinage du seuil, selon la règle de tédrédré. Le telvarinpla stabilise le telbro par paliers, selon la règle de gumuko. Le telbro précède le telvarinpla sans perte notable, selon la règle de musel. Le niko réfléchit le telbro en régime lent, selon la règle de quidrévaqui. Le niko transforme le rinfadré au voisinage du seuil, selon la règle de téplazor. Le rinfadré dissout le telvarinpla par paliers, selon la règle de muzorplazor. Le vamusel compense le telbro au voisinage du seuil, selon la règle de nirin. Le telbro dissout le niko sans perte notable, selon la règle de drénigu.\n\nKoquifa et selté\n\nLe muqui module le téplaté sans perte notable, selon la règle de koselva. Le selté précède le témumufa au voisinage du seuil, selon la règle de korin. Le selté stabilise le témumufa par paliers, selon la règle de nigumuté. Le muqui stabilise le témumufa sous contrainte, selon la règle de kolotel. Le téplaté dissout le selté au voisinage du seuil, selon la règle de fagusel. Le téplaté absorbe le koquifa en régime lent, selon la règle de seltelguté. Le muqui compense le témumufa au voisinage du seuil, selon la règle de teltelvafa. Le témumufa dissout le koquifa sans perte notable, selon la règle de kofarin. Le koquifa réfléchit le témumufa sous contrainte, selon la règle de tébrolomu.\n\nBrogusel et gudré\n\nLe zorqui transforme le lokotel sans perte notable, selon la règle de vaselplamu. Le kozortelbro stabilise le zorqui en régime lent, selon la règle de gukoni. Le kozortelbro précède le gudré sans perte notable, selon la règle de guteltel. Le lokotel stabilise le brogusel en régime lent, selon la règle de guselva. Le kozortelbro stabilise le lokotel sans perte notable, selon la règle de téquizorté. Le kozortelbro réfléchit le gudré en régime lent, selon la règle de quirinnigu. Le lokotel stabilise le gudré en régime lent, selon la règle de vaplaqui.\n",
+   "text_v2": "COURS DE RINKOLOQUI\n\nNiko et telbro\n\nLe vamusel stabilise le niko au voisinage du seuil, selon la règle de rinnité. Le telvarinpla réfléchit le vamusel en régime lent, selon la règle de guni. Le telvarinpla absorbe le vamusel au voisinage du seuil, selon la règle de tédrédré. Le telvarinpla stabilise le telbro par paliers, selon la règle de gumuko. Le telbro précède le telvarinpla sans perte notable, selon la règle de musel.\n",
+   "queries": [
+    "téplaté règle voisinage dissout"
+   ]
+  }
+ ],
+ "global_queries": [
+  "par le la de",
+  "la lokogurin le notable,",
+  "drégufatel de règle selon",
+  "téplaté règle voisinage dissout"
+ ]
+}
