@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-01-01T00:00:00",
+  "model": "modele-fictif",
+  "processed_docs": [
+    "verger_fictif_2024.pdf"
+  ],
+  "sources": [
+    "verger_fictif_2024.pdf"
+  ],
+  "stats": {
+    "communities": 99,
+    "edges": 99,
+    "nodes": 99,
+    "summaries": 99
+  },
+  "updated_at": "2026-01-01T00:00:00"
+}

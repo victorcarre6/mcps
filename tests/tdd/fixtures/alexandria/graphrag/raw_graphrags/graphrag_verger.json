@@ -1,0 +1,126 @@
+{
+  "nodes": [
+    {
+      "id": "pommier",
+      "type": "espece",
+      "description": "Arbre fruitier du verger fictif, porté par un porte-greffe nanisant.",
+      "source_doc": "verger_fictif_2024.pdf"
+    },
+    {
+      "id": "tavelure",
+      "type": "maladie",
+      "description": "Maladie fongique des feuilles et des fruits du pommier, favorisée par les printemps humides.",
+      "source_doc": "verger_fictif_2024.pdf"
+    },
+    {
+      "id": "venturia fictiva",
+      "type": "champignon",
+      "description": "Champignon imaginaire responsable de la tavelure dans ce corpus de test.",
+      "source_doc": "mycologie_inventee.pdf"
+    },
+    {
+      "id": "bouillie cuivrique",
+      "type": "traitement",
+      "description": "Traitement préventif à base de cuivre contre la tavelure.",
+      "source_doc": "verger_fictif_2024.pdf"
+    },
+    {
+      "id": "abeille charpentière",
+      "type": "pollinisateur",
+      "description": "Pollinisateur solitaire actif pendant la floraison.",
+      "source_doc": "pollinisation_fictive.pdf"
+    },
+    {
+      "id": "floraison",
+      "type": "stade",
+      "description": "Stade phénologique où les fleurs du pommier s'ouvrent.",
+      "source_doc": "pollinisation_fictive.pdf"
+    },
+    {
+      "id": "porte-greffe m9",
+      "type": "materiel",
+      "description": "Porte-greffe nanisant qui limite la vigueur du pommier.",
+      "source_doc": "verger_fictif_2024.pdf"
+    },
+    {
+      "id": "taille d'hiver",
+      "type": "pratique",
+      "description": "Taille de formation réalisée hors végétation.",
+      "source_doc": "verger_fictif_2024.pdf"
+    },
+    {
+      "id": "carpocapse",
+      "type": "ravageur",
+      "description": "Papillon dont la larve creuse les fruits du pommier.",
+      "source_doc": "ravageurs_inventes.pdf"
+    },
+    {
+      "id": "pommier",
+      "type": "espece",
+      "description": "Doublon du nœud pommier : le premier l'emporte ou est écrasé selon le chargeur.",
+      "source_doc": "doublon.pdf"
+    }
+  ],
+  "edges": [
+    {
+      "source": "pommier",
+      "target": "tavelure",
+      "relation": "atteint par",
+      "weight": 3
+    },
+    {
+      "source": "tavelure",
+      "target": "venturia fictiva",
+      "relation": "causée par",
+      "weight": 2
+    },
+    {
+      "source": "bouillie cuivrique",
+      "target": "tavelure",
+      "relation": "limite",
+      "weight": 2
+    },
+    {
+      "source": "abeille charpentière",
+      "target": "floraison",
+      "relation": "pollinise pendant",
+      "weight": 1
+    },
+    {
+      "source": "pommier",
+      "target": "floraison",
+      "relation": "traverse",
+      "weight": 1
+    },
+    {
+      "source": "pommier",
+      "target": "porte-greffe m9",
+      "relation": "greffé sur",
+      "weight": 2
+    },
+    {
+      "source": "taille d'hiver",
+      "target": "pommier",
+      "relation": "s'applique à",
+      "weight": 1
+    },
+    {
+      "source": "carpocapse",
+      "target": "pommier",
+      "relation": "attaque",
+      "weight": 2
+    },
+    {
+      "source": "tavelure",
+      "target": "pommier",
+      "relation": "touche",
+      "weight": 1
+    },
+    {
+      "source": "pommier",
+      "target": "fantôme",
+      "relation": "relié à un nœud absent",
+      "weight": 1
+    }
+  ]
+}

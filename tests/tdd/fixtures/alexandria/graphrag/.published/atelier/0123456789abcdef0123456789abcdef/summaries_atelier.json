@@ -1,0 +1,33 @@
+[
+  {
+    "community_id": 0,
+    "title": "Cuisson au four à bois",
+    "size": 4,
+    "key_concepts": [
+      "four à bois",
+      "émail cendré"
+    ],
+    "members": [
+      "grès",
+      "four à bois",
+      "émail cendré",
+      "cuisson réductrice"
+    ],
+    "summary": "Le grès cuit dans le four à bois ; ses cendres donnent l'émail cendré, coloré par la cuisson réductrice.",
+    "fingerprint": "empreinte-fictive-0"
+  },
+  {
+    "community_id": 1,
+    "title": "Gestes de la potière",
+    "size": 2,
+    "key_concepts": [
+      "tournassage"
+    ],
+    "members": [
+      "potière fictive",
+      "tournassage"
+    ],
+    "summary": "La potière fictive reprend ses pièces par tournassage.",
+    "fingerprint": "empreinte-fictive-1"
+  }
+]

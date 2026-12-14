@@ -1,0 +1,11 @@
+{
+  "nodes": [
+    {
+      "id": "ancienne version",
+      "type": "obsolete",
+      "description": "Copie plate périmée.",
+      "sources": []
+    }
+  ],
+  "edges": []
+}

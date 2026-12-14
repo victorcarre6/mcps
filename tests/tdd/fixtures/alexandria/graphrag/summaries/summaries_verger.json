@@ -1,0 +1,37 @@
+[
+  {
+    "community_id": 0,
+    "title": "Conduite du pommier et floraison",
+    "size": 5,
+    "key_concepts": [
+      "pommier",
+      "floraison",
+      "porte-greffe m9"
+    ],
+    "members": [
+      "pommier",
+      "porte-greffe m9",
+      "taille d'hiver",
+      "floraison",
+      "abeille charpentière"
+    ],
+    "summary": "Le pommier fictif est greffé sur un porte-greffe nanisant, taillé en hiver et pollinisé pendant la floraison par l'abeille charpentière."
+  },
+  {
+    "community_id": 1,
+    "title": "Maladies et ravageurs du verger",
+    "size": 4,
+    "key_concepts": [
+      "tavelure",
+      "carpocapse",
+      "bouillie cuivrique"
+    ],
+    "members": [
+      "tavelure",
+      "venturia fictiva",
+      "bouillie cuivrique",
+      "carpocapse"
+    ],
+    "summary": "La tavelure, causée par venturia fictiva, se limite par la bouillie cuivrique ; le carpocapse attaque les fruits. La tavelure reste la maladie principale."
+  }
+]

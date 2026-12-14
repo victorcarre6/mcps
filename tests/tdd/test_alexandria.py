@@ -1,4 +1,5 @@
-"""Alexandria : santé (C7), auth bearer (C8) et lancement (C5/C6), sur l'application HTTP réelle."""
+"""Alexandria : graphes fictifs, schéma MCP (C2/C3), santé (C7), auth bearer (C8) et lancement (C5/C6)."""
+import asyncio
 import contextlib
 import io
 import sys
@@ -7,14 +8,25 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from fastmcp import Client
 from starlette.testclient import TestClient
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
-# nom de module unique : Chiron occupe déjà `server` et `config` dans ce processus
+# noms de modules uniques : Chiron occupe déjà `server` et `config` dans ce processus
 sys.path.insert(0, str(ROOT / "servers" / "alexandria"))
 
 import alexandria  # noqa: E402
+import graphs  # noqa: E402
+
+# graphes fictifs : `verger` en disposition plate, `atelier` publié avec une copie plate périmée, `ruche` publié seul
+GRAPHS = Path(__file__).resolve().parent / "fixtures" / "alexandria" / "graphrag"
+ROWS_OUT = {
+    "properties": {"result": {"items": {"additionalProperties": True, "type": "object"}, "type": "array"}},
+    "required": ["result"],
+    "type": "object",
+    "x-fastmcp-wrap-result": True,
+}
 
 INITIALIZE = {
     "jsonrpc": "2.0",
@@ -45,6 +57,75 @@ def post_initialize(token, bearer):
         response = client.post("/mcp", json=INITIALIZE, headers=headers)
 
     return response.status_code
+
+
+def without_descriptions(schema):
+    """Copie du schéma sans les clés `description`, à toute profondeur."""
+
+    if isinstance(schema, dict):
+        return {k: without_descriptions(v) for k, v in schema.items() if k != "description"}
+    if isinstance(schema, list):
+        return [without_descriptions(v) for v in schema]
+
+    return schema
+
+
+async def list_tools():
+    async with Client(alexandria.create_server(GRAPHS)) as client:
+        return await client.list_tools()
+
+
+async def call(name, arguments):
+    async with Client(alexandria.create_server(GRAPHS)) as client:
+        return await client.call_tool(name, arguments, raise_on_error=False)
+
+
+class GraphsTest(unittest.TestCase):
+    def test_lists_flat_and_published_graphs(self):
+        # marqueurs sans génération ou à version invalide écartés
+        self.assertEqual(graphs.list_projects(GRAPHS), ["atelier", "ruche", "verger"])
+
+    def test_counts_follow_the_loaded_graph(self):
+        # verger : nœud en double compté une fois, arête inversée en double, arête vers un nœud absent ignorée
+        self.assertEqual(graphs.counts(GRAPHS, "verger"), {"project": "verger", "entities": 9, "relations": 8, "communities": 2})
+
+    def test_published_generation_wins_over_flat_copy(self):
+        self.assertEqual(graphs.counts(GRAPHS, "atelier"), {"project": "atelier", "entities": 6, "relations": 5, "communities": 2})
+
+    def test_missing_communities_file_counts_zero(self):
+        self.assertEqual(graphs.counts(GRAPHS, "ruche"), {"project": "ruche", "entities": 1, "relations": 0, "communities": 0})
+
+    def test_unknown_project_is_a_clear_error(self):
+        for project in ("inconnu", "../verger", "fantome", "casse"):
+            with self.subTest(project=project), self.assertRaises(ValueError) as raised:
+                graphs.resolve(GRAPHS, project)
+
+            self.assertEqual(str(raised.exception), f"graphe inconnu : '{project}' ; graphes disponibles : atelier, ruche, verger")
+
+    def test_missing_graphs_dir_lists_nothing(self):
+        self.assertEqual(graphs.list_projects(GRAPHS / "absent"), [])
+
+
+class SchemaTest(unittest.TestCase):
+    def test_schema_without_descriptions(self):
+        tools = asyncio.run(list_tools())
+        actual = {
+            tool.name: {"input": without_descriptions(tool.inputSchema), "output": without_descriptions(tool.outputSchema)}
+            for tool in tools
+        }
+
+        self.assertEqual(actual, {
+            "list_graphs": {"input": {"additionalProperties": False, "properties": {}, "type": "object"}, "output": ROWS_OUT},
+        })
+
+    def test_list_graphs_through_client(self):
+        result = asyncio.run(call("list_graphs", {}))
+
+        self.assertEqual(result.structured_content, {"result": [
+            {"project": "atelier", "entities": 6, "relations": 5, "communities": 2},
+            {"project": "ruche", "entities": 1, "relations": 0, "communities": 0},
+            {"project": "verger", "entities": 9, "relations": 8, "communities": 2},
+        ]})
 
 
 class HealthzTest(unittest.TestCase):

@@ -1,0 +1,84 @@
+{
+  "nodes": [
+    {
+      "id": "grès",
+      "type": "materiau",
+      "description": "Argile vitrifiée à haute température dans l'atelier fictif.",
+      "sources": [
+        "atelier_imaginaire.pdf"
+      ]
+    },
+    {
+      "id": "four à bois",
+      "type": "equipement",
+      "description": "Four chauffé au bois qui atteint la température du grès.",
+      "sources": [
+        "atelier_imaginaire.pdf"
+      ]
+    },
+    {
+      "id": "émail cendré",
+      "type": "technique",
+      "description": "Émail obtenu à partir des cendres du four à bois.",
+      "sources": [
+        "emaux_inventes.pdf"
+      ]
+    },
+    {
+      "id": "cuisson réductrice",
+      "type": "procede",
+      "description": "Cuisson pauvre en oxygène qui change la couleur de l'émail.",
+      "sources": [
+        "emaux_inventes.pdf"
+      ]
+    },
+    {
+      "id": "potière fictive",
+      "type": "personne",
+      "description": "Personnage inventé qui tourne et cuit les pièces.",
+      "sources": [
+        "atelier_imaginaire.pdf"
+      ]
+    },
+    {
+      "id": "tournassage",
+      "type": "geste",
+      "description": "Reprise au tour d'une pièce à consistance cuir.",
+      "sources": [
+        "atelier_imaginaire.pdf"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "grès",
+      "target": "four à bois",
+      "relation": "cuit dans",
+      "weight": 2
+    },
+    {
+      "source": "émail cendré",
+      "target": "four à bois",
+      "relation": "issu de",
+      "weight": 1
+    },
+    {
+      "source": "cuisson réductrice",
+      "target": "émail cendré",
+      "relation": "colore",
+      "weight": 2
+    },
+    {
+      "source": "potière fictive",
+      "target": "tournassage",
+      "relation": "pratique",
+      "weight": 1
+    },
+    {
+      "source": "potière fictive",
+      "target": "four à bois",
+      "relation": "conduit",
+      "weight": 1
+    }
+  ]
+}

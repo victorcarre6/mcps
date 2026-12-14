@@ -1,0 +1,13 @@
+{
+  "nodes": [
+    {
+      "id": "ruche fictive",
+      "type": "habitat",
+      "description": "Ruche inventée, publiée seule, sans fichier de communautés.",
+      "sources": [
+        "rucher_imaginaire.pdf"
+      ]
+    }
+  ],
+  "edges": []
+}

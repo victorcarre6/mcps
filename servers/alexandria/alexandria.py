@@ -21,6 +21,8 @@ from fastmcp.server.auth import StaticTokenVerifier
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
+import graphs
+
 SERVICE = "alexandria-mcp"
 
 
@@ -39,6 +41,16 @@ def create_server(graphs_dir):
 
     graphs_dir = Path(graphs_dir)
     mcp = FastMCP(SERVICE, auth=bearer_auth())
+
+    @mcp.tool
+    def list_graphs() -> list[dict]:
+        """Liste les graphes GraphRAG interrogeables ; à appeler d'abord pour choisir le `project` des autres outils.
+
+        Retourne [{project, entities, relations, communities}] trié par nom de projet.
+        """
+
+        # ponytail: relit chaque graphe à chaque appel ; cache par chemin et mtime si la latence gêne
+        return [graphs.counts(graphs_dir, project) for project in graphs.list_projects(graphs_dir)]
 
     @mcp.custom_route("/healthz", methods=["GET"])
     async def healthz(_: Request) -> JSONResponse:
