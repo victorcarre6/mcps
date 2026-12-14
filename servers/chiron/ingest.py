@@ -37,6 +37,9 @@ _UPSERT = """
 
 _PRUNE = "DELETE FROM chunks WHERE doc_path = %s AND chunk_idx >= %s"
 
+# documents de la base absents de la source (cours supprimés ou déplacés)
+_PURGE = "DELETE FROM chunks WHERE doc_path <> ALL(%s)"
+
 
 def _connect() -> psycopg.Connection:
     conn = psycopg.connect(settings.dsn, autocommit=False)
@@ -59,11 +62,16 @@ def ingest() -> None:
     if not source.exists():
         raise SystemExit(f"[chiron] source introuvable : {source}")
 
+    # source vide (montage absent, mauvais chemin) : refus, la purge viderait l'index
+    files = list(_iter_files(source))
+    if not files:
+        raise SystemExit(f"[chiron] aucun cours sous {source} : ingestion et purge refusées")
+
     conn = _connect()
     total_chunks = total_docs = 0
+    present = [str(path.relative_to(source)) for path in files]
     try:
-        for path in _iter_files(source):
-            rel = str(path.relative_to(source))
+        for path, rel in zip(files, present):
             text = path.read_text(encoding="utf-8", errors="ignore")
             chunks = chunk_text(text)   # découpage sémantique (embeddings Gpuhost, cf. chunking.py)
             if not chunks:
@@ -86,10 +94,16 @@ def ingest() -> None:
             total_chunks += len(chunks)
             total_docs += 1
             print(f"[chiron] {rel}: {len(chunks)} chunks")
+
+        # retrait des documents absents de la source
+        with conn.cursor() as cur:
+            cur.execute(_PURGE, (present,))
+            purged = cur.rowcount
+        conn.commit()
     finally:
         conn.close()
 
-    print(f"[chiron] terminé — {total_docs} docs, {total_chunks} chunks.")
+    print(f"[chiron] terminé — {total_docs} docs, {total_chunks} chunks, {purged} chunks de documents absents retirés.")
 
 
 if __name__ == "__main__":
