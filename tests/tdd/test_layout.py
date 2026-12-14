@@ -35,13 +35,17 @@ class LayoutTest(unittest.TestCase):
         self.assertIn("mnemosyne/", (ROOT / "lab" / "archive" / "INVENTAIRE.md").read_text(encoding="utf-8"))
 
     def test_relative_links_resolve(self):
-        for name in ("README.md", "AGENTS.md"):
-            text = (ROOT / name).read_text(encoding="utf-8")
+        docs = [ROOT / "README.md", ROOT / "AGENTS.md", *sorted((ROOT / "docs").rglob("*.md"))]
+        for doc in docs:
+            text = doc.read_text(encoding="utf-8")
             targets = re.findall(r"\]\(([^)#\s]+)", text)
             relative = [t for t in targets if "://" not in t]
             for target in relative:
-                with self.subTest(doc=name, link=target):
-                    self.assertTrue((ROOT / target).exists())
+                with self.subTest(doc=doc.name, link=target):
+                    self.assertTrue((doc.parent / target).exists())
+
+    def test_readme_links_convention(self):
+        self.assertIn("](docs/servers/CONVENTION.md)", (ROOT / "README.md").read_text(encoding="utf-8"))
 
     def test_docs_do_not_tell_to_pull(self):
         for name in ("README.md", "AGENTS.md"):

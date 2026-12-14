@@ -54,5 +54,7 @@ La livraison depuis ce dépôt passera par `deploy/<hôte>/`. D'ici là, rien n'
 
 ## Voir aussi
 
+- [Convention des serveurs](docs/servers/CONVENTION.md) : checklist commune et état de chaque serveur.
+
 Le catalogue « Serveurs MCPs » d'Omphalos décrivait ce que chaque serveur expose. Son emplacement
 actuel reste à confirmer.
