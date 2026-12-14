@@ -1964,22 +1964,32 @@
    }
   },
   "u23": {
-   "sha": "3b7396a254ca73793b03ae19c22910a66c8cdcf81e7cb4c488e252d7abdf440a",
+   "sha": "dabf14206d5911bdca83f058febcb16f9e50c7da77fa0efcf60bdf8c0fb84030",
    "result": {
     "ingest_v1": [
      {
       "doc_path": "u23-drému.md",
       "chunk_idx": 0,
-      "content_len": 1272,
-      "content_sha": "70cc23da2995",
+      "content_len": 859,
+      "content_sha": "37e34e2f060f",
       "metadata": {
        "source": "u23-drému.md"
       },
-      "embedding_md5": "6f03ac49c538"
+      "embedding_md5": "f29dbb6d11e9"
      },
      {
       "doc_path": "u23-drému.md",
       "chunk_idx": 1,
+      "content_len": 411,
+      "content_sha": "6a68bed38fe2",
+      "metadata": {
+       "source": "u23-drému.md"
+      },
+      "embedding_md5": "2e011f066c10"
+     },
+     {
+      "doc_path": "u23-drému.md",
+      "chunk_idx": 2,
       "content_len": 736,
       "content_sha": "fd4df6e7dd56",
       "metadata": {
@@ -1989,7 +1999,7 @@
      },
      {
       "doc_path": "u23-drému.md",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "content_len": 634,
       "content_sha": "98dc3ae04cb9",
       "metadata": {
@@ -2001,17 +2011,17 @@
     "search_default_k": [
      {
       "doc_path": "u23-drému.md",
-      "chunk_idx": 0,
-      "score": 0.316254,
+      "chunk_idx": 1,
+      "score": 0.447075,
       "metadata": {
        "source": "u23-drému.md"
       },
-      "content_len": 1272,
-      "content_sha": "70cc23da2995"
+      "content_len": 411,
+      "content_sha": "6a68bed38fe2"
      },
      {
       "doc_path": "u23-drému.md",
-      "chunk_idx": 1,
+      "chunk_idx": 2,
       "score": 0.239008,
       "metadata": {
        "source": "u23-drému.md"
@@ -2021,7 +2031,7 @@
      },
      {
       "doc_path": "u23-drému.md",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "score": 0.237322,
       "metadata": {
        "source": "u23-drému.md"
@@ -2033,17 +2043,17 @@
     "search_doc_k2": [
      {
       "doc_path": "u23-drému.md",
-      "chunk_idx": 0,
-      "score": 0.316254,
+      "chunk_idx": 1,
+      "score": 0.447075,
       "metadata": {
        "source": "u23-drému.md"
       },
-      "content_len": 1272,
-      "content_sha": "70cc23da2995"
+      "content_len": 411,
+      "content_sha": "6a68bed38fe2"
      },
      {
       "doc_path": "u23-drému.md",
-      "chunk_idx": 1,
+      "chunk_idx": 2,
       "score": 0.239008,
       "metadata": {
        "source": "u23-drému.md"
@@ -2060,8 +2070,8 @@
       "metadata": {
        "source": "u23-drému.md"
       },
-      "content_len": 1272,
-      "content_sha": "70cc23da2995"
+      "content_len": 859,
+      "content_sha": "37e34e2f060f"
      },
      {
       "doc_path": "u23-drému.md",
@@ -2069,14 +2079,14 @@
       "metadata": {
        "source": "u23-drému.md"
       },
-      "content_len": 736,
-      "content_sha": "fd4df6e7dd56"
+      "content_len": 411,
+      "content_sha": "6a68bed38fe2"
      }
     ],
     "get_chunk_last": [
      {
       "doc_path": "u23-drému.md",
-      "chunk_idx": 1,
+      "chunk_idx": 2,
       "metadata": {
        "source": "u23-drému.md"
       },
@@ -2085,7 +2095,7 @@
      },
      {
       "doc_path": "u23-drému.md",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "metadata": {
        "source": "u23-drému.md"
       },
@@ -2100,12 +2110,21 @@
       "metadata": {
        "source": "u23-drému.md"
       },
-      "content_len": 1272,
-      "content_sha": "70cc23da2995"
+      "content_len": 859,
+      "content_sha": "37e34e2f060f"
      },
      {
       "doc_path": "u23-drému.md",
       "chunk_idx": 1,
+      "metadata": {
+       "source": "u23-drému.md"
+      },
+      "content_len": 411,
+      "content_sha": "6a68bed38fe2"
+     },
+     {
+      "doc_path": "u23-drému.md",
+      "chunk_idx": 2,
       "metadata": {
        "source": "u23-drému.md"
       },
@@ -2114,7 +2133,7 @@
      },
      {
       "doc_path": "u23-drému.md",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "metadata": {
        "source": "u23-drému.md"
       },
@@ -2125,11 +2144,11 @@
     "list_courses": [
      {
       "doc_path": "u23-drému.md",
-      "chunks": 3
+      "chunks": 4
      }
     ],
     "course_stats": {
-     "chunks": 3,
+     "chunks": 4,
      "docs": 1
     },
     "ingest_v2": [
@@ -2154,36 +2173,36 @@
       "embedding_md5": "2a2066a73457"
      }
     ],
-    "get_chunk_old_last": [
-     {
-      "doc_path": "u23-drému.md",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "u23-drému.md"
-      },
-      "content_len": 168,
-      "content_sha": "e8275b35afb1"
-     }
-    ]
+    "get_chunk_old_last": []
    }
   },
   "u24": {
-   "sha": "8c77bd472c0bb3ddeee5e8ec78e1d055f3f78bfd96d3e290cddd003446e1f2a0",
+   "sha": "2cd5a604e87332f6e381c063d2d065c010f18d00a69748431474e6a3c61e050f",
    "result": {
     "ingest_v1": [
      {
       "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
       "chunk_idx": 0,
-      "content_len": 1317,
-      "content_sha": "8baa5294ea47",
+      "content_len": 805,
+      "content_sha": "2436fb096582",
       "metadata": {
        "source": "module-selqui/partie-1/u24-broloplatel.md"
       },
-      "embedding_md5": "1561e8554192"
+      "embedding_md5": "06e8624cbf78"
      },
      {
       "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
       "chunk_idx": 1,
+      "content_len": 510,
+      "content_sha": "5d45325d74e2",
+      "metadata": {
+       "source": "module-selqui/partie-1/u24-broloplatel.md"
+      },
+      "embedding_md5": "1327ea774191"
+     },
+     {
+      "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
+      "chunk_idx": 2,
       "content_len": 258,
       "content_sha": "a8237b2ef84d",
       "metadata": {
@@ -2193,67 +2212,87 @@
      },
      {
       "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
-      "chunk_idx": 2,
-      "content_len": 1813,
-      "content_sha": "d8879080c7d2",
+      "chunk_idx": 3,
+      "content_len": 775,
+      "content_sha": "6feaa707c083",
       "metadata": {
        "source": "module-selqui/partie-1/u24-broloplatel.md"
       },
-      "embedding_md5": "ae615107df20"
+      "embedding_md5": "bf8e2e1f3c39"
+     },
+     {
+      "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
+      "chunk_idx": 4,
+      "content_len": 801,
+      "content_sha": "96817912f29c",
+      "metadata": {
+       "source": "module-selqui/partie-1/u24-broloplatel.md"
+      },
+      "embedding_md5": "0494ea4b1d31"
+     },
+     {
+      "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
+      "chunk_idx": 5,
+      "content_len": 235,
+      "content_sha": "53206800f753",
+      "metadata": {
+       "source": "module-selqui/partie-1/u24-broloplatel.md"
+      },
+      "embedding_md5": "08b0b5d46d09"
      }
     ],
     "search_default_k": [
      {
       "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
-      "chunk_idx": 2,
-      "score": 0.117298,
+      "chunk_idx": 3,
+      "score": 0.149127,
       "metadata": {
        "source": "module-selqui/partie-1/u24-broloplatel.md"
       },
-      "content_len": 1813,
-      "content_sha": "d8879080c7d2"
+      "content_len": 775,
+      "content_sha": "6feaa707c083"
      },
      {
       "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
-      "chunk_idx": 1,
+      "chunk_idx": 4,
+      "score": 0.11603,
+      "metadata": {
+       "source": "module-selqui/partie-1/u24-broloplatel.md"
+      },
+      "content_len": 801,
+      "content_sha": "96817912f29c"
+     },
+     {
+      "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
+      "chunk_idx": 2,
       "score": 0.067645,
       "metadata": {
        "source": "module-selqui/partie-1/u24-broloplatel.md"
       },
       "content_len": 258,
       "content_sha": "a8237b2ef84d"
-     },
-     {
-      "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
-      "chunk_idx": 0,
-      "score": 0.041528,
-      "metadata": {
-       "source": "module-selqui/partie-1/u24-broloplatel.md"
-      },
-      "content_len": 1317,
-      "content_sha": "8baa5294ea47"
      }
     ],
     "search_doc_k2": [
      {
       "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
-      "chunk_idx": 2,
-      "score": 0.117298,
+      "chunk_idx": 3,
+      "score": 0.149127,
       "metadata": {
        "source": "module-selqui/partie-1/u24-broloplatel.md"
       },
-      "content_len": 1813,
-      "content_sha": "d8879080c7d2"
+      "content_len": 775,
+      "content_sha": "6feaa707c083"
      },
      {
       "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
-      "chunk_idx": 1,
-      "score": 0.067645,
+      "chunk_idx": 4,
+      "score": 0.11603,
       "metadata": {
        "source": "module-selqui/partie-1/u24-broloplatel.md"
       },
-      "content_len": 258,
-      "content_sha": "a8237b2ef84d"
+      "content_len": 801,
+      "content_sha": "96817912f29c"
      }
     ],
     "search_absent_doc": [],
@@ -2264,8 +2303,8 @@
       "metadata": {
        "source": "module-selqui/partie-1/u24-broloplatel.md"
       },
-      "content_len": 1317,
-      "content_sha": "8baa5294ea47"
+      "content_len": 805,
+      "content_sha": "2436fb096582"
      },
      {
       "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
@@ -2273,43 +2312,43 @@
       "metadata": {
        "source": "module-selqui/partie-1/u24-broloplatel.md"
       },
-      "content_len": 258,
-      "content_sha": "a8237b2ef84d"
+      "content_len": 510,
+      "content_sha": "5d45325d74e2"
      }
     ],
     "get_chunk_last": [
      {
       "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
-      "chunk_idx": 1,
+      "chunk_idx": 4,
       "metadata": {
        "source": "module-selqui/partie-1/u24-broloplatel.md"
       },
-      "content_len": 258,
-      "content_sha": "a8237b2ef84d"
+      "content_len": 801,
+      "content_sha": "96817912f29c"
      },
      {
       "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
-      "chunk_idx": 2,
+      "chunk_idx": 5,
       "metadata": {
        "source": "module-selqui/partie-1/u24-broloplatel.md"
       },
-      "content_len": 1813,
-      "content_sha": "d8879080c7d2"
+      "content_len": 235,
+      "content_sha": "53206800f753"
      }
     ],
     "get_chunk_mid_w2": [
      {
       "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
-      "chunk_idx": 0,
+      "chunk_idx": 1,
       "metadata": {
        "source": "module-selqui/partie-1/u24-broloplatel.md"
       },
-      "content_len": 1317,
-      "content_sha": "8baa5294ea47"
+      "content_len": 510,
+      "content_sha": "5d45325d74e2"
      },
      {
       "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
-      "chunk_idx": 1,
+      "chunk_idx": 2,
       "metadata": {
        "source": "module-selqui/partie-1/u24-broloplatel.md"
       },
@@ -2318,22 +2357,40 @@
      },
      {
       "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "metadata": {
        "source": "module-selqui/partie-1/u24-broloplatel.md"
       },
-      "content_len": 1813,
-      "content_sha": "d8879080c7d2"
+      "content_len": 775,
+      "content_sha": "6feaa707c083"
+     },
+     {
+      "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
+      "chunk_idx": 4,
+      "metadata": {
+       "source": "module-selqui/partie-1/u24-broloplatel.md"
+      },
+      "content_len": 801,
+      "content_sha": "96817912f29c"
+     },
+     {
+      "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
+      "chunk_idx": 5,
+      "metadata": {
+       "source": "module-selqui/partie-1/u24-broloplatel.md"
+      },
+      "content_len": 235,
+      "content_sha": "53206800f753"
      }
     ],
     "list_courses": [
      {
       "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
-      "chunks": 3
+      "chunks": 6
      }
     ],
     "course_stats": {
-     "chunks": 3,
+     "chunks": 6,
      "docs": 1
     },
     "ingest_v2": [
@@ -2358,17 +2415,7 @@
       "embedding_md5": "a141078c2ca1"
      }
     ],
-    "get_chunk_old_last": [
-     {
-      "doc_path": "module-selqui/partie-1/u24-broloplatel.md",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "module-selqui/partie-1/u24-broloplatel.md"
-      },
-      "content_len": 159,
-      "content_sha": "a82aa96b0ccb"
-     }
-    ]
+    "get_chunk_old_last": []
    }
   },
   "u25": {
@@ -2556,7 +2603,7 @@
    }
   },
   "u26": {
-   "sha": "fe0956bc9ffdda7ce4860d520aca155086e450d680aeab649123904d08f37474",
+   "sha": "10c31eefd720794b1e86a7c3f4411fcd4eb3e05206099276fb36d19d30a26920",
    "result": {
     "ingest_v1": [
      {
@@ -2572,76 +2619,96 @@
      {
       "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
       "chunk_idx": 1,
-      "content_len": 1356,
-      "content_sha": "f0b58b52cbcc",
+      "content_len": 807,
+      "content_sha": "c27fa762a579",
       "metadata": {
        "source": "module-loquiniqui/partie-2/u26-drétello.md"
       },
-      "embedding_md5": "cdb020ea56c3"
+      "embedding_md5": "582b93266991"
      },
      {
       "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
       "chunk_idx": 2,
-      "content_len": 1614,
-      "content_sha": "1f03ed2ec5c8",
+      "content_len": 548,
+      "content_sha": "71d2b3268d92",
       "metadata": {
        "source": "module-loquiniqui/partie-2/u26-drétello.md"
       },
-      "embedding_md5": "3036a6c088c2"
+      "embedding_md5": "06ee91c79279"
+     },
+     {
+      "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
+      "chunk_idx": 3,
+      "content_len": 841,
+      "content_sha": "98ea9a7fb5da",
+      "metadata": {
+       "source": "module-loquiniqui/partie-2/u26-drétello.md"
+      },
+      "embedding_md5": "07cb5528a772"
+     },
+     {
+      "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
+      "chunk_idx": 4,
+      "content_len": 771,
+      "content_sha": "0e3a727d2d7e",
+      "metadata": {
+       "source": "module-loquiniqui/partie-2/u26-drétello.md"
+      },
+      "embedding_md5": "606ce6173090"
      }
     ],
     "search_default_k": [
      {
       "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
-      "chunk_idx": 2,
-      "score": 0.605136,
+      "chunk_idx": 4,
+      "score": 0.621073,
       "metadata": {
        "source": "module-loquiniqui/partie-2/u26-drétello.md"
       },
-      "content_len": 1614,
-      "content_sha": "1f03ed2ec5c8"
+      "content_len": 771,
+      "content_sha": "0e3a727d2d7e"
      },
      {
       "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
       "chunk_idx": 1,
-      "score": 0.574608,
+      "score": 0.557147,
       "metadata": {
        "source": "module-loquiniqui/partie-2/u26-drétello.md"
       },
-      "content_len": 1356,
-      "content_sha": "f0b58b52cbcc"
+      "content_len": 807,
+      "content_sha": "c27fa762a579"
      },
      {
       "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
-      "chunk_idx": 0,
-      "score": 0.450967,
+      "chunk_idx": 2,
+      "score": 0.551135,
       "metadata": {
        "source": "module-loquiniqui/partie-2/u26-drétello.md"
       },
-      "content_len": 189,
-      "content_sha": "c8b872e2b654"
+      "content_len": 548,
+      "content_sha": "71d2b3268d92"
      }
     ],
     "search_doc_k2": [
      {
       "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
-      "chunk_idx": 2,
-      "score": 0.605136,
+      "chunk_idx": 4,
+      "score": 0.621073,
       "metadata": {
        "source": "module-loquiniqui/partie-2/u26-drétello.md"
       },
-      "content_len": 1614,
-      "content_sha": "1f03ed2ec5c8"
+      "content_len": 771,
+      "content_sha": "0e3a727d2d7e"
      },
      {
       "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
       "chunk_idx": 1,
-      "score": 0.574608,
+      "score": 0.557147,
       "metadata": {
        "source": "module-loquiniqui/partie-2/u26-drétello.md"
       },
-      "content_len": 1356,
-      "content_sha": "f0b58b52cbcc"
+      "content_len": 807,
+      "content_sha": "c27fa762a579"
      }
     ],
     "search_absent_doc": [],
@@ -2661,28 +2728,28 @@
       "metadata": {
        "source": "module-loquiniqui/partie-2/u26-drétello.md"
       },
-      "content_len": 1356,
-      "content_sha": "f0b58b52cbcc"
+      "content_len": 807,
+      "content_sha": "c27fa762a579"
      }
     ],
     "get_chunk_last": [
      {
       "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
-      "chunk_idx": 1,
+      "chunk_idx": 3,
       "metadata": {
        "source": "module-loquiniqui/partie-2/u26-drétello.md"
       },
-      "content_len": 1356,
-      "content_sha": "f0b58b52cbcc"
+      "content_len": 841,
+      "content_sha": "98ea9a7fb5da"
      },
      {
       "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
-      "chunk_idx": 2,
+      "chunk_idx": 4,
       "metadata": {
        "source": "module-loquiniqui/partie-2/u26-drétello.md"
       },
-      "content_len": 1614,
-      "content_sha": "1f03ed2ec5c8"
+      "content_len": 771,
+      "content_sha": "0e3a727d2d7e"
      }
     ],
     "get_chunk_mid_w2": [
@@ -2701,8 +2768,8 @@
       "metadata": {
        "source": "module-loquiniqui/partie-2/u26-drétello.md"
       },
-      "content_len": 1356,
-      "content_sha": "f0b58b52cbcc"
+      "content_len": 807,
+      "content_sha": "c27fa762a579"
      },
      {
       "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
@@ -2710,18 +2777,36 @@
       "metadata": {
        "source": "module-loquiniqui/partie-2/u26-drétello.md"
       },
-      "content_len": 1614,
-      "content_sha": "1f03ed2ec5c8"
+      "content_len": 548,
+      "content_sha": "71d2b3268d92"
+     },
+     {
+      "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
+      "chunk_idx": 3,
+      "metadata": {
+       "source": "module-loquiniqui/partie-2/u26-drétello.md"
+      },
+      "content_len": 841,
+      "content_sha": "98ea9a7fb5da"
+     },
+     {
+      "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
+      "chunk_idx": 4,
+      "metadata": {
+       "source": "module-loquiniqui/partie-2/u26-drétello.md"
+      },
+      "content_len": 771,
+      "content_sha": "0e3a727d2d7e"
      }
     ],
     "list_courses": [
      {
       "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
-      "chunks": 3
+      "chunks": 5
      }
     ],
     "course_stats": {
-     "chunks": 3,
+     "chunks": 5,
      "docs": 1
     },
     "ingest_v2": [
@@ -2746,21 +2831,11 @@
       "embedding_md5": "4b80ebb78429"
      }
     ],
-    "get_chunk_old_last": [
-     {
-      "doc_path": "module-loquiniqui/partie-2/u26-drétello.md",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "module-loquiniqui/partie-2/u26-drétello.md"
-      },
-      "content_len": 75,
-      "content_sha": "e86ad7c66eaf"
-     }
-    ]
+    "get_chunk_old_last": []
    }
   },
   "u27": {
-   "sha": "35e8ca2f62d36817b50a7d933615f5e792def3cd822f480e9cae61b826642e75",
+   "sha": "5c9e2a2509a28617573144837fbc5cda878bd3b25158ff591620df2e0aeb9ac1",
    "result": {
     "ingest_v1": [
      {
@@ -2776,16 +2851,26 @@
      {
       "doc_path": "u27-mulo.md",
       "chunk_idx": 1,
-      "content_len": 1377,
-      "content_sha": "478ed24c390b",
+      "content_len": 839,
+      "content_sha": "be7d83daa9d0",
       "metadata": {
        "source": "u27-mulo.md"
       },
-      "embedding_md5": "a71ae160c6e4"
+      "embedding_md5": "5e76ed8889c9"
      },
      {
       "doc_path": "u27-mulo.md",
       "chunk_idx": 2,
+      "content_len": 537,
+      "content_sha": "d6bcc9ed464f",
+      "metadata": {
+       "source": "u27-mulo.md"
+      },
+      "embedding_md5": "1f59eaaa1864"
+     },
+     {
+      "doc_path": "u27-mulo.md",
+      "chunk_idx": 3,
       "content_len": 695,
       "content_sha": "3e42225159d2",
       "metadata": {
@@ -2807,7 +2892,7 @@
      },
      {
       "doc_path": "u27-mulo.md",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "score": 0.295906,
       "metadata": {
        "source": "u27-mulo.md"
@@ -2818,12 +2903,12 @@
      {
       "doc_path": "u27-mulo.md",
       "chunk_idx": 1,
-      "score": 0.292109,
+      "score": 0.284686,
       "metadata": {
        "source": "u27-mulo.md"
       },
-      "content_len": 1377,
-      "content_sha": "478ed24c390b"
+      "content_len": 839,
+      "content_sha": "be7d83daa9d0"
      }
     ],
     "search_doc_k2": [
@@ -2839,7 +2924,7 @@
      },
      {
       "doc_path": "u27-mulo.md",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "score": 0.295906,
       "metadata": {
        "source": "u27-mulo.md"
@@ -2865,23 +2950,23 @@
       "metadata": {
        "source": "u27-mulo.md"
       },
-      "content_len": 1377,
-      "content_sha": "478ed24c390b"
+      "content_len": 839,
+      "content_sha": "be7d83daa9d0"
      }
     ],
     "get_chunk_last": [
      {
       "doc_path": "u27-mulo.md",
-      "chunk_idx": 1,
+      "chunk_idx": 2,
       "metadata": {
        "source": "u27-mulo.md"
       },
-      "content_len": 1377,
-      "content_sha": "478ed24c390b"
+      "content_len": 537,
+      "content_sha": "d6bcc9ed464f"
      },
      {
       "doc_path": "u27-mulo.md",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "metadata": {
        "source": "u27-mulo.md"
       },
@@ -2905,12 +2990,21 @@
       "metadata": {
        "source": "u27-mulo.md"
       },
-      "content_len": 1377,
-      "content_sha": "478ed24c390b"
+      "content_len": 839,
+      "content_sha": "be7d83daa9d0"
      },
      {
       "doc_path": "u27-mulo.md",
       "chunk_idx": 2,
+      "metadata": {
+       "source": "u27-mulo.md"
+      },
+      "content_len": 537,
+      "content_sha": "d6bcc9ed464f"
+     },
+     {
+      "doc_path": "u27-mulo.md",
+      "chunk_idx": 3,
       "metadata": {
        "source": "u27-mulo.md"
       },
@@ -2921,11 +3015,11 @@
     "list_courses": [
      {
       "doc_path": "u27-mulo.md",
-      "chunks": 3
+      "chunks": 4
      }
     ],
     "course_stats": {
-     "chunks": 3,
+     "chunks": 4,
      "docs": 1
     },
     "ingest_v2": [
@@ -2950,36 +3044,36 @@
       "embedding_md5": "6fdd079f1895"
      }
     ],
-    "get_chunk_old_last": [
-     {
-      "doc_path": "u27-mulo.md",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "u27-mulo.md"
-      },
-      "content_len": 223,
-      "content_sha": "6c83b7a268db"
-     }
-    ]
+    "get_chunk_old_last": []
    }
   },
   "u28": {
-   "sha": "7b7a950ca6302c70d37223152cffc7f2c056ed5c36010c01d03e793cfff9fd41",
+   "sha": "ff4eb19d879f328a8d4c47c21d2da2fefd4459d4bf03ab59ade5f2ff522001c3",
    "result": {
     "ingest_v1": [
      {
       "doc_path": "module-fasel/partie-1/u28-nipla.md",
       "chunk_idx": 0,
-      "content_len": 1281,
-      "content_sha": "e370151b6e3a",
+      "content_len": 790,
+      "content_sha": "0880f16259c1",
       "metadata": {
        "source": "module-fasel/partie-1/u28-nipla.md"
       },
-      "embedding_md5": "b35e47584097"
+      "embedding_md5": "da36390926fd"
      },
      {
       "doc_path": "module-fasel/partie-1/u28-nipla.md",
       "chunk_idx": 1,
+      "content_len": 489,
+      "content_sha": "aee3ea49026d",
+      "metadata": {
+       "source": "module-fasel/partie-1/u28-nipla.md"
+      },
+      "embedding_md5": "4c33e7e4f154"
+     },
+     {
+      "doc_path": "module-fasel/partie-1/u28-nipla.md",
+      "chunk_idx": 2,
       "content_len": 623,
       "content_sha": "f25231d74ea7",
       "metadata": {
@@ -2989,7 +3083,7 @@
      },
      {
       "doc_path": "module-fasel/partie-1/u28-nipla.md",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "content_len": 845,
       "content_sha": "20899d288090",
       "metadata": {
@@ -3002,16 +3096,16 @@
      {
       "doc_path": "module-fasel/partie-1/u28-nipla.md",
       "chunk_idx": 0,
-      "score": 0.643987,
+      "score": 0.638449,
       "metadata": {
        "source": "module-fasel/partie-1/u28-nipla.md"
       },
-      "content_len": 1281,
-      "content_sha": "e370151b6e3a"
+      "content_len": 790,
+      "content_sha": "0880f16259c1"
      },
      {
       "doc_path": "module-fasel/partie-1/u28-nipla.md",
-      "chunk_idx": 1,
+      "chunk_idx": 2,
       "score": 0.628809,
       "metadata": {
        "source": "module-fasel/partie-1/u28-nipla.md"
@@ -3021,7 +3115,7 @@
      },
      {
       "doc_path": "module-fasel/partie-1/u28-nipla.md",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "score": 0.628732,
       "metadata": {
        "source": "module-fasel/partie-1/u28-nipla.md"
@@ -3034,16 +3128,16 @@
      {
       "doc_path": "module-fasel/partie-1/u28-nipla.md",
       "chunk_idx": 0,
-      "score": 0.643987,
+      "score": 0.638449,
       "metadata": {
        "source": "module-fasel/partie-1/u28-nipla.md"
       },
-      "content_len": 1281,
-      "content_sha": "e370151b6e3a"
+      "content_len": 790,
+      "content_sha": "0880f16259c1"
      },
      {
       "doc_path": "module-fasel/partie-1/u28-nipla.md",
-      "chunk_idx": 1,
+      "chunk_idx": 2,
       "score": 0.628809,
       "metadata": {
        "source": "module-fasel/partie-1/u28-nipla.md"
@@ -3060,8 +3154,8 @@
       "metadata": {
        "source": "module-fasel/partie-1/u28-nipla.md"
       },
-      "content_len": 1281,
-      "content_sha": "e370151b6e3a"
+      "content_len": 790,
+      "content_sha": "0880f16259c1"
      },
      {
       "doc_path": "module-fasel/partie-1/u28-nipla.md",
@@ -3069,14 +3163,14 @@
       "metadata": {
        "source": "module-fasel/partie-1/u28-nipla.md"
       },
-      "content_len": 623,
-      "content_sha": "f25231d74ea7"
+      "content_len": 489,
+      "content_sha": "aee3ea49026d"
      }
     ],
     "get_chunk_last": [
      {
       "doc_path": "module-fasel/partie-1/u28-nipla.md",
-      "chunk_idx": 1,
+      "chunk_idx": 2,
       "metadata": {
        "source": "module-fasel/partie-1/u28-nipla.md"
       },
@@ -3085,7 +3179,7 @@
      },
      {
       "doc_path": "module-fasel/partie-1/u28-nipla.md",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "metadata": {
        "source": "module-fasel/partie-1/u28-nipla.md"
       },
@@ -3100,12 +3194,21 @@
       "metadata": {
        "source": "module-fasel/partie-1/u28-nipla.md"
       },
-      "content_len": 1281,
-      "content_sha": "e370151b6e3a"
+      "content_len": 790,
+      "content_sha": "0880f16259c1"
      },
      {
       "doc_path": "module-fasel/partie-1/u28-nipla.md",
       "chunk_idx": 1,
+      "metadata": {
+       "source": "module-fasel/partie-1/u28-nipla.md"
+      },
+      "content_len": 489,
+      "content_sha": "aee3ea49026d"
+     },
+     {
+      "doc_path": "module-fasel/partie-1/u28-nipla.md",
+      "chunk_idx": 2,
       "metadata": {
        "source": "module-fasel/partie-1/u28-nipla.md"
       },
@@ -3114,7 +3217,7 @@
      },
      {
       "doc_path": "module-fasel/partie-1/u28-nipla.md",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "metadata": {
        "source": "module-fasel/partie-1/u28-nipla.md"
       },
@@ -3125,11 +3228,11 @@
     "list_courses": [
      {
       "doc_path": "module-fasel/partie-1/u28-nipla.md",
-      "chunks": 3
+      "chunks": 4
      }
     ],
     "course_stats": {
-     "chunks": 3,
+     "chunks": 4,
      "docs": 1
     },
     "ingest_v2": [
@@ -3154,36 +3257,36 @@
       "embedding_md5": "0da2b60b9bd2"
      }
     ],
-    "get_chunk_old_last": [
-     {
-      "doc_path": "module-fasel/partie-1/u28-nipla.md",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "module-fasel/partie-1/u28-nipla.md"
-      },
-      "content_len": 221,
-      "content_sha": "f35ea2046d45"
-     }
-    ]
+    "get_chunk_old_last": []
    }
   },
   "u29": {
-   "sha": "c44208a94603ec5644bfb7d99a95d139bbab0bebfd83cd0236091501b33f2be7",
+   "sha": "b33b118fe15be84cf4f8915e454a8261310bda4a058dddad298e98628f138c3f",
    "result": {
     "ingest_v1": [
      {
       "doc_path": "u29-selplaté.md",
       "chunk_idx": 0,
-      "content_len": 1207,
-      "content_sha": "4b93ff4acae5",
+      "content_len": 783,
+      "content_sha": "927e24bfd842",
       "metadata": {
        "source": "u29-selplaté.md"
       },
-      "embedding_md5": "99232b26db4a"
+      "embedding_md5": "8ae6b723bc6f"
      },
      {
       "doc_path": "u29-selplaté.md",
       "chunk_idx": 1,
+      "content_len": 422,
+      "content_sha": "0cc83ca54eec",
+      "metadata": {
+       "source": "u29-selplaté.md"
+      },
+      "embedding_md5": "5e42a224b90d"
+     },
+     {
+      "doc_path": "u29-selplaté.md",
+      "chunk_idx": 2,
       "content_len": 529,
       "content_sha": "4e367a00ad86",
       "metadata": {
@@ -3193,67 +3296,77 @@
      },
      {
       "doc_path": "u29-selplaté.md",
-      "chunk_idx": 2,
-      "content_len": 1567,
-      "content_sha": "62ec5b650c2e",
+      "chunk_idx": 3,
+      "content_len": 805,
+      "content_sha": "2ecdacc8f9b0",
       "metadata": {
        "source": "u29-selplaté.md"
       },
-      "embedding_md5": "ab49e8ef13b2"
+      "embedding_md5": "09908b89786c"
+     },
+     {
+      "doc_path": "u29-selplaté.md",
+      "chunk_idx": 4,
+      "content_len": 760,
+      "content_sha": "b34b2d3a4783",
+      "metadata": {
+       "source": "u29-selplaté.md"
+      },
+      "embedding_md5": "7fd200f3a276"
      }
     ],
     "search_default_k": [
      {
       "doc_path": "u29-selplaté.md",
       "chunk_idx": 0,
-      "score": 0.444505,
+      "score": 0.482716,
       "metadata": {
        "source": "u29-selplaté.md"
       },
-      "content_len": 1207,
-      "content_sha": "4b93ff4acae5"
+      "content_len": 783,
+      "content_sha": "927e24bfd842"
      },
      {
       "doc_path": "u29-selplaté.md",
-      "chunk_idx": 2,
-      "score": 0.363482,
+      "chunk_idx": 3,
+      "score": 0.354301,
       "metadata": {
        "source": "u29-selplaté.md"
       },
-      "content_len": 1567,
-      "content_sha": "62ec5b650c2e"
+      "content_len": 805,
+      "content_sha": "2ecdacc8f9b0"
      },
      {
       "doc_path": "u29-selplaté.md",
-      "chunk_idx": 1,
-      "score": 0.350346,
+      "chunk_idx": 4,
+      "score": 0.350464,
       "metadata": {
        "source": "u29-selplaté.md"
       },
-      "content_len": 529,
-      "content_sha": "4e367a00ad86"
+      "content_len": 760,
+      "content_sha": "b34b2d3a4783"
      }
     ],
     "search_doc_k2": [
      {
       "doc_path": "u29-selplaté.md",
       "chunk_idx": 0,
-      "score": 0.444505,
+      "score": 0.482716,
       "metadata": {
        "source": "u29-selplaté.md"
       },
-      "content_len": 1207,
-      "content_sha": "4b93ff4acae5"
+      "content_len": 783,
+      "content_sha": "927e24bfd842"
      },
      {
       "doc_path": "u29-selplaté.md",
-      "chunk_idx": 2,
-      "score": 0.363482,
+      "chunk_idx": 3,
+      "score": 0.354301,
       "metadata": {
        "source": "u29-selplaté.md"
       },
-      "content_len": 1567,
-      "content_sha": "62ec5b650c2e"
+      "content_len": 805,
+      "content_sha": "2ecdacc8f9b0"
      }
     ],
     "search_absent_doc": [],
@@ -3264,8 +3377,8 @@
       "metadata": {
        "source": "u29-selplaté.md"
       },
-      "content_len": 1207,
-      "content_sha": "4b93ff4acae5"
+      "content_len": 783,
+      "content_sha": "927e24bfd842"
      },
      {
       "doc_path": "u29-selplaté.md",
@@ -3273,28 +3386,28 @@
       "metadata": {
        "source": "u29-selplaté.md"
       },
-      "content_len": 529,
-      "content_sha": "4e367a00ad86"
+      "content_len": 422,
+      "content_sha": "0cc83ca54eec"
      }
     ],
     "get_chunk_last": [
      {
       "doc_path": "u29-selplaté.md",
-      "chunk_idx": 1,
+      "chunk_idx": 3,
       "metadata": {
        "source": "u29-selplaté.md"
       },
-      "content_len": 529,
-      "content_sha": "4e367a00ad86"
+      "content_len": 805,
+      "content_sha": "2ecdacc8f9b0"
      },
      {
       "doc_path": "u29-selplaté.md",
-      "chunk_idx": 2,
+      "chunk_idx": 4,
       "metadata": {
        "source": "u29-selplaté.md"
       },
-      "content_len": 1567,
-      "content_sha": "62ec5b650c2e"
+      "content_len": 760,
+      "content_sha": "b34b2d3a4783"
      }
     ],
     "get_chunk_mid_w2": [
@@ -3304,12 +3417,21 @@
       "metadata": {
        "source": "u29-selplaté.md"
       },
-      "content_len": 1207,
-      "content_sha": "4b93ff4acae5"
+      "content_len": 783,
+      "content_sha": "927e24bfd842"
      },
      {
       "doc_path": "u29-selplaté.md",
       "chunk_idx": 1,
+      "metadata": {
+       "source": "u29-selplaté.md"
+      },
+      "content_len": 422,
+      "content_sha": "0cc83ca54eec"
+     },
+     {
+      "doc_path": "u29-selplaté.md",
+      "chunk_idx": 2,
       "metadata": {
        "source": "u29-selplaté.md"
       },
@@ -3318,22 +3440,31 @@
      },
      {
       "doc_path": "u29-selplaté.md",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "metadata": {
        "source": "u29-selplaté.md"
       },
-      "content_len": 1567,
-      "content_sha": "62ec5b650c2e"
+      "content_len": 805,
+      "content_sha": "2ecdacc8f9b0"
+     },
+     {
+      "doc_path": "u29-selplaté.md",
+      "chunk_idx": 4,
+      "metadata": {
+       "source": "u29-selplaté.md"
+      },
+      "content_len": 760,
+      "content_sha": "b34b2d3a4783"
      }
     ],
     "list_courses": [
      {
       "doc_path": "u29-selplaté.md",
-      "chunks": 3
+      "chunks": 5
      }
     ],
     "course_stats": {
-     "chunks": 3,
+     "chunks": 5,
      "docs": 1
     },
     "ingest_v2": [
@@ -3358,36 +3489,46 @@
       "embedding_md5": "2e5f022c5b2e"
      }
     ],
-    "get_chunk_old_last": [
-     {
-      "doc_path": "u29-selplaté.md",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "u29-selplaté.md"
-      },
-      "content_len": 159,
-      "content_sha": "0550976b0f42"
-     }
-    ]
+    "get_chunk_old_last": []
    }
   },
   "u30": {
-   "sha": "e2a79de54262096e0b23ef1e441a3eb9b2a334bdae81431d1058f90e50df7f7f",
+   "sha": "4154193491c4f8c2116b495a63ac1a2f1f14932d0b36abeeee2edf23df976a16",
    "result": {
     "ingest_v1": [
      {
       "doc_path": "module-niquitédré/partie-2/u30-tému.md",
       "chunk_idx": 0,
-      "content_len": 1724,
-      "content_sha": "88036633229f",
+      "content_len": 825,
+      "content_sha": "e1cd1df82a12",
       "metadata": {
        "source": "module-niquitédré/partie-2/u30-tému.md"
       },
-      "embedding_md5": "a6b8dc52916d"
+      "embedding_md5": "52cea6d913e6"
      },
      {
       "doc_path": "module-niquitédré/partie-2/u30-tému.md",
       "chunk_idx": 1,
+      "content_len": 819,
+      "content_sha": "824a17a4da25",
+      "metadata": {
+       "source": "module-niquitédré/partie-2/u30-tému.md"
+      },
+      "embedding_md5": "06cb16c05041"
+     },
+     {
+      "doc_path": "module-niquitédré/partie-2/u30-tému.md",
+      "chunk_idx": 2,
+      "content_len": 78,
+      "content_sha": "f2851a02d167",
+      "metadata": {
+       "source": "module-niquitédré/partie-2/u30-tému.md"
+      },
+      "embedding_md5": "633c3a8863d2"
+     },
+     {
+      "doc_path": "module-niquitédré/partie-2/u30-tému.md",
+      "chunk_idx": 3,
       "content_len": 622,
       "content_sha": "20afd27719e4",
       "metadata": {
@@ -3397,7 +3538,7 @@
      },
      {
       "doc_path": "module-niquitédré/partie-2/u30-tému.md",
-      "chunk_idx": 2,
+      "chunk_idx": 4,
       "content_len": 558,
       "content_sha": "4143128f8d84",
       "metadata": {
@@ -3410,6 +3551,16 @@
      {
       "doc_path": "module-niquitédré/partie-2/u30-tému.md",
       "chunk_idx": 2,
+      "score": 0.403616,
+      "metadata": {
+       "source": "module-niquitédré/partie-2/u30-tému.md"
+      },
+      "content_len": 78,
+      "content_sha": "f2851a02d167"
+     },
+     {
+      "doc_path": "module-niquitédré/partie-2/u30-tému.md",
+      "chunk_idx": 4,
       "score": 0.208203,
       "metadata": {
        "source": "module-niquitédré/partie-2/u30-tému.md"
@@ -3419,45 +3570,35 @@
      },
      {
       "doc_path": "module-niquitédré/partie-2/u30-tému.md",
-      "chunk_idx": 1,
+      "chunk_idx": 3,
       "score": 0.199276,
       "metadata": {
        "source": "module-niquitédré/partie-2/u30-tému.md"
       },
       "content_len": 622,
       "content_sha": "20afd27719e4"
-     },
-     {
-      "doc_path": "module-niquitédré/partie-2/u30-tému.md",
-      "chunk_idx": 0,
-      "score": 0.177656,
-      "metadata": {
-       "source": "module-niquitédré/partie-2/u30-tému.md"
-      },
-      "content_len": 1724,
-      "content_sha": "88036633229f"
      }
     ],
     "search_doc_k2": [
      {
       "doc_path": "module-niquitédré/partie-2/u30-tému.md",
       "chunk_idx": 2,
+      "score": 0.403616,
+      "metadata": {
+       "source": "module-niquitédré/partie-2/u30-tému.md"
+      },
+      "content_len": 78,
+      "content_sha": "f2851a02d167"
+     },
+     {
+      "doc_path": "module-niquitédré/partie-2/u30-tému.md",
+      "chunk_idx": 4,
       "score": 0.208203,
       "metadata": {
        "source": "module-niquitédré/partie-2/u30-tému.md"
       },
       "content_len": 558,
       "content_sha": "4143128f8d84"
-     },
-     {
-      "doc_path": "module-niquitédré/partie-2/u30-tému.md",
-      "chunk_idx": 1,
-      "score": 0.199276,
-      "metadata": {
-       "source": "module-niquitédré/partie-2/u30-tému.md"
-      },
-      "content_len": 622,
-      "content_sha": "20afd27719e4"
      }
     ],
     "search_absent_doc": [],
@@ -3468,8 +3609,8 @@
       "metadata": {
        "source": "module-niquitédré/partie-2/u30-tému.md"
       },
-      "content_len": 1724,
-      "content_sha": "88036633229f"
+      "content_len": 825,
+      "content_sha": "e1cd1df82a12"
      },
      {
       "doc_path": "module-niquitédré/partie-2/u30-tému.md",
@@ -3477,14 +3618,14 @@
       "metadata": {
        "source": "module-niquitédré/partie-2/u30-tému.md"
       },
-      "content_len": 622,
-      "content_sha": "20afd27719e4"
+      "content_len": 819,
+      "content_sha": "824a17a4da25"
      }
     ],
     "get_chunk_last": [
      {
       "doc_path": "module-niquitédré/partie-2/u30-tému.md",
-      "chunk_idx": 1,
+      "chunk_idx": 3,
       "metadata": {
        "source": "module-niquitédré/partie-2/u30-tému.md"
       },
@@ -3493,7 +3634,7 @@
      },
      {
       "doc_path": "module-niquitédré/partie-2/u30-tému.md",
-      "chunk_idx": 2,
+      "chunk_idx": 4,
       "metadata": {
        "source": "module-niquitédré/partie-2/u30-tému.md"
       },
@@ -3508,12 +3649,30 @@
       "metadata": {
        "source": "module-niquitédré/partie-2/u30-tému.md"
       },
-      "content_len": 1724,
-      "content_sha": "88036633229f"
+      "content_len": 825,
+      "content_sha": "e1cd1df82a12"
      },
      {
       "doc_path": "module-niquitédré/partie-2/u30-tému.md",
       "chunk_idx": 1,
+      "metadata": {
+       "source": "module-niquitédré/partie-2/u30-tému.md"
+      },
+      "content_len": 819,
+      "content_sha": "824a17a4da25"
+     },
+     {
+      "doc_path": "module-niquitédré/partie-2/u30-tému.md",
+      "chunk_idx": 2,
+      "metadata": {
+       "source": "module-niquitédré/partie-2/u30-tému.md"
+      },
+      "content_len": 78,
+      "content_sha": "f2851a02d167"
+     },
+     {
+      "doc_path": "module-niquitédré/partie-2/u30-tému.md",
+      "chunk_idx": 3,
       "metadata": {
        "source": "module-niquitédré/partie-2/u30-tému.md"
       },
@@ -3522,7 +3681,7 @@
      },
      {
       "doc_path": "module-niquitédré/partie-2/u30-tému.md",
-      "chunk_idx": 2,
+      "chunk_idx": 4,
       "metadata": {
        "source": "module-niquitédré/partie-2/u30-tému.md"
       },
@@ -3533,11 +3692,11 @@
     "list_courses": [
      {
       "doc_path": "module-niquitédré/partie-2/u30-tému.md",
-      "chunks": 3
+      "chunks": 5
      }
     ],
     "course_stats": {
-     "chunks": 3,
+     "chunks": 5,
      "docs": 1
     },
     "ingest_v2": [
@@ -3562,17 +3721,7 @@
       "embedding_md5": "e138cb98b536"
      }
     ],
-    "get_chunk_old_last": [
-     {
-      "doc_path": "module-niquitédré/partie-2/u30-tému.md",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "module-niquitédré/partie-2/u30-tému.md"
-      },
-      "content_len": 77,
-      "content_sha": "c1c5c83cde89"
-     }
-    ]
+    "get_chunk_old_last": []
    }
   },
   "u31": {
@@ -5245,22 +5394,32 @@
    }
   },
   "u51": {
-   "sha": "5a69d171a061b8271b8abb9b190ee607876890c7dcb82b8a9c461a14321975a7",
+   "sha": "ece1db03da7193ada6feb1f6c33a141a984f6b26425a1ed9099818809e97ace0",
    "result": {
     "ingest_v1": [
      {
       "doc_path": "u51-vabro.txt",
       "chunk_idx": 0,
-      "content_len": 1202,
-      "content_sha": "2ee5cee89097",
+      "content_len": 822,
+      "content_sha": "6c05977d8797",
       "metadata": {
        "source": "u51-vabro.txt"
       },
-      "embedding_md5": "fd2d068ffd95"
+      "embedding_md5": "ee9a5c037bb5"
      },
      {
       "doc_path": "u51-vabro.txt",
       "chunk_idx": 1,
+      "content_len": 379,
+      "content_sha": "1ea02e5f3e30",
+      "metadata": {
+       "source": "u51-vabro.txt"
+      },
+      "embedding_md5": "e4088ae378e5"
+     },
+     {
+      "doc_path": "u51-vabro.txt",
+      "chunk_idx": 2,
       "content_len": 243,
       "content_sha": "7433f5b21bb2",
       "metadata": {
@@ -5270,7 +5429,7 @@
      },
      {
       "doc_path": "u51-vabro.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "content_len": 553,
       "content_sha": "2c2250e10ef3",
       "metadata": {
@@ -5283,16 +5442,16 @@
      {
       "doc_path": "u51-vabro.txt",
       "chunk_idx": 0,
-      "score": 0.542033,
+      "score": 0.572891,
       "metadata": {
        "source": "u51-vabro.txt"
       },
-      "content_len": 1202,
-      "content_sha": "2ee5cee89097"
+      "content_len": 822,
+      "content_sha": "6c05977d8797"
      },
      {
       "doc_path": "u51-vabro.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "score": 0.448517,
       "metadata": {
        "source": "u51-vabro.txt"
@@ -5303,28 +5462,28 @@
      {
       "doc_path": "u51-vabro.txt",
       "chunk_idx": 1,
-      "score": 0.424975,
+      "score": 0.434153,
       "metadata": {
        "source": "u51-vabro.txt"
       },
-      "content_len": 243,
-      "content_sha": "7433f5b21bb2"
+      "content_len": 379,
+      "content_sha": "1ea02e5f3e30"
      }
     ],
     "search_doc_k2": [
      {
       "doc_path": "u51-vabro.txt",
       "chunk_idx": 0,
-      "score": 0.542033,
+      "score": 0.572891,
       "metadata": {
        "source": "u51-vabro.txt"
       },
-      "content_len": 1202,
-      "content_sha": "2ee5cee89097"
+      "content_len": 822,
+      "content_sha": "6c05977d8797"
      },
      {
       "doc_path": "u51-vabro.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "score": 0.448517,
       "metadata": {
        "source": "u51-vabro.txt"
@@ -5341,8 +5500,8 @@
       "metadata": {
        "source": "u51-vabro.txt"
       },
-      "content_len": 1202,
-      "content_sha": "2ee5cee89097"
+      "content_len": 822,
+      "content_sha": "6c05977d8797"
      },
      {
       "doc_path": "u51-vabro.txt",
@@ -5350,14 +5509,14 @@
       "metadata": {
        "source": "u51-vabro.txt"
       },
-      "content_len": 243,
-      "content_sha": "7433f5b21bb2"
+      "content_len": 379,
+      "content_sha": "1ea02e5f3e30"
      }
     ],
     "get_chunk_last": [
      {
       "doc_path": "u51-vabro.txt",
-      "chunk_idx": 1,
+      "chunk_idx": 2,
       "metadata": {
        "source": "u51-vabro.txt"
       },
@@ -5366,7 +5525,7 @@
      },
      {
       "doc_path": "u51-vabro.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "metadata": {
        "source": "u51-vabro.txt"
       },
@@ -5381,12 +5540,21 @@
       "metadata": {
        "source": "u51-vabro.txt"
       },
-      "content_len": 1202,
-      "content_sha": "2ee5cee89097"
+      "content_len": 822,
+      "content_sha": "6c05977d8797"
      },
      {
       "doc_path": "u51-vabro.txt",
       "chunk_idx": 1,
+      "metadata": {
+       "source": "u51-vabro.txt"
+      },
+      "content_len": 379,
+      "content_sha": "1ea02e5f3e30"
+     },
+     {
+      "doc_path": "u51-vabro.txt",
+      "chunk_idx": 2,
       "metadata": {
        "source": "u51-vabro.txt"
       },
@@ -5395,7 +5563,7 @@
      },
      {
       "doc_path": "u51-vabro.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "metadata": {
        "source": "u51-vabro.txt"
       },
@@ -5406,11 +5574,11 @@
     "list_courses": [
      {
       "doc_path": "u51-vabro.txt",
-      "chunks": 3
+      "chunks": 4
      }
     ],
     "course_stats": {
-     "chunks": 3,
+     "chunks": 4,
      "docs": 1
     },
     "ingest_v2": [
@@ -5435,106 +5603,126 @@
       "embedding_md5": "526ee91da92b"
      }
     ],
-    "get_chunk_old_last": [
-     {
-      "doc_path": "u51-vabro.txt",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "u51-vabro.txt"
-      },
-      "content_len": 75,
-      "content_sha": "3ab7eb854cf1"
-     }
-    ]
+    "get_chunk_old_last": []
    }
   },
   "u52": {
-   "sha": "aaa814b0a90d6f0d8ea61120ca087fc5fa26c46f9e7c36feefddaa08a2467f48",
+   "sha": "df98261a1b1cb6ded0a192c3e83dc816dac33e5a1fc20f27ef4d0661889394d6",
    "result": {
     "ingest_v1": [
      {
       "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
       "chunk_idx": 0,
-      "content_len": 907,
-      "content_sha": "343bb40e5431",
+      "content_len": 838,
+      "content_sha": "cea757d476fc",
       "metadata": {
        "source": "module-quinini/partie-2/u52-fatézor.txt"
       },
-      "embedding_md5": "ae91c6b231ad"
+      "embedding_md5": "ff4c0b7caf26"
      },
      {
       "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
       "chunk_idx": 1,
-      "content_len": 923,
-      "content_sha": "075c43374894",
+      "content_len": 68,
+      "content_sha": "0ca40b2a4d42",
       "metadata": {
        "source": "module-quinini/partie-2/u52-fatézor.txt"
       },
-      "embedding_md5": "f4dd96465ce2"
+      "embedding_md5": "58138eeef6cd"
      },
      {
       "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
       "chunk_idx": 2,
-      "content_len": 1513,
-      "content_sha": "2fc84ebcf9a3",
+      "content_len": 845,
+      "content_sha": "e54717f86fe2",
       "metadata": {
        "source": "module-quinini/partie-2/u52-fatézor.txt"
       },
-      "embedding_md5": "17d5041b11a6"
+      "embedding_md5": "371c93ff9aa7"
+     },
+     {
+      "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
+      "chunk_idx": 3,
+      "content_len": 77,
+      "content_sha": "d032528e7a16",
+      "metadata": {
+       "source": "module-quinini/partie-2/u52-fatézor.txt"
+      },
+      "embedding_md5": "d9ee29bbd3b3"
+     },
+     {
+      "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
+      "chunk_idx": 4,
+      "content_len": 780,
+      "content_sha": "a6d096f5a714",
+      "metadata": {
+       "source": "module-quinini/partie-2/u52-fatézor.txt"
+      },
+      "embedding_md5": "ae3cd137c419"
+     },
+     {
+      "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
+      "chunk_idx": 5,
+      "content_len": 731,
+      "content_sha": "2061f3d2e007",
+      "metadata": {
+       "source": "module-quinini/partie-2/u52-fatézor.txt"
+      },
+      "embedding_md5": "8fd6d2962896"
      }
     ],
     "search_default_k": [
      {
       "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
-      "chunk_idx": 2,
-      "score": 0.617273,
+      "chunk_idx": 5,
+      "score": 0.618153,
       "metadata": {
        "source": "module-quinini/partie-2/u52-fatézor.txt"
       },
-      "content_len": 1513,
-      "content_sha": "2fc84ebcf9a3"
-     },
-     {
-      "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
-      "chunk_idx": 1,
-      "score": 0.591603,
-      "metadata": {
-       "source": "module-quinini/partie-2/u52-fatézor.txt"
-      },
-      "content_len": 923,
-      "content_sha": "075c43374894"
+      "content_len": 731,
+      "content_sha": "2061f3d2e007"
      },
      {
       "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
       "chunk_idx": 0,
-      "score": 0.584068,
+      "score": 0.596179,
       "metadata": {
        "source": "module-quinini/partie-2/u52-fatézor.txt"
       },
-      "content_len": 907,
-      "content_sha": "343bb40e5431"
+      "content_len": 838,
+      "content_sha": "cea757d476fc"
+     },
+     {
+      "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
+      "chunk_idx": 2,
+      "score": 0.593605,
+      "metadata": {
+       "source": "module-quinini/partie-2/u52-fatézor.txt"
+      },
+      "content_len": 845,
+      "content_sha": "e54717f86fe2"
      }
     ],
     "search_doc_k2": [
      {
       "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
-      "chunk_idx": 2,
-      "score": 0.617273,
+      "chunk_idx": 5,
+      "score": 0.618153,
       "metadata": {
        "source": "module-quinini/partie-2/u52-fatézor.txt"
       },
-      "content_len": 1513,
-      "content_sha": "2fc84ebcf9a3"
+      "content_len": 731,
+      "content_sha": "2061f3d2e007"
      },
      {
       "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
-      "chunk_idx": 1,
-      "score": 0.591603,
+      "chunk_idx": 0,
+      "score": 0.596179,
       "metadata": {
        "source": "module-quinini/partie-2/u52-fatézor.txt"
       },
-      "content_len": 923,
-      "content_sha": "075c43374894"
+      "content_len": 838,
+      "content_sha": "cea757d476fc"
      }
     ],
     "search_absent_doc": [],
@@ -5545,8 +5733,8 @@
       "metadata": {
        "source": "module-quinini/partie-2/u52-fatézor.txt"
       },
-      "content_len": 907,
-      "content_sha": "343bb40e5431"
+      "content_len": 838,
+      "content_sha": "cea757d476fc"
      },
      {
       "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
@@ -5554,48 +5742,39 @@
       "metadata": {
        "source": "module-quinini/partie-2/u52-fatézor.txt"
       },
-      "content_len": 923,
-      "content_sha": "075c43374894"
+      "content_len": 68,
+      "content_sha": "0ca40b2a4d42"
      }
     ],
     "get_chunk_last": [
      {
       "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
-      "chunk_idx": 1,
+      "chunk_idx": 4,
       "metadata": {
        "source": "module-quinini/partie-2/u52-fatézor.txt"
       },
-      "content_len": 923,
-      "content_sha": "075c43374894"
+      "content_len": 780,
+      "content_sha": "a6d096f5a714"
      },
      {
       "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 5,
       "metadata": {
        "source": "module-quinini/partie-2/u52-fatézor.txt"
       },
-      "content_len": 1513,
-      "content_sha": "2fc84ebcf9a3"
+      "content_len": 731,
+      "content_sha": "2061f3d2e007"
      }
     ],
     "get_chunk_mid_w2": [
      {
       "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
-      "chunk_idx": 0,
-      "metadata": {
-       "source": "module-quinini/partie-2/u52-fatézor.txt"
-      },
-      "content_len": 907,
-      "content_sha": "343bb40e5431"
-     },
-     {
-      "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
       "chunk_idx": 1,
       "metadata": {
        "source": "module-quinini/partie-2/u52-fatézor.txt"
       },
-      "content_len": 923,
-      "content_sha": "075c43374894"
+      "content_len": 68,
+      "content_sha": "0ca40b2a4d42"
      },
      {
       "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
@@ -5603,18 +5782,45 @@
       "metadata": {
        "source": "module-quinini/partie-2/u52-fatézor.txt"
       },
-      "content_len": 1513,
-      "content_sha": "2fc84ebcf9a3"
+      "content_len": 845,
+      "content_sha": "e54717f86fe2"
+     },
+     {
+      "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
+      "chunk_idx": 3,
+      "metadata": {
+       "source": "module-quinini/partie-2/u52-fatézor.txt"
+      },
+      "content_len": 77,
+      "content_sha": "d032528e7a16"
+     },
+     {
+      "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
+      "chunk_idx": 4,
+      "metadata": {
+       "source": "module-quinini/partie-2/u52-fatézor.txt"
+      },
+      "content_len": 780,
+      "content_sha": "a6d096f5a714"
+     },
+     {
+      "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
+      "chunk_idx": 5,
+      "metadata": {
+       "source": "module-quinini/partie-2/u52-fatézor.txt"
+      },
+      "content_len": 731,
+      "content_sha": "2061f3d2e007"
      }
     ],
     "list_courses": [
      {
       "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
-      "chunks": 3
+      "chunks": 6
      }
     ],
     "course_stats": {
-     "chunks": 3,
+     "chunks": 6,
      "docs": 1
     },
     "ingest_v2": [
@@ -5639,36 +5845,36 @@
       "embedding_md5": "8f0bdfb6dea4"
      }
     ],
-    "get_chunk_old_last": [
-     {
-      "doc_path": "module-quinini/partie-2/u52-fatézor.txt",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "module-quinini/partie-2/u52-fatézor.txt"
-      },
-      "content_len": 147,
-      "content_sha": "87c1b0b92be4"
-     }
-    ]
+    "get_chunk_old_last": []
    }
   },
   "u53": {
-   "sha": "a51570263772935022160473a178154b6aee92353cee48a870eabfd97be6f924",
+   "sha": "fe145db0515fe4c1ef5462c0632bbf7d15cc3b795014680f2de76d51df128aaa",
    "result": {
     "ingest_v1": [
      {
       "doc_path": "u53-telkofa.txt",
       "chunk_idx": 0,
-      "content_len": 1059,
-      "content_sha": "30d471b80a08",
+      "content_len": 873,
+      "content_sha": "f1bdf0959171",
       "metadata": {
        "source": "u53-telkofa.txt"
       },
-      "embedding_md5": "0b9ad2cc43c1"
+      "embedding_md5": "b108f2322b6c"
      },
      {
       "doc_path": "u53-telkofa.txt",
       "chunk_idx": 1,
+      "content_len": 184,
+      "content_sha": "f2b407e64fca",
+      "metadata": {
+       "source": "u53-telkofa.txt"
+      },
+      "embedding_md5": "2df4b819eab7"
+     },
+     {
+      "doc_path": "u53-telkofa.txt",
+      "chunk_idx": 2,
       "content_len": 545,
       "content_sha": "d9830922279f",
       "metadata": {
@@ -5678,7 +5884,7 @@
      },
      {
       "doc_path": "u53-telkofa.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "content_len": 868,
       "content_sha": "5a415253ccc8",
       "metadata": {
@@ -5690,7 +5896,7 @@
     "search_default_k": [
      {
       "doc_path": "u53-telkofa.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "score": 0.771883,
       "metadata": {
        "source": "u53-telkofa.txt"
@@ -5700,29 +5906,29 @@
      },
      {
       "doc_path": "u53-telkofa.txt",
-      "chunk_idx": 0,
-      "score": 0.756206,
-      "metadata": {
-       "source": "u53-telkofa.txt"
-      },
-      "content_len": 1059,
-      "content_sha": "30d471b80a08"
-     },
-     {
-      "doc_path": "u53-telkofa.txt",
-      "chunk_idx": 1,
+      "chunk_idx": 2,
       "score": 0.749555,
       "metadata": {
        "source": "u53-telkofa.txt"
       },
       "content_len": 545,
       "content_sha": "d9830922279f"
+     },
+     {
+      "doc_path": "u53-telkofa.txt",
+      "chunk_idx": 0,
+      "score": 0.744924,
+      "metadata": {
+       "source": "u53-telkofa.txt"
+      },
+      "content_len": 873,
+      "content_sha": "f1bdf0959171"
      }
     ],
     "search_doc_k2": [
      {
       "doc_path": "u53-telkofa.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "score": 0.771883,
       "metadata": {
        "source": "u53-telkofa.txt"
@@ -5732,13 +5938,13 @@
      },
      {
       "doc_path": "u53-telkofa.txt",
-      "chunk_idx": 0,
-      "score": 0.756206,
+      "chunk_idx": 2,
+      "score": 0.749555,
       "metadata": {
        "source": "u53-telkofa.txt"
       },
-      "content_len": 1059,
-      "content_sha": "30d471b80a08"
+      "content_len": 545,
+      "content_sha": "d9830922279f"
      }
     ],
     "search_absent_doc": [],
@@ -5749,8 +5955,8 @@
       "metadata": {
        "source": "u53-telkofa.txt"
       },
-      "content_len": 1059,
-      "content_sha": "30d471b80a08"
+      "content_len": 873,
+      "content_sha": "f1bdf0959171"
      },
      {
       "doc_path": "u53-telkofa.txt",
@@ -5758,14 +5964,14 @@
       "metadata": {
        "source": "u53-telkofa.txt"
       },
-      "content_len": 545,
-      "content_sha": "d9830922279f"
+      "content_len": 184,
+      "content_sha": "f2b407e64fca"
      }
     ],
     "get_chunk_last": [
      {
       "doc_path": "u53-telkofa.txt",
-      "chunk_idx": 1,
+      "chunk_idx": 2,
       "metadata": {
        "source": "u53-telkofa.txt"
       },
@@ -5774,7 +5980,7 @@
      },
      {
       "doc_path": "u53-telkofa.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "metadata": {
        "source": "u53-telkofa.txt"
       },
@@ -5789,12 +5995,21 @@
       "metadata": {
        "source": "u53-telkofa.txt"
       },
-      "content_len": 1059,
-      "content_sha": "30d471b80a08"
+      "content_len": 873,
+      "content_sha": "f1bdf0959171"
      },
      {
       "doc_path": "u53-telkofa.txt",
       "chunk_idx": 1,
+      "metadata": {
+       "source": "u53-telkofa.txt"
+      },
+      "content_len": 184,
+      "content_sha": "f2b407e64fca"
+     },
+     {
+      "doc_path": "u53-telkofa.txt",
+      "chunk_idx": 2,
       "metadata": {
        "source": "u53-telkofa.txt"
       },
@@ -5803,7 +6018,7 @@
      },
      {
       "doc_path": "u53-telkofa.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "metadata": {
        "source": "u53-telkofa.txt"
       },
@@ -5814,11 +6029,11 @@
     "list_courses": [
      {
       "doc_path": "u53-telkofa.txt",
-      "chunks": 3
+      "chunks": 4
      }
     ],
     "course_stats": {
-     "chunks": 3,
+     "chunks": 4,
      "docs": 1
     },
     "ingest_v2": [
@@ -5843,21 +6058,11 @@
       "embedding_md5": "a0b2dfbe85f7"
      }
     ],
-    "get_chunk_old_last": [
-     {
-      "doc_path": "u53-telkofa.txt",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "u53-telkofa.txt"
-      },
-      "content_len": 252,
-      "content_sha": "6b873adeb34d"
-     }
-    ]
+    "get_chunk_old_last": []
    }
   },
   "u54": {
-   "sha": "00743dfe8ec08f4f57d70501362164cba7f1c5360d11fdfcc0005d7086635d13",
+   "sha": "faa663fa4fe28d3f74af226ad0fba69464be3249eb87718060ff6f32f8906688",
    "result": {
     "ingest_v1": [
      {
@@ -5873,76 +6078,96 @@
      {
       "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
       "chunk_idx": 1,
-      "content_len": 1018,
-      "content_sha": "9dce773922a5",
+      "content_len": 800,
+      "content_sha": "9e6fef088dff",
       "metadata": {
        "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
       },
-      "embedding_md5": "4230ef6ce0a9"
+      "embedding_md5": "b1b72408471c"
      },
      {
       "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
       "chunk_idx": 2,
-      "content_len": 1359,
-      "content_sha": "9401eecd1a33",
+      "content_len": 217,
+      "content_sha": "c36a41063859",
       "metadata": {
        "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
       },
-      "embedding_md5": "92aad9913216"
+      "embedding_md5": "57a3a5d51145"
+     },
+     {
+      "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
+      "chunk_idx": 3,
+      "content_len": 823,
+      "content_sha": "d74bd70d4919",
+      "metadata": {
+       "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
+      },
+      "embedding_md5": "cd481b436f47"
+     },
+     {
+      "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
+      "chunk_idx": 4,
+      "content_len": 535,
+      "content_sha": "0a94c0b9c440",
+      "metadata": {
+       "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
+      },
+      "embedding_md5": "a02dfd63bc1c"
      }
     ],
     "search_default_k": [
      {
       "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
-      "chunk_idx": 2,
-      "score": 0.219176,
+      "chunk_idx": 4,
+      "score": 0.271052,
       "metadata": {
        "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
       },
-      "content_len": 1359,
-      "content_sha": "9401eecd1a33"
+      "content_len": 535,
+      "content_sha": "0a94c0b9c440"
+     },
+     {
+      "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
+      "chunk_idx": 3,
+      "score": 0.169929,
+      "metadata": {
+       "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
+      },
+      "content_len": 823,
+      "content_sha": "d74bd70d4919"
      },
      {
       "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
       "chunk_idx": 1,
-      "score": 0.139655,
+      "score": 0.141766,
       "metadata": {
        "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
       },
-      "content_len": 1018,
-      "content_sha": "9dce773922a5"
-     },
-     {
-      "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
-      "chunk_idx": 0,
-      "score": 0.097935,
-      "metadata": {
-       "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
-      },
-      "content_len": 532,
-      "content_sha": "967915a92118"
+      "content_len": 800,
+      "content_sha": "9e6fef088dff"
      }
     ],
     "search_doc_k2": [
      {
       "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
-      "chunk_idx": 2,
-      "score": 0.219176,
+      "chunk_idx": 4,
+      "score": 0.271052,
       "metadata": {
        "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
       },
-      "content_len": 1359,
-      "content_sha": "9401eecd1a33"
+      "content_len": 535,
+      "content_sha": "0a94c0b9c440"
      },
      {
       "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
-      "chunk_idx": 1,
-      "score": 0.139655,
+      "chunk_idx": 3,
+      "score": 0.169929,
       "metadata": {
        "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
       },
-      "content_len": 1018,
-      "content_sha": "9dce773922a5"
+      "content_len": 823,
+      "content_sha": "d74bd70d4919"
      }
     ],
     "search_absent_doc": [],
@@ -5962,28 +6187,28 @@
       "metadata": {
        "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
       },
-      "content_len": 1018,
-      "content_sha": "9dce773922a5"
+      "content_len": 800,
+      "content_sha": "9e6fef088dff"
      }
     ],
     "get_chunk_last": [
      {
       "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
-      "chunk_idx": 1,
+      "chunk_idx": 3,
       "metadata": {
        "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
       },
-      "content_len": 1018,
-      "content_sha": "9dce773922a5"
+      "content_len": 823,
+      "content_sha": "d74bd70d4919"
      },
      {
       "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 4,
       "metadata": {
        "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
       },
-      "content_len": 1359,
-      "content_sha": "9401eecd1a33"
+      "content_len": 535,
+      "content_sha": "0a94c0b9c440"
      }
     ],
     "get_chunk_mid_w2": [
@@ -6002,8 +6227,8 @@
       "metadata": {
        "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
       },
-      "content_len": 1018,
-      "content_sha": "9dce773922a5"
+      "content_len": 800,
+      "content_sha": "9e6fef088dff"
      },
      {
       "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
@@ -6011,18 +6236,36 @@
       "metadata": {
        "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
       },
-      "content_len": 1359,
-      "content_sha": "9401eecd1a33"
+      "content_len": 217,
+      "content_sha": "c36a41063859"
+     },
+     {
+      "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
+      "chunk_idx": 3,
+      "metadata": {
+       "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
+      },
+      "content_len": 823,
+      "content_sha": "d74bd70d4919"
+     },
+     {
+      "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
+      "chunk_idx": 4,
+      "metadata": {
+       "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
+      },
+      "content_len": 535,
+      "content_sha": "0a94c0b9c440"
      }
     ],
     "list_courses": [
      {
       "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
-      "chunks": 3
+      "chunks": 5
      }
     ],
     "course_stats": {
-     "chunks": 3,
+     "chunks": 5,
      "docs": 1
     },
     "ingest_v2": [
@@ -6047,21 +6290,11 @@
       "embedding_md5": "4c6599c736e0"
      }
     ],
-    "get_chunk_old_last": [
-     {
-      "doc_path": "module-fanidrérin/partie-3/u54-brotékobro.txt",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "module-fanidrérin/partie-3/u54-brotékobro.txt"
-      },
-      "content_len": 144,
-      "content_sha": "4e5ff11815d5"
-     }
-    ]
+    "get_chunk_old_last": []
    }
   },
   "u55": {
-   "sha": "a8055d58884ed8ae91cee9a8341c58c8c21d272eadf8915fbf7b3a6f6ef3f25c",
+   "sha": "38a00dc34497ca840b966efaa01dcef8e0d483ea8d1f1dfbfad25925e240748e",
    "result": {
     "ingest_v1": [
      {
@@ -6077,24 +6310,44 @@
      {
       "doc_path": "u55-gugu.txt",
       "chunk_idx": 1,
-      "content_len": 981,
-      "content_sha": "2c8494ee9e51",
+      "content_len": 818,
+      "content_sha": "2cf0c8ef3a6e",
       "metadata": {
        "source": "u55-gugu.txt"
       },
-      "embedding_md5": "f77a3a709daf"
+      "embedding_md5": "4779f72cc9bd"
+     },
+     {
+      "doc_path": "u55-gugu.txt",
+      "chunk_idx": 2,
+      "content_len": 162,
+      "content_sha": "82bedacbc496",
+      "metadata": {
+       "source": "u55-gugu.txt"
+      },
+      "embedding_md5": "ca28c58358d2"
      }
     ],
     "search_default_k": [
      {
       "doc_path": "u55-gugu.txt",
-      "chunk_idx": 1,
-      "score": 0.243135,
+      "chunk_idx": 2,
+      "score": 0.248059,
       "metadata": {
        "source": "u55-gugu.txt"
       },
-      "content_len": 981,
-      "content_sha": "2c8494ee9e51"
+      "content_len": 162,
+      "content_sha": "82bedacbc496"
+     },
+     {
+      "doc_path": "u55-gugu.txt",
+      "chunk_idx": 1,
+      "score": 0.237792,
+      "metadata": {
+       "source": "u55-gugu.txt"
+      },
+      "content_len": 818,
+      "content_sha": "2cf0c8ef3a6e"
      },
      {
       "doc_path": "u55-gugu.txt",
@@ -6110,23 +6363,23 @@
     "search_doc_k2": [
      {
       "doc_path": "u55-gugu.txt",
-      "chunk_idx": 1,
-      "score": 0.243135,
+      "chunk_idx": 2,
+      "score": 0.248059,
       "metadata": {
        "source": "u55-gugu.txt"
       },
-      "content_len": 981,
-      "content_sha": "2c8494ee9e51"
+      "content_len": 162,
+      "content_sha": "82bedacbc496"
      },
      {
       "doc_path": "u55-gugu.txt",
-      "chunk_idx": 0,
-      "score": 0.139032,
+      "chunk_idx": 1,
+      "score": 0.237792,
       "metadata": {
        "source": "u55-gugu.txt"
       },
-      "content_len": 644,
-      "content_sha": "a4e03a6f2823"
+      "content_len": 818,
+      "content_sha": "2cf0c8ef3a6e"
      }
     ],
     "search_absent_doc": [],
@@ -6146,28 +6399,28 @@
       "metadata": {
        "source": "u55-gugu.txt"
       },
-      "content_len": 981,
-      "content_sha": "2c8494ee9e51"
+      "content_len": 818,
+      "content_sha": "2cf0c8ef3a6e"
      }
     ],
     "get_chunk_last": [
-     {
-      "doc_path": "u55-gugu.txt",
-      "chunk_idx": 0,
-      "metadata": {
-       "source": "u55-gugu.txt"
-      },
-      "content_len": 644,
-      "content_sha": "a4e03a6f2823"
-     },
      {
       "doc_path": "u55-gugu.txt",
       "chunk_idx": 1,
       "metadata": {
        "source": "u55-gugu.txt"
       },
-      "content_len": 981,
-      "content_sha": "2c8494ee9e51"
+      "content_len": 818,
+      "content_sha": "2cf0c8ef3a6e"
+     },
+     {
+      "doc_path": "u55-gugu.txt",
+      "chunk_idx": 2,
+      "metadata": {
+       "source": "u55-gugu.txt"
+      },
+      "content_len": 162,
+      "content_sha": "82bedacbc496"
      }
     ],
     "get_chunk_mid_w2": [
@@ -6186,18 +6439,27 @@
       "metadata": {
        "source": "u55-gugu.txt"
       },
-      "content_len": 981,
-      "content_sha": "2c8494ee9e51"
+      "content_len": 818,
+      "content_sha": "2cf0c8ef3a6e"
+     },
+     {
+      "doc_path": "u55-gugu.txt",
+      "chunk_idx": 2,
+      "metadata": {
+       "source": "u55-gugu.txt"
+      },
+      "content_len": 162,
+      "content_sha": "82bedacbc496"
      }
     ],
     "list_courses": [
      {
       "doc_path": "u55-gugu.txt",
-      "chunks": 2
+      "chunks": 3
      }
     ],
     "course_stats": {
-     "chunks": 2,
+     "chunks": 3,
      "docs": 1
     },
     "ingest_v2": [
@@ -6225,15 +6487,6 @@
     "get_chunk_old_last": [
      {
       "doc_path": "u55-gugu.txt",
-      "chunk_idx": 0,
-      "metadata": {
-       "source": "u55-gugu.txt"
-      },
-      "content_len": 176,
-      "content_sha": "df1e9c1a948d"
-     },
-     {
-      "doc_path": "u55-gugu.txt",
       "chunk_idx": 1,
       "metadata": {
        "source": "u55-gugu.txt"
@@ -6245,22 +6498,42 @@
    }
   },
   "u56": {
-   "sha": "8bb88febec08dd40eaeb4d82f89e8589d0f6610d5c8b010d6bfef997febfe193",
+   "sha": "fb80a18b25161f2373d2dce0989b4d3b4bbf43038448231a9b63c7076086a1d7",
    "result": {
     "ingest_v1": [
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
       "chunk_idx": 0,
-      "content_len": 2087,
-      "content_sha": "b16e75ef3fb6",
+      "content_len": 793,
+      "content_sha": "d2c8014b5602",
       "metadata": {
        "source": "module-vazor/partie-3/u56-varin.txt"
       },
-      "embedding_md5": "aa2ea2c1f9c6"
+      "embedding_md5": "e5c609bff2dd"
      },
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
       "chunk_idx": 1,
+      "content_len": 839,
+      "content_sha": "f8218c683d46",
+      "metadata": {
+       "source": "module-vazor/partie-3/u56-varin.txt"
+      },
+      "embedding_md5": "2d3bd3b55184"
+     },
+     {
+      "doc_path": "module-vazor/partie-3/u56-varin.txt",
+      "chunk_idx": 2,
+      "content_len": 452,
+      "content_sha": "4a87de00bd0d",
+      "metadata": {
+       "source": "module-vazor/partie-3/u56-varin.txt"
+      },
+      "embedding_md5": "d5ebd0aa4b67"
+     },
+     {
+      "doc_path": "module-vazor/partie-3/u56-varin.txt",
+      "chunk_idx": 3,
       "content_len": 452,
       "content_sha": "becee41f4fe7",
       "metadata": {
@@ -6270,7 +6543,7 @@
      },
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 4,
       "content_len": 225,
       "content_sha": "7529bd0cc5b7",
       "metadata": {
@@ -6280,67 +6553,77 @@
      },
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
-      "chunk_idx": 3,
-      "content_len": 879,
-      "content_sha": "4f5bae8a5c04",
+      "chunk_idx": 5,
+      "content_len": 797,
+      "content_sha": "4e8843327363",
       "metadata": {
        "source": "module-vazor/partie-3/u56-varin.txt"
       },
-      "embedding_md5": "5fa936ece10f"
+      "embedding_md5": "1617dd694c83"
+     },
+     {
+      "doc_path": "module-vazor/partie-3/u56-varin.txt",
+      "chunk_idx": 6,
+      "content_len": 81,
+      "content_sha": "cba389d2fb3c",
+      "metadata": {
+       "source": "module-vazor/partie-3/u56-varin.txt"
+      },
+      "embedding_md5": "6c3aaf7bde11"
      }
     ],
     "search_default_k": [
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
-      "chunk_idx": 0,
-      "score": 0.688191,
-      "metadata": {
-       "source": "module-vazor/partie-3/u56-varin.txt"
-      },
-      "content_len": 2087,
-      "content_sha": "b16e75ef3fb6"
-     },
-     {
-      "doc_path": "module-vazor/partie-3/u56-varin.txt",
-      "chunk_idx": 3,
-      "score": 0.664708,
-      "metadata": {
-       "source": "module-vazor/partie-3/u56-varin.txt"
-      },
-      "content_len": 879,
-      "content_sha": "4f5bae8a5c04"
-     },
-     {
-      "doc_path": "module-vazor/partie-3/u56-varin.txt",
       "chunk_idx": 1,
-      "score": 0.607128,
+      "score": 0.696486,
       "metadata": {
        "source": "module-vazor/partie-3/u56-varin.txt"
       },
-      "content_len": 452,
-      "content_sha": "becee41f4fe7"
+      "content_len": 839,
+      "content_sha": "f8218c683d46"
+     },
+     {
+      "doc_path": "module-vazor/partie-3/u56-varin.txt",
+      "chunk_idx": 5,
+      "score": 0.668916,
+      "metadata": {
+       "source": "module-vazor/partie-3/u56-varin.txt"
+      },
+      "content_len": 797,
+      "content_sha": "4e8843327363"
+     },
+     {
+      "doc_path": "module-vazor/partie-3/u56-varin.txt",
+      "chunk_idx": 0,
+      "score": 0.646793,
+      "metadata": {
+       "source": "module-vazor/partie-3/u56-varin.txt"
+      },
+      "content_len": 793,
+      "content_sha": "d2c8014b5602"
      }
     ],
     "search_doc_k2": [
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
-      "chunk_idx": 0,
-      "score": 0.688191,
+      "chunk_idx": 1,
+      "score": 0.696486,
       "metadata": {
        "source": "module-vazor/partie-3/u56-varin.txt"
       },
-      "content_len": 2087,
-      "content_sha": "b16e75ef3fb6"
+      "content_len": 839,
+      "content_sha": "f8218c683d46"
      },
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
-      "chunk_idx": 3,
-      "score": 0.664708,
+      "chunk_idx": 5,
+      "score": 0.668916,
       "metadata": {
        "source": "module-vazor/partie-3/u56-varin.txt"
       },
-      "content_len": 879,
-      "content_sha": "4f5bae8a5c04"
+      "content_len": 797,
+      "content_sha": "4e8843327363"
      }
     ],
     "search_absent_doc": [],
@@ -6351,8 +6634,8 @@
       "metadata": {
        "source": "module-vazor/partie-3/u56-varin.txt"
       },
-      "content_len": 2087,
-      "content_sha": "b16e75ef3fb6"
+      "content_len": 793,
+      "content_sha": "d2c8014b5602"
      },
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
@@ -6360,43 +6643,52 @@
       "metadata": {
        "source": "module-vazor/partie-3/u56-varin.txt"
       },
-      "content_len": 452,
-      "content_sha": "becee41f4fe7"
+      "content_len": 839,
+      "content_sha": "f8218c683d46"
      }
     ],
     "get_chunk_last": [
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 5,
       "metadata": {
        "source": "module-vazor/partie-3/u56-varin.txt"
       },
-      "content_len": 225,
-      "content_sha": "7529bd0cc5b7"
+      "content_len": 797,
+      "content_sha": "4e8843327363"
      },
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
-      "chunk_idx": 3,
+      "chunk_idx": 6,
       "metadata": {
        "source": "module-vazor/partie-3/u56-varin.txt"
       },
-      "content_len": 879,
-      "content_sha": "4f5bae8a5c04"
+      "content_len": 81,
+      "content_sha": "cba389d2fb3c"
      }
     ],
     "get_chunk_mid_w2": [
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
-      "chunk_idx": 0,
+      "chunk_idx": 1,
       "metadata": {
        "source": "module-vazor/partie-3/u56-varin.txt"
       },
-      "content_len": 2087,
-      "content_sha": "b16e75ef3fb6"
+      "content_len": 839,
+      "content_sha": "f8218c683d46"
      },
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
-      "chunk_idx": 1,
+      "chunk_idx": 2,
+      "metadata": {
+       "source": "module-vazor/partie-3/u56-varin.txt"
+      },
+      "content_len": 452,
+      "content_sha": "4a87de00bd0d"
+     },
+     {
+      "doc_path": "module-vazor/partie-3/u56-varin.txt",
+      "chunk_idx": 3,
       "metadata": {
        "source": "module-vazor/partie-3/u56-varin.txt"
       },
@@ -6405,7 +6697,7 @@
      },
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 4,
       "metadata": {
        "source": "module-vazor/partie-3/u56-varin.txt"
       },
@@ -6414,22 +6706,22 @@
      },
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
-      "chunk_idx": 3,
+      "chunk_idx": 5,
       "metadata": {
        "source": "module-vazor/partie-3/u56-varin.txt"
       },
-      "content_len": 879,
-      "content_sha": "4f5bae8a5c04"
+      "content_len": 797,
+      "content_sha": "4e8843327363"
      }
     ],
     "list_courses": [
      {
       "doc_path": "module-vazor/partie-3/u56-varin.txt",
-      "chunks": 4
+      "chunks": 7
      }
     ],
     "course_stats": {
-     "chunks": 4,
+     "chunks": 7,
      "docs": 1
     },
     "ingest_v2": [
@@ -6458,7 +6750,7 @@
    }
   },
   "u57": {
-   "sha": "5a7d37bc6b1e33b16f7d8eb79ff072ea27d9f573bd51032a4f4bc21f3254d5b8",
+   "sha": "8ca55f16f738fde670d7d64eef9ecde971412c42fd1ee93421c8c60926da4090",
    "result": {
     "ingest_v1": [
      {
@@ -6474,16 +6766,26 @@
      {
       "doc_path": "u57-quiguplamu.txt",
       "chunk_idx": 1,
-      "content_len": 1517,
-      "content_sha": "397897543c63",
+      "content_len": 883,
+      "content_sha": "866038c3623c",
       "metadata": {
        "source": "u57-quiguplamu.txt"
       },
-      "embedding_md5": "ca3beca1fd22"
+      "embedding_md5": "a7eb01c5e263"
      },
      {
       "doc_path": "u57-quiguplamu.txt",
       "chunk_idx": 2,
+      "content_len": 633,
+      "content_sha": "81c7bf77765b",
+      "metadata": {
+       "source": "u57-quiguplamu.txt"
+      },
+      "embedding_md5": "83d40de1ac93"
+     },
+     {
+      "doc_path": "u57-quiguplamu.txt",
+      "chunk_idx": 3,
       "content_len": 824,
       "content_sha": "281d8648fb34",
       "metadata": {
@@ -6493,7 +6795,7 @@
      },
      {
       "doc_path": "u57-quiguplamu.txt",
-      "chunk_idx": 3,
+      "chunk_idx": 4,
       "content_len": 769,
       "content_sha": "4861d9bf2b68",
       "metadata": {
@@ -6505,55 +6807,55 @@
     "search_default_k": [
      {
       "doc_path": "u57-quiguplamu.txt",
-      "chunk_idx": 1,
-      "score": 0.367978,
+      "chunk_idx": 2,
+      "score": 0.383083,
       "metadata": {
        "source": "u57-quiguplamu.txt"
       },
-      "content_len": 1517,
-      "content_sha": "397897543c63"
+      "content_len": 633,
+      "content_sha": "81c7bf77765b"
      },
      {
       "doc_path": "u57-quiguplamu.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 1,
+      "score": 0.342622,
+      "metadata": {
+       "source": "u57-quiguplamu.txt"
+      },
+      "content_len": 883,
+      "content_sha": "866038c3623c"
+     },
+     {
+      "doc_path": "u57-quiguplamu.txt",
+      "chunk_idx": 3,
       "score": 0.323206,
       "metadata": {
        "source": "u57-quiguplamu.txt"
       },
       "content_len": 824,
       "content_sha": "281d8648fb34"
-     },
-     {
-      "doc_path": "u57-quiguplamu.txt",
-      "chunk_idx": 3,
-      "score": 0.265576,
-      "metadata": {
-       "source": "u57-quiguplamu.txt"
-      },
-      "content_len": 769,
-      "content_sha": "4861d9bf2b68"
      }
     ],
     "search_doc_k2": [
      {
       "doc_path": "u57-quiguplamu.txt",
-      "chunk_idx": 1,
-      "score": 0.367978,
+      "chunk_idx": 2,
+      "score": 0.383083,
       "metadata": {
        "source": "u57-quiguplamu.txt"
       },
-      "content_len": 1517,
-      "content_sha": "397897543c63"
+      "content_len": 633,
+      "content_sha": "81c7bf77765b"
      },
      {
       "doc_path": "u57-quiguplamu.txt",
-      "chunk_idx": 2,
-      "score": 0.323206,
+      "chunk_idx": 1,
+      "score": 0.342622,
       "metadata": {
        "source": "u57-quiguplamu.txt"
       },
-      "content_len": 824,
-      "content_sha": "281d8648fb34"
+      "content_len": 883,
+      "content_sha": "866038c3623c"
      }
     ],
     "search_absent_doc": [],
@@ -6573,14 +6875,14 @@
       "metadata": {
        "source": "u57-quiguplamu.txt"
       },
-      "content_len": 1517,
-      "content_sha": "397897543c63"
+      "content_len": 883,
+      "content_sha": "866038c3623c"
      }
     ],
     "get_chunk_last": [
      {
       "doc_path": "u57-quiguplamu.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 3,
       "metadata": {
        "source": "u57-quiguplamu.txt"
       },
@@ -6589,7 +6891,7 @@
      },
      {
       "doc_path": "u57-quiguplamu.txt",
-      "chunk_idx": 3,
+      "chunk_idx": 4,
       "metadata": {
        "source": "u57-quiguplamu.txt"
       },
@@ -6613,12 +6915,21 @@
       "metadata": {
        "source": "u57-quiguplamu.txt"
       },
-      "content_len": 1517,
-      "content_sha": "397897543c63"
+      "content_len": 883,
+      "content_sha": "866038c3623c"
      },
      {
       "doc_path": "u57-quiguplamu.txt",
       "chunk_idx": 2,
+      "metadata": {
+       "source": "u57-quiguplamu.txt"
+      },
+      "content_len": 633,
+      "content_sha": "81c7bf77765b"
+     },
+     {
+      "doc_path": "u57-quiguplamu.txt",
+      "chunk_idx": 3,
       "metadata": {
        "source": "u57-quiguplamu.txt"
       },
@@ -6627,7 +6938,7 @@
      },
      {
       "doc_path": "u57-quiguplamu.txt",
-      "chunk_idx": 3,
+      "chunk_idx": 4,
       "metadata": {
        "source": "u57-quiguplamu.txt"
       },
@@ -6638,11 +6949,11 @@
     "list_courses": [
      {
       "doc_path": "u57-quiguplamu.txt",
-      "chunks": 4
+      "chunks": 5
      }
     ],
     "course_stats": {
-     "chunks": 4,
+     "chunks": 5,
      "docs": 1
     },
     "ingest_v2": [
@@ -6671,7 +6982,7 @@
    }
   },
   "u58": {
-   "sha": "e9f1bbff542553a7414d9e84a9a652806bdc26da1a71736db9500bf48e2b07dc",
+   "sha": "52008d2078258501703a7af75aae4f5bae31d57e116828df4a7764c1a7b9a5a3",
    "result": {
     "ingest_v1": [
      {
@@ -6687,16 +6998,36 @@
      {
       "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
       "chunk_idx": 1,
-      "content_len": 1803,
-      "content_sha": "d61c39b4ce16",
+      "content_len": 878,
+      "content_sha": "c6562911319c",
       "metadata": {
        "source": "module-bronizor/partie-1/u58-koquiko.txt"
       },
-      "embedding_md5": "5decaaea6ee9"
+      "embedding_md5": "c25333f48ab9"
      },
      {
       "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
       "chunk_idx": 2,
+      "content_len": 851,
+      "content_sha": "8f9b5efc8b35",
+      "metadata": {
+       "source": "module-bronizor/partie-1/u58-koquiko.txt"
+      },
+      "embedding_md5": "7f403e351af1"
+     },
+     {
+      "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
+      "chunk_idx": 3,
+      "content_len": 72,
+      "content_sha": "b4c5bf0d52e1",
+      "metadata": {
+       "source": "module-bronizor/partie-1/u58-koquiko.txt"
+      },
+      "embedding_md5": "610a13f058ad"
+     },
+     {
+      "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
+      "chunk_idx": 4,
       "content_len": 871,
       "content_sha": "6afcd78bbe05",
       "metadata": {
@@ -6708,7 +7039,7 @@
     "search_default_k": [
      {
       "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 4,
       "score": 0.627652,
       "metadata": {
        "source": "module-bronizor/partie-1/u58-koquiko.txt"
@@ -6719,28 +7050,28 @@
      {
       "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
       "chunk_idx": 1,
-      "score": 0.614057,
+      "score": 0.606155,
       "metadata": {
        "source": "module-bronizor/partie-1/u58-koquiko.txt"
       },
-      "content_len": 1803,
-      "content_sha": "d61c39b4ce16"
+      "content_len": 878,
+      "content_sha": "c6562911319c"
      },
      {
       "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
-      "chunk_idx": 0,
-      "score": 0.539147,
+      "chunk_idx": 2,
+      "score": 0.597755,
       "metadata": {
        "source": "module-bronizor/partie-1/u58-koquiko.txt"
       },
-      "content_len": 195,
-      "content_sha": "c9e766c97564"
+      "content_len": 851,
+      "content_sha": "8f9b5efc8b35"
      }
     ],
     "search_doc_k2": [
      {
       "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 4,
       "score": 0.627652,
       "metadata": {
        "source": "module-bronizor/partie-1/u58-koquiko.txt"
@@ -6751,12 +7082,12 @@
      {
       "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
       "chunk_idx": 1,
-      "score": 0.614057,
+      "score": 0.606155,
       "metadata": {
        "source": "module-bronizor/partie-1/u58-koquiko.txt"
       },
-      "content_len": 1803,
-      "content_sha": "d61c39b4ce16"
+      "content_len": 878,
+      "content_sha": "c6562911319c"
      }
     ],
     "search_absent_doc": [],
@@ -6776,23 +7107,23 @@
       "metadata": {
        "source": "module-bronizor/partie-1/u58-koquiko.txt"
       },
-      "content_len": 1803,
-      "content_sha": "d61c39b4ce16"
+      "content_len": 878,
+      "content_sha": "c6562911319c"
      }
     ],
     "get_chunk_last": [
      {
       "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
-      "chunk_idx": 1,
+      "chunk_idx": 3,
       "metadata": {
        "source": "module-bronizor/partie-1/u58-koquiko.txt"
       },
-      "content_len": 1803,
-      "content_sha": "d61c39b4ce16"
+      "content_len": 72,
+      "content_sha": "b4c5bf0d52e1"
      },
      {
       "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 4,
       "metadata": {
        "source": "module-bronizor/partie-1/u58-koquiko.txt"
       },
@@ -6816,12 +7147,30 @@
       "metadata": {
        "source": "module-bronizor/partie-1/u58-koquiko.txt"
       },
-      "content_len": 1803,
-      "content_sha": "d61c39b4ce16"
+      "content_len": 878,
+      "content_sha": "c6562911319c"
      },
      {
       "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
       "chunk_idx": 2,
+      "metadata": {
+       "source": "module-bronizor/partie-1/u58-koquiko.txt"
+      },
+      "content_len": 851,
+      "content_sha": "8f9b5efc8b35"
+     },
+     {
+      "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
+      "chunk_idx": 3,
+      "metadata": {
+       "source": "module-bronizor/partie-1/u58-koquiko.txt"
+      },
+      "content_len": 72,
+      "content_sha": "b4c5bf0d52e1"
+     },
+     {
+      "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
+      "chunk_idx": 4,
       "metadata": {
        "source": "module-bronizor/partie-1/u58-koquiko.txt"
       },
@@ -6832,11 +7181,11 @@
     "list_courses": [
      {
       "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
-      "chunks": 3
+      "chunks": 5
      }
     ],
     "course_stats": {
-     "chunks": 3,
+     "chunks": 5,
      "docs": 1
     },
     "ingest_v2": [
@@ -6861,21 +7210,11 @@
       "embedding_md5": "2215e55fd63e"
      }
     ],
-    "get_chunk_old_last": [
-     {
-      "doc_path": "module-bronizor/partie-1/u58-koquiko.txt",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "module-bronizor/partie-1/u58-koquiko.txt"
-      },
-      "content_len": 153,
-      "content_sha": "1a3891e60f1a"
-     }
-    ]
+    "get_chunk_old_last": []
    }
   },
   "u59": {
-   "sha": "e7f3232bf123e22a1936c5628f736fee9c9169fa4ec94fa4a77620a4cccf8ace",
+   "sha": "055bb0911c0a2e6a9a8383de5afeb89cb5b97ce5fb4cf42d8c4b0e61653cf897",
    "result": {
     "ingest_v1": [
      {
@@ -6901,24 +7240,44 @@
      {
       "doc_path": "u59-guté.txt",
       "chunk_idx": 2,
-      "content_len": 1900,
-      "content_sha": "41a987d204db",
+      "content_len": 780,
+      "content_sha": "96d27776ef0e",
       "metadata": {
        "source": "u59-guté.txt"
       },
-      "embedding_md5": "8d408169224a"
+      "embedding_md5": "678a4a998854"
+     },
+     {
+      "doc_path": "u59-guté.txt",
+      "chunk_idx": 3,
+      "content_len": 802,
+      "content_sha": "220796eaac32",
+      "metadata": {
+       "source": "u59-guté.txt"
+      },
+      "embedding_md5": "a124886a8e15"
+     },
+     {
+      "doc_path": "u59-guté.txt",
+      "chunk_idx": 4,
+      "content_len": 315,
+      "content_sha": "9d6d18b4200a",
+      "metadata": {
+       "source": "u59-guté.txt"
+      },
+      "embedding_md5": "5e3c6b614a6d"
      }
     ],
     "search_default_k": [
      {
       "doc_path": "u59-guté.txt",
-      "chunk_idx": 2,
-      "score": 0.388494,
+      "chunk_idx": 3,
+      "score": 0.401591,
       "metadata": {
        "source": "u59-guté.txt"
       },
-      "content_len": 1900,
-      "content_sha": "41a987d204db"
+      "content_len": 802,
+      "content_sha": "220796eaac32"
      },
      {
       "doc_path": "u59-guté.txt",
@@ -6932,25 +7291,25 @@
      },
      {
       "doc_path": "u59-guté.txt",
-      "chunk_idx": 0,
-      "score": 0.317312,
+      "chunk_idx": 4,
+      "score": 0.36023,
       "metadata": {
        "source": "u59-guté.txt"
       },
-      "content_len": 213,
-      "content_sha": "d0a4a0842842"
+      "content_len": 315,
+      "content_sha": "9d6d18b4200a"
      }
     ],
     "search_doc_k2": [
      {
       "doc_path": "u59-guté.txt",
-      "chunk_idx": 2,
-      "score": 0.388494,
+      "chunk_idx": 3,
+      "score": 0.401591,
       "metadata": {
        "source": "u59-guté.txt"
       },
-      "content_len": 1900,
-      "content_sha": "41a987d204db"
+      "content_len": 802,
+      "content_sha": "220796eaac32"
      },
      {
       "doc_path": "u59-guté.txt",
@@ -6987,21 +7346,21 @@
     "get_chunk_last": [
      {
       "doc_path": "u59-guté.txt",
-      "chunk_idx": 1,
+      "chunk_idx": 3,
       "metadata": {
        "source": "u59-guté.txt"
       },
-      "content_len": 485,
-      "content_sha": "4a89fb557274"
+      "content_len": 802,
+      "content_sha": "220796eaac32"
      },
      {
       "doc_path": "u59-guté.txt",
-      "chunk_idx": 2,
+      "chunk_idx": 4,
       "metadata": {
        "source": "u59-guté.txt"
       },
-      "content_len": 1900,
-      "content_sha": "41a987d204db"
+      "content_len": 315,
+      "content_sha": "9d6d18b4200a"
      }
     ],
     "get_chunk_mid_w2": [
@@ -7029,18 +7388,36 @@
       "metadata": {
        "source": "u59-guté.txt"
       },
-      "content_len": 1900,
-      "content_sha": "41a987d204db"
+      "content_len": 780,
+      "content_sha": "96d27776ef0e"
+     },
+     {
+      "doc_path": "u59-guté.txt",
+      "chunk_idx": 3,
+      "metadata": {
+       "source": "u59-guté.txt"
+      },
+      "content_len": 802,
+      "content_sha": "220796eaac32"
+     },
+     {
+      "doc_path": "u59-guté.txt",
+      "chunk_idx": 4,
+      "metadata": {
+       "source": "u59-guté.txt"
+      },
+      "content_len": 315,
+      "content_sha": "9d6d18b4200a"
      }
     ],
     "list_courses": [
      {
       "doc_path": "u59-guté.txt",
-      "chunks": 3
+      "chunks": 5
      }
     ],
     "course_stats": {
-     "chunks": 3,
+     "chunks": 5,
      "docs": 1
     },
     "ingest_v2": [
@@ -7065,21 +7442,11 @@
       "embedding_md5": "6e6d2b58a8dd"
      }
     ],
-    "get_chunk_old_last": [
-     {
-      "doc_path": "u59-guté.txt",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "u59-guté.txt"
-      },
-      "content_len": 167,
-      "content_sha": "37f7ec1305da"
-     }
-    ]
+    "get_chunk_old_last": []
    }
   },
   "u60": {
-   "sha": "fa6e819f9b2e0bc65c1cef84669a8669be1d97ba4e688451539f667c24775d1c",
+   "sha": "4cda8a5ccda07f9fccd07382289b94a9b1456bb2877b40199529c1cdfa7b4a4a",
    "result": {
     "ingest_v1": [
      {
@@ -7105,24 +7472,44 @@
      {
       "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
       "chunk_idx": 2,
-      "content_len": 1207,
-      "content_sha": "f117bbd1c7a0",
+      "content_len": 822,
+      "content_sha": "b6deff721d3a",
       "metadata": {
        "source": "module-zorrinfa/partie-1/u60-vaseltédré.txt"
       },
-      "embedding_md5": "f400ef1bcd74"
+      "embedding_md5": "54ce22921deb"
+     },
+     {
+      "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
+      "chunk_idx": 3,
+      "content_len": 384,
+      "content_sha": "7303914d30f5",
+      "metadata": {
+       "source": "module-zorrinfa/partie-1/u60-vaseltédré.txt"
+      },
+      "embedding_md5": "566556dc3ffd"
      }
     ],
     "search_default_k": [
      {
       "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
-      "chunk_idx": 2,
-      "score": 0.633605,
+      "chunk_idx": 3,
+      "score": 0.622258,
       "metadata": {
        "source": "module-zorrinfa/partie-1/u60-vaseltédré.txt"
       },
-      "content_len": 1207,
-      "content_sha": "f117bbd1c7a0"
+      "content_len": 384,
+      "content_sha": "7303914d30f5"
+     },
+     {
+      "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
+      "chunk_idx": 2,
+      "score": 0.620253,
+      "metadata": {
+       "source": "module-zorrinfa/partie-1/u60-vaseltédré.txt"
+      },
+      "content_len": 822,
+      "content_sha": "b6deff721d3a"
      },
      {
       "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
@@ -7133,38 +7520,28 @@
       },
       "content_len": 774,
       "content_sha": "e2504f6a39d3"
-     },
-     {
-      "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
-      "chunk_idx": 0,
-      "score": 0.596645,
-      "metadata": {
-       "source": "module-zorrinfa/partie-1/u60-vaseltédré.txt"
-      },
-      "content_len": 423,
-      "content_sha": "2b55381f2bc6"
      }
     ],
     "search_doc_k2": [
      {
       "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
-      "chunk_idx": 2,
-      "score": 0.633605,
+      "chunk_idx": 3,
+      "score": 0.622258,
       "metadata": {
        "source": "module-zorrinfa/partie-1/u60-vaseltédré.txt"
       },
-      "content_len": 1207,
-      "content_sha": "f117bbd1c7a0"
+      "content_len": 384,
+      "content_sha": "7303914d30f5"
      },
      {
       "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
-      "chunk_idx": 1,
-      "score": 0.617923,
+      "chunk_idx": 2,
+      "score": 0.620253,
       "metadata": {
        "source": "module-zorrinfa/partie-1/u60-vaseltédré.txt"
       },
-      "content_len": 774,
-      "content_sha": "e2504f6a39d3"
+      "content_len": 822,
+      "content_sha": "b6deff721d3a"
      }
     ],
     "search_absent_doc": [],
@@ -7191,21 +7568,21 @@
     "get_chunk_last": [
      {
       "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "module-zorrinfa/partie-1/u60-vaseltédré.txt"
-      },
-      "content_len": 774,
-      "content_sha": "e2504f6a39d3"
-     },
-     {
-      "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
       "chunk_idx": 2,
       "metadata": {
        "source": "module-zorrinfa/partie-1/u60-vaseltédré.txt"
       },
-      "content_len": 1207,
-      "content_sha": "f117bbd1c7a0"
+      "content_len": 822,
+      "content_sha": "b6deff721d3a"
+     },
+     {
+      "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
+      "chunk_idx": 3,
+      "metadata": {
+       "source": "module-zorrinfa/partie-1/u60-vaseltédré.txt"
+      },
+      "content_len": 384,
+      "content_sha": "7303914d30f5"
      }
     ],
     "get_chunk_mid_w2": [
@@ -7233,18 +7610,27 @@
       "metadata": {
        "source": "module-zorrinfa/partie-1/u60-vaseltédré.txt"
       },
-      "content_len": 1207,
-      "content_sha": "f117bbd1c7a0"
+      "content_len": 822,
+      "content_sha": "b6deff721d3a"
+     },
+     {
+      "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
+      "chunk_idx": 3,
+      "metadata": {
+       "source": "module-zorrinfa/partie-1/u60-vaseltédré.txt"
+      },
+      "content_len": 384,
+      "content_sha": "7303914d30f5"
      }
     ],
     "list_courses": [
      {
       "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
-      "chunks": 3
+      "chunks": 4
      }
     ],
     "course_stats": {
-     "chunks": 3,
+     "chunks": 4,
      "docs": 1
     },
     "ingest_v2": [
@@ -7269,17 +7655,7 @@
       "embedding_md5": "bb478d8ddbba"
      }
     ],
-    "get_chunk_old_last": [
-     {
-      "doc_path": "module-zorrinfa/partie-1/u60-vaseltédré.txt",
-      "chunk_idx": 1,
-      "metadata": {
-       "source": "module-zorrinfa/partie-1/u60-vaseltédré.txt"
-      },
-      "content_len": 80,
-      "content_sha": "9294986a17bd"
-     }
-    ]
+    "get_chunk_old_last": []
    }
   }
  },
