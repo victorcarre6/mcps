@@ -30,6 +30,13 @@ class ServersConfigTest(unittest.TestCase):
 
         self.assertEqual(duplicates, [])
 
+    def test_published_services_reachable_from_lan(self):
+        # décision L3.4 : tout service publié est joignable depuis le LAN, base comprise
+        published = {name: s for name, s in load().items() if s["published"]}
+        loopback = [name for name, s in published.items() if s.get("bind", "0.0.0.0") != "0.0.0.0"]
+
+        self.assertEqual(loopback, [])
+
     def test_reserved_ports_cover_future_servers(self):
         reserved = tomllib.loads(CONFIG.read_text(encoding="utf-8"))["reserved"]
         sheets = [p for p in (ROOT / "docs" / "servers").glob("*.md") if p.read_text(encoding="utf-8").startswith("# Fiche — ")]

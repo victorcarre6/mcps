@@ -43,8 +43,10 @@ chaque dépôt ; C4 est testée en 3.4.15 et seulement essayée en 4.0.3 (même 
 
 - **HTTP par défaut, pas stdio** : les serveurs sont des services partagés, joints par le réseau.
   `stdio` reste possible par `MCP_TRANSPORT` pour un usage local.
-- **Port publié** : Chiron est joint directement depuis le LAN (8782) ; le boilerplate garde le port
-  non publié derrière un alias réseau. À revoir quand l'auth deviendra obligatoire (L7).
+- **Port publié** : chaque serveur publié est joignable depuis le LAN, sur toutes les interfaces de
+  l'hôte, pour qu'un modèle puisse recevoir l'adresse de n'importe lequel (décision L3.4, base de
+  Chiron comprise ; `test_published_services_reachable_from_lan`). Le boilerplate garde le port non
+  publié derrière un alias réseau. La protection repose sur le jeton bearer (L7), pas sur l'interface.
 - **Docstrings en français** : le boilerplate écrit en anglais ce que lit le LLM. Les deux serveurs
   sont en français, comme leurs utilisateurs et le corpus de Chiron ; une traduction changerait les
   descriptions sans gain établi.
