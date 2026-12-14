@@ -87,7 +87,7 @@ class GraphsTest(unittest.TestCase):
 
     def test_counts_follow_the_loaded_graph(self):
         # verger : nœud en double compté une fois, arête inversée en double, arête vers un nœud absent ignorée
-        self.assertEqual(graphs.counts(GRAPHS, "verger"), {"project": "verger", "entities": 9, "relations": 8, "communities": 2})
+        self.assertEqual(graphs.counts(GRAPHS, "verger"), {"project": "verger", "entities": 12, "relations": 11, "communities": 2})
 
     def test_published_generation_wins_over_flat_copy(self):
         self.assertEqual(graphs.counts(GRAPHS, "atelier"), {"project": "atelier", "entities": 6, "relations": 5, "communities": 2})
@@ -124,7 +124,7 @@ class SchemaTest(unittest.TestCase):
         self.assertEqual(result.structured_content, {"result": [
             {"project": "atelier", "entities": 6, "relations": 5, "communities": 2},
             {"project": "ruche", "entities": 1, "relations": 0, "communities": 0},
-            {"project": "verger", "entities": 9, "relations": 8, "communities": 2},
+            {"project": "verger", "entities": 12, "relations": 11, "communities": 2},
         ]})
 
 

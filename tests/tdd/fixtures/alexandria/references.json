@@ -1,0 +1,91 @@
+{
+  "source": "alexandria-web backend/knowledge/graphrag/retriever.py @ 80d7b63, voie par mots-clés, registre absent",
+  "cases": [
+    {
+      "tool": "local_search",
+      "project": "verger",
+      "query": "tavelure du pommier",
+      "top_k": 10,
+      "output": "GraphRAG Local Search — projet : verger [mots-clés]\nQuery : \"tavelure du pommier\"\n9 entité(s) affichée(s) :\n\n[1] tavelure (maladie)\n    Maladie fongique des feuilles et des fruits du pommier, favorisée par les printemps humides.\n    Source : verger_fictif_2024.pdf\n    Relations : → pommier [touche, w=1.0], → venturia fictiva [causée par, w=2.0], → bouillie cuivrique [limite, w=2.0]\n\n[2] pommier (espece)\n    Doublon du nœud pommier : le premier l'emporte ou est écrasé selon le chargeur.\n    Source : doublon.pdf\n    Relations : → tavelure [touche, w=1.0], → floraison [traverse, w=1.0], → porte-greffe m9 [greffé sur, w=2.0], → taille d'hiver [s'applique à, w=1.0], → carpocapse [attaque, w=2.0], → verger fictif [pousse dans, w=1.0]\n\n[3] verger fictif (lieu)\n    Parcelle inventée où poussent les pommiers du corpus de test.\n    Source : verger_fictif_2024.pdf\n    Relations : → pommier [pousse dans, w=1.0]\n\n[4] porte-greffe m9 (materiel)\n    Porte-greffe nanisant qui limite la vigueur du pommier.\n    Source : verger_fictif_2024.pdf\n    Relations : → pommier [greffé sur, w=2.0]\n\n[5] floraison (stade)\n    Stade phénologique où les fleurs du pommier s'ouvrent.\n    Source : pollinisation_fictive.pdf\n    Relations : → abeille charpentière [pollinise pendant, w=1.0], → pommier [traverse, w=1.0]\n\n[6] carpocapse (ravageur)\n    Papillon dont la larve creuse les fruits du pommier.\n    Source : ravageurs_inventes.pdf\n    Relations : → pommier [attaque, w=2.0]\n\n[7] venturia fictiva (champignon)\n    Champignon imaginaire responsable de la tavelure dans ce corpus de test.\n    Source : mycologie_inventee.pdf\n    Relations : → tavelure [causée par, w=2.0]\n\n[8] reinette imaginaire (variete)\n    Variété de pomme inventée, sensible à la tavelure.\n    Source : varietes_inventees.pdf\n    Relations : → pommier [variété de, w=2.0]\n\n[9] bouillie cuivrique (traitement)\n    Traitement préventif à base de cuivre contre la tavelure.\n    Source : verger_fictif_2024.pdf\n    Relations : → tavelure [limite, w=2.0]"
+    },
+    {
+      "tool": "local_search",
+      "project": "verger",
+      "query": "pommier",
+      "top_k": 1,
+      "output": "GraphRAG Local Search — projet : verger [mots-clés]\nQuery : \"pommier\"\n1 entité(s) affichée(s) :\n\n[1] pommier (espece)\n    Doublon du nœud pommier : le premier l'emporte ou est écrasé selon le chargeur.\n    Source : doublon.pdf\n    Relations : → tavelure [touche, w=1.0], → floraison [traverse, w=1.0], → porte-greffe m9 [greffé sur, w=2.0], → taille d'hiver [s'applique à, w=1.0], → carpocapse [attaque, w=2.0], → verger fictif [pousse dans, w=1.0]"
+    },
+    {
+      "tool": "local_search",
+      "project": "verger",
+      "query": "fictif",
+      "top_k": 20,
+      "output": "GraphRAG Local Search — projet : verger [mots-clés]\nQuery : \"fictif\"\n1 entité(s) affichée(s) :\n\n[1] verger fictif (lieu)\n    Parcelle inventée où poussent les pommiers du corpus de test.\n    Source : verger_fictif_2024.pdf\n    Relations : → pommier [pousse dans, w=1.0]"
+    },
+    {
+      "tool": "local_search",
+      "project": "verger",
+      "query": "a",
+      "top_k": 10,
+      "output": "GraphRAG Local Search — projet : verger\nQuery vide ou invalide."
+    },
+    {
+      "tool": "local_search",
+      "project": "verger",
+      "query": "zzz inexistant",
+      "top_k": 10,
+      "output": "GraphRAG Local Search — projet : verger\nQuery : \"zzz inexistant\"\nAucune entité correspondante trouvée dans le graphe de connaissances."
+    },
+    {
+      "tool": "local_search",
+      "project": "verger",
+      "query": "floraison abeille",
+      "top_k": 3,
+      "output": "GraphRAG Local Search — projet : verger [mots-clés]\nQuery : \"floraison abeille\"\n3 entité(s) affichée(s) :\n\n[1] abeille charpentière (pollinisateur)\n    Pollinisateur solitaire actif pendant la floraison.\n    Source : pollinisation_fictive.pdf\n    Relations : → floraison [pollinise pendant, w=1.0]\n\n[2] floraison (stade)\n    Stade phénologique où les fleurs du pommier s'ouvrent.\n    Source : pollinisation_fictive.pdf\n    Relations : → abeille charpentière [pollinise pendant, w=1.0], → pommier [traverse, w=1.0]\n\n[3] gel de printemps (climat)\n    Gelée tardive qui détruit les fleurs pendant la floraison.\n    Source : climat_fictif.pdf\n    Relations : → pommier [menace, w=1.0]"
+    },
+    {
+      "tool": "local_search",
+      "project": "atelier",
+      "query": "four à bois émail",
+      "top_k": 10,
+      "output": "GraphRAG Local Search — projet : atelier [mots-clés]\nQuery : \"four à bois émail\"\n3 entité(s) affichée(s) :\n\n[1] four à bois (equipement)\n    Four chauffé au bois qui atteint la température du grès.\n    Relations : → grès [cuit dans, w=2.0], → émail cendré [issu de, w=1.0], → potière fictive [conduit, w=1.0]\n\n[2] émail cendré (technique)\n    Émail obtenu à partir des cendres du four à bois.\n    Relations : → four à bois [issu de, w=1.0], → cuisson réductrice [colore, w=2.0]\n\n[3] cuisson réductrice (procede)\n    Cuisson pauvre en oxygène qui change la couleur de l'émail.\n    Relations : → émail cendré [colore, w=2.0]"
+    },
+    {
+      "tool": "local_search",
+      "project": "ruche",
+      "query": "ruche",
+      "top_k": 10,
+      "output": "GraphRAG Local Search — projet : ruche [mots-clés]\nQuery : \"ruche\"\n1 entité(s) affichée(s) :\n\n[1] ruche fictive (habitat)\n    Ruche inventée, publiée seule, sans fichier de communautés."
+    },
+    {
+      "tool": "global_search",
+      "project": "verger",
+      "query": "tavelure maladie",
+      "output": "GraphRAG Global Search — projet : verger\nQuery : \"tavelure maladie\"\n1 résumé(s) de communauté pertinent(s) (sur 2 total) :\n\nCommunauté #1 : Maladies et ravageurs du verger (4 concepts) (score : 8)\nConcepts clés : tavelure, carpocapse, bouillie cuivrique\nRésumé : La tavelure, causée par venturia fictiva, se limite par la bouillie cuivrique ; le carpocapse attaque les fruits. La tavelure reste la maladie principale."
+    },
+    {
+      "tool": "global_search",
+      "project": "verger",
+      "query": "zzz",
+      "output": "GraphRAG Global Search — projet : verger\nQuery : \"zzz\"\n2 résumé(s) de communauté pertinent(s) (sur 2 total) :\n\nCommunauté #0 : Conduite du pommier et floraison (8 concepts)\nConcepts clés : pommier, floraison, porte-greffe m9\nRésumé : Le pommier fictif est greffé sur un porte-greffe nanisant, taillé en hiver et pollinisé pendant la floraison par l'abeille charpentière.\n\nCommunauté #1 : Maladies et ravageurs du verger (4 concepts)\nConcepts clés : tavelure, carpocapse, bouillie cuivrique\nRésumé : La tavelure, causée par venturia fictiva, se limite par la bouillie cuivrique ; le carpocapse attaque les fruits. La tavelure reste la maladie principale."
+    },
+    {
+      "tool": "global_search",
+      "project": "verger",
+      "query": "pommier floraison",
+      "output": "GraphRAG Global Search — projet : verger\nQuery : \"pommier floraison\"\n1 résumé(s) de communauté pertinent(s) (sur 2 total) :\n\nCommunauté #0 : Conduite du pommier et floraison (8 concepts) (score : 12)\nConcepts clés : pommier, floraison, porte-greffe m9\nRésumé : Le pommier fictif est greffé sur un porte-greffe nanisant, taillé en hiver et pollinisé pendant la floraison par l'abeille charpentière."
+    },
+    {
+      "tool": "global_search",
+      "project": "atelier",
+      "query": "cuisson",
+      "output": "GraphRAG Global Search — projet : atelier\nQuery : \"cuisson\"\n1 résumé(s) de communauté pertinent(s) (sur 2 total) :\n\nCommunauté #0 : Cuisson au four à bois (4 concepts) (score : 4)\nConcepts clés : four à bois, émail cendré\nRésumé : Le grès cuit dans le four à bois ; ses cendres donnent l'émail cendré, coloré par la cuisson réductrice."
+    },
+    {
+      "tool": "global_search",
+      "project": "ruche",
+      "query": "ruche",
+      "output": "GraphRAG Global Search — projet : ruche\nAucun résumé de communauté disponible pour ce projet."
+    }
+  ]
+}

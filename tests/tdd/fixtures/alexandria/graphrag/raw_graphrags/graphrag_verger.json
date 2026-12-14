@@ -55,6 +55,24 @@
       "source_doc": "ravageurs_inventes.pdf"
     },
     {
+      "id": "verger fictif",
+      "type": "lieu",
+      "description": "Parcelle inventée où poussent les pommiers du corpus de test.",
+      "source_doc": "verger_fictif_2024.pdf"
+    },
+    {
+      "id": "reinette imaginaire",
+      "type": "variete",
+      "description": "Variété de pomme inventée, sensible à la tavelure.",
+      "source_doc": "varietes_inventees.pdf"
+    },
+    {
+      "id": "gel de printemps",
+      "type": "climat",
+      "description": "Gelée tardive qui détruit les fleurs pendant la floraison.",
+      "source_doc": "climat_fictif.pdf"
+    },
+    {
       "id": "pommier",
       "type": "espece",
       "description": "Doublon du nœud pommier : le premier l'emporte ou est écrasé selon le chargeur.",
@@ -120,6 +138,24 @@
       "source": "pommier",
       "target": "fantôme",
       "relation": "relié à un nœud absent",
+      "weight": 1
+    },
+    {
+      "source": "pommier",
+      "target": "verger fictif",
+      "relation": "pousse dans",
+      "weight": 1
+    },
+    {
+      "source": "reinette imaginaire",
+      "target": "pommier",
+      "relation": "variété de",
+      "weight": 2
+    },
+    {
+      "source": "gel de printemps",
+      "target": "pommier",
+      "relation": "menace",
       "weight": 1
     }
   ]
