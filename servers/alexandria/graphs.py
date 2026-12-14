@@ -13,6 +13,10 @@ import json
 import re
 from pathlib import Path
 
+# bornes de get_community, annoncées dans sa docstring
+MEMBERS_CAP = 20
+SUMMARY_BUDGET = 4000
+
 
 def artifact_paths(
     root: Path, doc_id: str, version: str | None = None
@@ -131,4 +135,56 @@ def counts(root, project):
         "entities": len(nodes),
         "relations": len(relations),
         "communities": len(communities),
+    }
+
+
+def community(root, project, community_id):
+    """Détail d'une communauté : résumé, concepts clés et membres les plus connectés.
+
+    Les membres sont les nœuds du graphe rattachés à `community_id` par le fichier des communautés
+    (un nœud listé deux fois garde la dernière), triés par degré décroissant, puis dans l'ordre du
+    graphe ; degré = nombre de voisins distincts. Au plus MEMBERS_CAP membres, résumé coupé à
+    SUMMARY_BUDGET caractères. ValueError si la communauté n'existe pas.
+    """
+
+    paths = resolve(root, project)
+    nodes, adjacency = load_graph(paths["graphrag"])
+
+    # communautés et résumés : fichiers absents → aucun
+    communities = []
+    if paths["communities"].is_file():
+        communities = json.loads(paths["communities"].read_text(encoding="utf-8"))
+    summaries = []
+    if paths["summaries"].is_file():
+        summaries = json.loads(paths["summaries"].read_text(encoding="utf-8"))
+
+    # communauté connue par son fichier ou par un résumé
+    known = sorted({c.get("id", 0) for c in communities} | {s.get("community_id") for s in summaries})
+    if community_id not in known:
+        listed = ", ".join(str(c) for c in known) or "aucune"
+        raise ValueError(f"communauté inconnue : {community_id} ; communautés de '{project}' : {listed}")
+
+    # membres : nœuds du graphe rattachés à la communauté, par degré décroissant (tri stable)
+    membership = {member: c.get("id", 0) for c in communities for member in c.get("members", [])}
+    members = [
+        {"id": node, "type": attrs.get("type", ""), "degree": len(adjacency[node])}
+        for node, attrs in nodes.items()
+        if membership.get(node) == community_id
+    ]
+    members.sort(key=lambda member: member["degree"], reverse=True)
+
+    # résumé : premier de la communauté, coupé au budget
+    summary = next((s for s in summaries if s.get("community_id") == community_id), {})
+    text = summary.get("summary", "")
+    if len(text) > SUMMARY_BUDGET:
+        text = text[: SUMMARY_BUDGET - len(" [tronqué]")] + " [tronqué]"
+
+    return {
+        "project": project,
+        "community_id": community_id,
+        "title": summary.get("title", ""),
+        "key_concepts": summary.get("key_concepts", []),
+        "summary": text,
+        "total_members": len(members),
+        "members": members[:MEMBERS_CAP],
     }

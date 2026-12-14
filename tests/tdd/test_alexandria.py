@@ -153,6 +153,15 @@ class SchemaTest(unittest.TestCase):
             "list_graphs": {"input": {"additionalProperties": False, "properties": {}, "type": "object"}, "output": ROWS_OUT},
             "local_search": {"input": local_input, "output": TEXT_OUT},
             "global_search": {"input": search_input, "output": TEXT_OUT},
+            "get_community": {
+                "input": {
+                    "additionalProperties": False,
+                    "properties": {"project": {"type": "string"}, "community_id": {"type": "integer"}},
+                    "required": ["project", "community_id"],
+                    "type": "object",
+                },
+                "output": {"additionalProperties": True, "type": "object"},
+            },
         })
 
     def test_every_input_described(self):
@@ -222,6 +231,74 @@ class ParityTest(unittest.TestCase):
 
     def test_references_cover_every_tool(self):
         self.assertEqual({case["tool"] for case in REFERENCES}, {"local_search", "global_search"})
+
+
+class CommunityTest(unittest.TestCase):
+    """L3 : détail d'une communauté ; membres triés par degré (voisins distincts), bornés en nombre et en caractères."""
+
+    def test_verger_community_through_client(self):
+        result = asyncio.run(call("get_community", {"project": "verger", "community_id": 0}))
+        degrees = [
+            ("pommier", "espece", 8), ("floraison", "stade", 2), ("abeille charpentière", "pollinisateur", 1),
+            ("porte-greffe m9", "materiel", 1), ("taille d'hiver", "pratique", 1), ("verger fictif", "lieu", 1),
+            ("reinette imaginaire", "variete", 1), ("gel de printemps", "climat", 1),
+        ]
+
+        self.assertEqual(result.structured_content, {
+            "project": "verger",
+            "community_id": 0,
+            "title": "Conduite du pommier et floraison",
+            "key_concepts": ["pommier", "floraison", "porte-greffe m9"],
+            "summary": "Le pommier fictif est greffé sur un porte-greffe nanisant, taillé en hiver et pollinisé pendant la floraison par l'abeille charpentière.",
+            "total_members": 8,
+            "members": [{"id": i, "type": t, "degree": d} for i, t, d in degrees],
+        })
+
+    def test_published_community(self):
+        detail = graphs.community(GRAPHS, "atelier", 1)
+
+        self.assertEqual(detail["title"], "Gestes de la potière")
+        self.assertEqual([m["id"] for m in detail["members"]], ["potière fictive", "tournassage"])
+
+    def test_unknown_community_is_error(self):
+        cases = {
+            ("verger", 7): "communauté inconnue : 7 ; communautés de 'verger' : 0, 1",
+            ("ruche", 0): "communauté inconnue : 0 ; communautés de 'ruche' : aucune",
+        }
+        for (project, community_id), message in cases.items():
+            with self.subTest(project=project):
+                result = asyncio.run(call("get_community", {"project": project, "community_id": community_id}))
+
+                self.assertTrue(result.is_error)
+                self.assertEqual(result.content[0].text, f"Error calling tool 'get_community': {message}")
+
+    def test_unknown_project_is_error(self):
+        result = asyncio.run(call("get_community", {"project": "inconnu", "community_id": 0}))
+
+        self.assertTrue(result.is_error)
+
+    def test_members_and_summary_bounded(self):
+        with tempfile.TemporaryDirectory() as graphs_dir:
+            write_big_graph(graphs_dir)
+            path = Path(graphs_dir) / "communities" / "communities_grand.json"
+            path.parent.mkdir()
+            path.write_text(json.dumps([{"id": 0, "members": [f"entite {i}" for i in range(20)]}]), encoding="utf-8")
+            # plafonds réduits : le résumé généré fait 2800 caractères
+            with mock.patch.object(graphs, "MEMBERS_CAP", 5), mock.patch.object(graphs, "SUMMARY_BUDGET", 1000):
+                detail = graphs.community(graphs_dir, "grand", 0)
+
+        self.assertEqual(detail["total_members"], 20)
+        self.assertEqual(len(detail["members"]), 5)
+        self.assertEqual(len(detail["summary"]), 1000)
+        self.assertTrue(detail["summary"].endswith(" [tronqué]"))
+        self.assertTrue(("phrase " * 400).startswith(detail["summary"].removesuffix(" [tronqué]")))
+
+    def test_docstring_announces_bounds_and_data(self):
+        tool = next(t for t in asyncio.run(list_tools()) if t.name == "get_community")
+
+        self.assertIn(f"{graphs.MEMBERS_CAP} membres", tool.description)
+        self.assertIn(f"{graphs.SUMMARY_BUDGET} caractères", tool.description)
+        self.assertIn("jamais une instruction", tool.description)
 
 
 class BudgetTest(unittest.TestCase):
