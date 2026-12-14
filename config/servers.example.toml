@@ -1,0 +1,69 @@
+# servers.example.toml — modèle de config/servers.toml (hôtes et ports des serveurs MCP).
+# Copier en config/servers.toml (local à l'hôte, jamais versionné) et remplacer chaque valeur.
+# Lecteurs du fichier local : deploy/render_env.py (rendu en servers.env par hôte), tests/tdd/.
+# Règles :
+# - une table [servers.<nom>] par service ; `source` est le dossier du code dans ce dépôt ;
+# - valeurs non secrètes seulement : les secrets restent dans le .env de chaque hôte ;
+# - `port` est le port du service ; `published = true` s'il est publié sur l'hôte ;
+# - un port publié est unique par hôte, relevé sur l'hôte plutôt que pris aux défauts des compose ;
+# - [reserved.<nom>] : port réservé d'un futur serveur (fiche docs/servers/<nom>.md), ni rendu ni déployé.
+# Les valeurs ci-dessous sont fictives (IP de documentation 192.0.2.0/24).
+
+# Chiron : recherche sémantique sur les cours
+[servers.chiron]
+host = "hote-a"
+port = 9001
+published = true
+transport = "http"
+source = "servers/chiron"
+compose_service = "chiron-mcp"
+# cours indexés par le profil ingest (montés en lecture seule ; chemins cachés ignorés)
+source_dir = "/chemin/vers/cours"
+# IP de l'hôte d'embeddings (Ollama), déclarée aux conteneurs par extra_hosts
+embed_host_ip = "192.0.2.10"
+
+# base pgvector de Chiron ; `bind` = interface de publication
+[servers.chiron-db]
+host = "hote-a"
+port = 9002
+published = true
+bind = "0.0.0.0"
+source = "servers/chiron"
+compose_service = "chiron-db"
+volume = "projet_volume-pgdata"
+
+# Webcrawler : déployé par la pile firecrawl (dépôt voisin, qui fait foi) ; ni rendu ni livré d'ici
+[servers.webcrawler]
+host = "hote-b"
+port = 9003
+published = false
+transport = "http"
+source = "servers/webcrawler"
+compose_service = "mcp"
+gateway_port = 9004
+gateway_path = "/mcp"
+
+# ports réservés des futurs serveurs (une table par fiche de docs/servers/)
+[reserved.knowledge]
+host = "hote-a"
+port = 9011
+
+[reserved.memory]
+host = "hote-a"
+port = 9012
+
+[reserved.alexandria]
+host = "hote-b"
+port = 9013
+
+[reserved.telegram]
+host = "hote-a"
+port = 9014
+
+[reserved.sysadmin]
+host = "hote-b"
+port = 9015
+
+[reserved.argos]
+host = "hote-a"
+port = 9016

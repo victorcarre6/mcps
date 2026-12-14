@@ -1,8 +1,8 @@
 # Chiron — configuration client
 
 Recherche sémantique dans les cours (outils `search_courses`, `list_courses`, `get_chunk`,
-`course_stats`). Le serveur tourne sur Mcphost, pile [`deploy/<hôte>/`](../../deploy/<hôte>/compose.yaml),
-port publié 8782 (entrée `[servers.chiron]` de [`config/servers.toml`](../../config/servers.toml)).
+`course_stats`). Le serveur tourne sur Mcphost, pile `deploy/<hôte>/compose.yaml` (locale),
+port publié 8782 (entrée `[servers.chiron]` de `config/servers.toml`, modèle [`servers.example.toml`](../../config/servers.example.toml)).
 
 ## Joindre le serveur
 

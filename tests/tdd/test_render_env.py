@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+if not (ROOT / "deploy").exists():  # dossiers locaux à l'hôte, jamais versionnés : absents d'un clone
+    raise unittest.SkipTest("deploy/ absent")
 spec = importlib.util.spec_from_file_location("render_env", ROOT / "deploy" / "render_env.py")
 render_env = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(render_env)
@@ -62,9 +64,10 @@ class RenderEnvTest(unittest.TestCase):
 
     def test_committed_mcphost_env_is_up_to_date(self):
         servers = tomllib.loads((ROOT / "config" / "servers.toml").read_text(encoding="utf-8"))["servers"]
-        committed = (ROOT / "deploy" / "mcphost" / "servers.env").read_text(encoding="utf-8")
+        host = servers["chiron"]["host"]
+        committed = (ROOT / "deploy" / host / "servers.env").read_text(encoding="utf-8")
 
-        self.assertEqual(committed, render_env.render(servers, "mcphost"))
+        self.assertEqual(committed, render_env.render(servers, host))
 
 
 if __name__ == "__main__":

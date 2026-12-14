@@ -7,9 +7,16 @@ import tempfile
 import tomllib
 import unittest
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
-MCPHOST = ROOT / "deploy" / "mcphost"
+CONFIG = ROOT / "config" / "servers.toml"
+if not CONFIG.exists():  # dossiers locaux à l'hôte, jamais versionnés : absents d'un clone
+    raise unittest.SkipTest("config/servers.toml absent")
+
+# pile de l'hôte de Chiron ; son nom réel n'est que dans la config locale
+CHIRON = tomllib.loads(CONFIG.read_text(encoding="utf-8"))["servers"]["chiron"]
+MCPHOST = ROOT / "deploy" / CHIRON["host"]
 FAKE_ENV = "PG_PASSWORD=factice\n"
 
 # environnement des conteneurs en service (ancien compose, sans env_file) + variables de la convention
@@ -63,15 +70,15 @@ class AtlasComposeTest(unittest.TestCase):
     def test_ingest_mounts_course_source_from_servers_toml(self):
         mounts = [(v["source"], v["target"], v.get("read_only")) for v in self.config["services"]["chiron-ingest"]["volumes"]]
 
-        self.assertEqual(mounts, [("/srv/nas/Cours", "/data/cours", True)])
+        self.assertEqual(mounts, [(CHIRON["source_dir"], "/data/cours", True)])
 
     def test_embedding_host_resolvable_in_containers(self):
-        # le DNS de Docker ignore le /etc/hosts de l'hôte : gpuhost (Ollama) est déclaré au conteneur
-        server = tomllib.loads((ROOT / "config" / "servers.toml").read_text(encoding="utf-8"))["servers"]["chiron"]
+        # le DNS de Docker ignore le /etc/hosts de l'hôte : l'hôte d'Ollama est déclaré au conteneur
         for name in ("chiron-mcp", "chiron-ingest"):
+            service = self.config["services"][name]
+            embed_host = urlparse(service["environment"]["OLLAMA_BASE_URL"]).hostname
             with self.subTest(service=name):
-                extra_hosts = self.config["services"][name]["extra_hosts"]
-                self.assertEqual(extra_hosts, [f"gpuhost={server['embed_host_ip']}"])
+                self.assertEqual(service["extra_hosts"], [f"{embed_host}={CHIRON['embed_host_ip']}"])
 
     def test_container_environment_unchanged(self):
         services = self.config["services"]

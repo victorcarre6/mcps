@@ -14,6 +14,11 @@ où ils tournent. Le sens est unique : **ce dépôt → les hôtes**. Rien n'est
 | `lab/archive/` | Ce qui est sorti du dépôt actif, avec son [inventaire](lab/archive/INVENTAIRE.md) : Mnemosyne, l'ancien script de tirage, les anciens tests de Chiron. |
 | `lab/docs/` | Suivi du projet et wiki. |
 
+**Locaux à l'hôte, jamais versionnés** (`.gitignore`) : `lab/`, `deploy/` et `config/servers.toml`
+(modèle versionné : [`config/servers.example.toml`](config/servers.example.toml)). Les tests qui les
+lisent sont sautés dans un clone où ils manquent. Les noms d'hôtes et chemins écrits ici sont génériques
+(`mcphost`, `crawlhost`, `gpuhost`, `/srv/nas`) ; les vrais vivent dans `config/servers.toml`.
+
 Prévu par le chantier en cours : `config/servers.toml` (ports et hôtes, rendus en variables
 d'environnement), `deploy/<hôte>/` (une pile Compose par hôte) et `docs/servers/` (usage et fiches
 des futurs serveurs).

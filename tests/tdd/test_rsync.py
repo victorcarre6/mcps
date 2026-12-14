@@ -7,6 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "deploy" / "rsync.sh"
+if not SCRIPT.exists():  # dossiers locaux à l'hôte, jamais versionnés : absents d'un clone
+    raise unittest.SkipTest("deploy/ absent")
 
 
 def write(path, text):

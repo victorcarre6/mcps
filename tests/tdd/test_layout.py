@@ -5,9 +5,15 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+# dossiers locaux à l'hôte, jamais versionnés : absents d'un clone
+ARCHIVE = ROOT / "lab" / "archive"
+DEPLOY = ROOT / "deploy"
+CONFIG = ROOT / "config" / "servers.toml"
+LOCAL = (ROOT / "lab", DEPLOY, CONFIG)
 
 
 class LayoutTest(unittest.TestCase):
+    @unittest.skipUnless(ARCHIVE.exists(), "lab/ absent")
     def test_pull_script_archived_not_active(self):
         self.assertFalse((ROOT / "pull.sh").exists())
         self.assertTrue((ROOT / "lab" / "archive" / "pull.sh").exists())
@@ -23,6 +29,7 @@ class LayoutTest(unittest.TestCase):
         self.assertTrue(link.is_symlink())
         self.assertEqual(link.resolve(), (ROOT.parent / "firecrawl" / "mcp").resolve())
 
+    @unittest.skipUnless(ARCHIVE.exists(), "lab/ absent")
     def test_chiron_tests_archived_not_shipped(self):
         archived = ROOT / "lab" / "archive" / "chiron" / "tests" / "test_chunk.py"
 
@@ -30,6 +37,7 @@ class LayoutTest(unittest.TestCase):
         self.assertFalse((ROOT / "servers" / "chiron" / "tests").exists())
         self.assertIn("chiron/tests/", (ROOT / "lab" / "archive" / "INVENTAIRE.md").read_text(encoding="utf-8"))
 
+    @unittest.skipUnless(ARCHIVE.exists(), "lab/ absent")
     def test_mnemosyne_archived(self):
         self.assertFalse((ROOT / "mnemosyne").exists())
         self.assertTrue((ROOT / "lab" / "archive" / "mnemosyne" / "refs-mcp" / "server.py").exists())
@@ -50,6 +58,10 @@ class LayoutTest(unittest.TestCase):
                 if not path.is_relative_to(ROOT) and not project.exists():
                     continue
 
+                # lien vers un chemin local à l'hôte : vérifié seulement si ce chemin existe ici
+                if any(path.is_relative_to(local) and not local.exists() for local in LOCAL):
+                    continue
+
                 with self.subTest(doc=doc.name, link=target):
                     self.assertTrue(path.exists())
 
@@ -61,8 +73,12 @@ class LayoutTest(unittest.TestCase):
             with self.subTest(doc=name):
                 self.assertNotIn("./pull.sh", (ROOT / name).read_text(encoding="utf-8"))
 
+    @unittest.skipUnless(DEPLOY.exists(), "deploy/ absent")
     def test_chiron_activation_matches_mcphost_compose(self):
-        compose = (ROOT / "deploy" / "mcphost" / "compose.yaml").read_text(encoding="utf-8")
+        import tomllib
+
+        host = tomllib.loads(CONFIG.read_text(encoding="utf-8"))["servers"]["chiron"]["host"]
+        compose = (DEPLOY / host / "compose.yaml").read_text(encoding="utf-8")
         pattern = r"cd [^ ]+/deploy/<hôte> && docker compose --env-file servers\.env --env-file \.env up -d --no-deps --build ([\w-]+)"
 
         for name in ("README.md", "AGENTS.md"):
@@ -74,6 +90,7 @@ class LayoutTest(unittest.TestCase):
                 for service in services:
                     self.assertIn(f"\n  {service}:\n", compose)
 
+    @unittest.skipUnless(CONFIG.exists(), "config/servers.toml absent")
     def test_webcrawler_usage_page(self):
         import tomllib
 
@@ -86,6 +103,7 @@ class LayoutTest(unittest.TestCase):
         self.assertIn("https://github.com/victorcarre6/webcrawler/blob/main/mcp/README.md", page)
         self.assertIn("](docs/servers/webcrawler.md)", readme)
 
+    @unittest.skipUnless(CONFIG.exists(), "config/servers.toml absent")
     def test_chiron_client_page(self):
         import json
         import tomllib

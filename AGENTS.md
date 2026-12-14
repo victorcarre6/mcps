@@ -17,6 +17,10 @@ Ce dossier regroupe les serveurs MCP du réseau. Il devient le **monorepo canoni
 | `lab/docs/LOOP_PROMPT*.md` | Prompts de boucle des chantiers |
 | `lab/backups/` | Sauvegardes des consignes avant modification |
 
+> **Jamais versionnés** : `lab/`, `deploy/` et `config/servers.toml` restent locaux (`.gitignore`) ; le modèle versionné est `config/servers.example.toml`. Ne jamais les ajouter à un commit ni à une série `/prepare-commits`.
+
+> **Noms génériques** : le dépôt public écrit `mcphost`, `crawlhost`, `gpuhost`, `/srv/nas`, `~/stacks`. Avant toute commande sur un hôte, prendre les vrais noms et chemins dans la table de correspondance de `lab/docs/wiki/environnement/deploiement-observe.md` et dans `config/servers.toml` (locaux). Ne jamais réintroduire un vrai nom d'hôte, une IP ou un chemin privé dans un fichier versionné.
+
 > **Sens de synchronisation** : depuis L1.1 (13:12), ce dépôt est la source des serveurs, et le sens est unique : dépôt → hôtes. Le script de tirage est archivé dans `lab/archive/` et ne se lance plus. Mcphost garde sa copie en service : rien n'y est envoyé avant L4.3 (voir ROADMAP).
 
 ## Routine de tâche

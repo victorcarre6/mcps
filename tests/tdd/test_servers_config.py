@@ -8,6 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "config" / "servers.toml"
+if not CONFIG.exists():  # dossiers locaux à l'hôte, jamais versionnés : absents d'un clone
+    raise unittest.SkipTest("config/servers.toml absent")
 FIRECRAWL = ROOT / "servers" / "webcrawler" / ".."  # racine du dépôt firecrawl, par le symlink
 
 
@@ -16,6 +18,15 @@ def load():
 
 
 class ServersConfigTest(unittest.TestCase):
+    def test_example_mirrors_structure(self):
+        # servers.example.toml, versionné, garde les tables et clés du fichier local
+        config = tomllib.loads(CONFIG.read_text(encoding="utf-8"))
+        example = tomllib.loads((ROOT / "config" / "servers.example.toml").read_text(encoding="utf-8"))
+
+        for section in ("servers", "reserved"):
+            shape = {name: sorted(entry) for name, entry in config[section].items()}
+            self.assertEqual({name: sorted(entry) for name, entry in example[section].items()}, shape)
+
     def test_required_fields(self):
         for name, server in load().items():
             with self.subTest(server=name):
@@ -64,9 +75,13 @@ class ServersConfigTest(unittest.TestCase):
     def test_deployed_services_have_entries(self):
         servers = load()
 
-        self.assertEqual((servers["chiron"]["host"], servers["chiron"]["port"]), ("mcphost", 8782))
-        self.assertEqual((servers["chiron-db"]["host"], servers["chiron-db"]["port"]), ("mcphost", 5432))
-        self.assertEqual((servers["webcrawler"]["host"], servers["webcrawler"]["published"]), ("crawlhost", False))
+        host = servers["chiron"]["host"]
+
+        # chiron et sa base sur le même hôte, qui a sa pile dans deploy/ ; webcrawler n'est pas publié
+        self.assertEqual(servers["chiron"]["port"], 8782)
+        self.assertEqual((servers["chiron-db"]["host"], servers["chiron-db"]["port"]), (host, 5432))
+        self.assertTrue((ROOT / "deploy" / host / "compose.yaml").exists())
+        self.assertFalse(servers["webcrawler"]["published"])
 
 
 @unittest.skipUnless((FIRECRAWL / "compose.yaml").exists(), "dépôt firecrawl absent")

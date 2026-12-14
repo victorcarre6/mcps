@@ -15,7 +15,7 @@ dans son [README](https://github.com/victorcarre6/webcrawler/blob/main/mcp/READM
 
 - `<gateway>` : adresse LAN de Crawlhost, celle de `GATEWAY_BIND` dans son `.env` (non versionné).
   La gateway n'accepte que le sous-réseau `LAN_CIDR`, sauf pour les sondes de santé.
-- Port et chemin : entrée `[servers.webcrawler]` de [`config/servers.toml`](../../config/servers.toml),
+- Port et chemin : entrée `[servers.webcrawler]` de `config/servers.toml` (modèle [`servers.example.toml`](../../config/servers.example.toml)),
   vérifiée contre le compose firecrawl par `make test`.
 - Jeton : vide par défaut, le serveur est alors ouvert. Le définir dans le `.env` de l'hôte, puis
   reconstruire le service, et le donner au client en en-tête.
