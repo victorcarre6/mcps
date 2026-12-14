@@ -207,11 +207,11 @@ def main():
     chunking.OllamaEmbedding = FakeOllamaEmbedding
     mods = {"server": server, "ingest": ingest}
 
-    # rejeu, sorties du code (audit, ingest) absorbées
+    # rejeu, sorties du code (audit, ingest) absorbées, sur stdout comme sur stderr
     source = Path(os.environ["SOURCE_PATH"])
     conn = psycopg.connect(os.environ["CHIRON_DB_DSN"], autocommit=True)
     results = {"units": {}}
-    with contextlib.redirect_stdout(io.StringIO()):
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
         started = time.perf_counter()
         for unit in units:
             results["units"][unit["id"]] = run_unit(unit, mods, conn, source)

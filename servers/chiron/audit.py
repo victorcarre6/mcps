@@ -1,9 +1,10 @@
-"""Audit logging des appels de tools — JSON-lines sur **stdout** (capté par `docker logs`/journald).
+"""Audit logging des appels de tools — JSON-lines sur **stderr** (capté par `docker logs`/journald).
 
 Chaque appel d'un tool décoré par ``@audited`` émet une ligne JSON :
 ``{ts, tool, args (tronqués), outcome: OK|ERROR, ms, error?}``.
 
-- **stdout** : pas de fichier à gérer (rotation = log driver Docker/journald).
+- **stderr** : stdout appartient au protocole MCP en transport stdio ; pas de fichier à gérer
+  (rotation = log driver Docker/journald).
 - **args tronqués** : valeurs string coupées à ``_MAX`` car (le texte des requêtes n'est pas
   stocké en entier).
 - **thread-safe** : via ``logging`` (StreamHandler), adapté au serveur HTTP concurrent.
@@ -22,21 +23,21 @@ from datetime import datetime, timezone
 _MAX = 80  # troncature des valeurs string dans args
 
 
-class _StdoutHandler(logging.Handler):
-    """Écrit sur le `sys.stdout` **courant** (résolu à l'émission → capturable en test ;
+class _StderrHandler(logging.Handler):
+    """Écrit sur le `sys.stderr` **courant** (résolu à l'émission → capturable en test ;
     thread-safe via le lock interne de `logging`)."""
 
     def emit(self, record: logging.LogRecord) -> None:
         try:
-            sys.stdout.write(self.format(record) + "\n")
-            sys.stdout.flush()
+            sys.stderr.write(self.format(record) + "\n")
+            sys.stderr.flush()
         except Exception:  # noqa: BLE001
             self.handleError(record)
 
 
 _log = logging.getLogger("chiron.audit")
 if not _log.handlers:
-    _handler = _StdoutHandler()
+    _handler = _StderrHandler()
     _handler.setFormatter(logging.Formatter("%(message)s"))
     _log.addHandler(_handler)
     _log.setLevel(logging.INFO)

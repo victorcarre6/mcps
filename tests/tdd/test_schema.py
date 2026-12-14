@@ -99,7 +99,7 @@ class SchemaTest(unittest.TestCase):
         rows = [{"doc_path": "a.md", "chunk_idx": 0, "content": "x", "score": 0.9, "metadata": {}}]
         with mock.patch.object(server, "embed_query", return_value=[0.1]), \
                 mock.patch.object(server.db, "search", return_value=rows) as search, \
-                contextlib.redirect_stdout(io.StringIO()):
+                contextlib.redirect_stderr(io.StringIO()):
             result = asyncio.run(call("search_courses", {"query": "q", "k": 0, "doc": ""}))
 
         search.assert_called_once_with([0.1], k=7, doc=None)

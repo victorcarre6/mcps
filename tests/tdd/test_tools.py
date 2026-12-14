@@ -14,10 +14,10 @@ ROWS = [{"doc_path": "a.md", "chunk_idx": 0, "content": "x", "score": 0.9, "meta
 
 
 def quiet(fn, *args, **kwargs):
-    """Appelle un outil `@audited` en capturant sa ligne d'audit JSON."""
+    """Appelle un outil `@audited` en capturant sa ligne d'audit JSON (stderr)."""
 
     out = io.StringIO()
-    with contextlib.redirect_stdout(out):
+    with contextlib.redirect_stderr(out):
         result = fn(*args, **kwargs)
 
     return result, out.getvalue()
@@ -74,7 +74,7 @@ class OtherToolsTest(unittest.TestCase):
     def test_error_is_audited_then_raised(self):
         with mock.patch.object(server.db, "stats", side_effect=RuntimeError("base")):
             out = io.StringIO()
-            with contextlib.redirect_stdout(out), self.assertRaises(RuntimeError):
+            with contextlib.redirect_stderr(out), self.assertRaises(RuntimeError):
                 server.course_stats()
 
         self.assertEqual(json.loads(out.getvalue())["outcome"], "ERROR")
