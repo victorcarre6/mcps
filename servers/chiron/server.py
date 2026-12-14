@@ -6,6 +6,8 @@ stockage + ANN HNSW dans Postgres/pgvector (``db.py``). Écriture = ``ingest.py`
 
 Transport par ``MCP_TRANSPORT`` : ``http`` (défaut, conteneur Docker sur Mcphost) ou ``stdio``.
 Écoute HTTP par ``MCP_HTTP_HOST`` (défaut ``0.0.0.0``) et ``MCP_HTTP_PORT`` (défaut ``CHIRON_PORT``, 8782).
+Auth bearer optionnelle : ``MCP_AUTH_TOKEN`` vide = serveur ouvert ; défini = jeton exigé (401 sinon),
+``/healthz`` reste ouvert. Le jeton est un secret : ``.env`` de l'hôte seulement.
 
 Lancer :
     python server.py                         # HTTP sur :8782
@@ -17,6 +19,7 @@ import os
 from typing import Annotated
 
 from fastmcp import FastMCP
+from fastmcp.server.auth import StaticTokenVerifier
 from pydantic import Field
 from starlette.requests import Request
 from starlette.responses import JSONResponse
@@ -26,7 +29,18 @@ from audit import audited
 from config import settings
 from embed import embed_query
 
-mcp = FastMCP("chiron-mcp")
+
+def bearer_auth() -> StaticTokenVerifier | None:
+    """Vérificateur du jeton bearer `MCP_AUTH_TOKEN`, ou None (serveur ouvert) s'il est vide."""
+
+    token = os.environ.get("MCP_AUTH_TOKEN", "")
+    if not token:
+        return None
+
+    return StaticTokenVerifier(tokens={token: {"client_id": "chiron-client", "scopes": []}})
+
+
+mcp = FastMCP("chiron-mcp", auth=bearer_auth())
 
 
 @mcp.tool
