@@ -112,5 +112,30 @@ class EmbedPrefixTest(unittest.TestCase):
         self.assertEqual({c.kwargs["model"] for c in client.embeddings.call_args_list}, {"modele-tdd"})
 
 
+class MainTest(unittest.TestCase):
+    """C5/C6 : transport et écoute lus de l'environnement ; défaut = lancement en service."""
+
+    def run_main(self, env):
+        with mock.patch.dict("os.environ", env), mock.patch.object(server.mcp, "run") as run:
+            server.main()
+
+        return run
+
+    def test_default_is_deployed_launch(self):
+        run = self.run_main({})
+
+        run.assert_called_once_with(transport="http", host="0.0.0.0", port=18782)
+
+    def test_stdio(self):
+        run = self.run_main({"MCP_TRANSPORT": "stdio"})
+
+        run.assert_called_once_with()
+
+    def test_http_host_and_port(self):
+        run = self.run_main({"MCP_HTTP_HOST": "127.0.0.1", "MCP_HTTP_PORT": "9001"})
+
+        run.assert_called_once_with(transport="http", host="127.0.0.1", port=9001)
+
+
 if __name__ == "__main__":
     unittest.main()

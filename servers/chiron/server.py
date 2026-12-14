@@ -4,13 +4,16 @@ Chiron (Χείρων), le centaure précepteur : expose un corpus de cours chunk
 en recherche sémantique read-only. Embeddings nomic 768d via Ollama Gpuhost (``embed.py``),
 stockage + ANN HNSW dans Postgres/pgvector (``db.py``). Écriture = ``ingest.py`` seul.
 
-Transport **HTTP** pour conteneurisation Docker sur Mcphost (port ``CHIRON_PORT``, défaut 8782).
+Transport par ``MCP_TRANSPORT`` : ``http`` (défaut, conteneur Docker sur Mcphost) ou ``stdio``.
+Écoute HTTP par ``MCP_HTTP_HOST`` (défaut ``0.0.0.0``) et ``MCP_HTTP_PORT`` (défaut ``CHIRON_PORT``, 8782).
 
 Lancer :
-    python server.py          # HTTP sur :8782
+    python server.py                         # HTTP sur :8782
+    MCP_TRANSPORT=stdio python server.py     # stdio, pour un client local
 """
 from __future__ import annotations
 
+import os
 from typing import Annotated
 
 from fastmcp import FastMCP
@@ -82,5 +85,19 @@ async def healthz(_: Request) -> JSONResponse:
         return JSONResponse({"status": "degraded", "service": "chiron-mcp", "error": str(e)}, status_code=503)
 
 
+def main():
+    """Démarre le serveur sur le transport choisi par MCP_TRANSPORT (http par défaut)."""
+
+    transport = os.environ.get("MCP_TRANSPORT", "http")
+    if transport == "stdio":
+        mcp.run()
+        return
+
+    # écoute HTTP : défauts = lancement en service (toutes interfaces du conteneur, CHIRON_PORT)
+    host = os.environ.get("MCP_HTTP_HOST", "0.0.0.0")
+    port = int(os.environ.get("MCP_HTTP_PORT", settings.port))
+    mcp.run(transport=transport, host=host, port=port)
+
+
 if __name__ == "__main__":
-    mcp.run(transport="http", host="0.0.0.0", port=settings.port)
+    main()
