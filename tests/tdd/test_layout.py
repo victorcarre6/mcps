@@ -65,6 +65,18 @@ class LayoutTest(unittest.TestCase):
                 for service in services:
                     self.assertIn(f"\n  {service}:\n", compose)
 
+    def test_webcrawler_usage_page(self):
+        import tomllib
+
+        server = tomllib.loads((ROOT / "config" / "servers.toml").read_text(encoding="utf-8"))["servers"]["webcrawler"]
+        page = (ROOT / "docs" / "servers" / "webcrawler.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+        self.assertIn(f":{server['gateway_port']}{server['gateway_path']}", page)
+        self.assertIn("Authorization: Bearer", page)
+        self.assertIn("https://github.com/victorcarre6/webcrawler/blob/main/mcp/README.md", page)
+        self.assertIn("](docs/servers/webcrawler.md)", readme)
+
 
 if __name__ == "__main__":
     unittest.main()

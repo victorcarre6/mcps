@@ -66,6 +66,7 @@ reprend aucune clé de `servers.env` : lu en second, il primerait sur `config/se
 ## Voir aussi
 
 - [Convention des serveurs](docs/servers/CONVENTION.md) : checklist commune et état de chaque serveur.
+- [Webcrawler](docs/servers/webcrawler.md) : URL client via la gateway, jeton, livraison.
 
 Le catalogue « Serveurs MCPs » d'Omphalos décrivait ce que chaque serveur expose. Son emplacement
 actuel reste à confirmer.
