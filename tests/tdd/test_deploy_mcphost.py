@@ -4,6 +4,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -63,6 +64,14 @@ class AtlasComposeTest(unittest.TestCase):
         mounts = [(v["source"], v["target"], v.get("read_only")) for v in self.config["services"]["chiron-ingest"]["volumes"]]
 
         self.assertEqual(mounts, [("/srv/nas/Cours", "/data/cours", True)])
+
+    def test_embedding_host_resolvable_in_containers(self):
+        # le DNS de Docker ignore le /etc/hosts de l'hôte : gpuhost (Ollama) est déclaré au conteneur
+        server = tomllib.loads((ROOT / "config" / "servers.toml").read_text(encoding="utf-8"))["servers"]["chiron"]
+        for name in ("chiron-mcp", "chiron-ingest"):
+            with self.subTest(service=name):
+                extra_hosts = self.config["services"][name]["extra_hosts"]
+                self.assertEqual(extra_hosts, [f"gpuhost={server['embed_host_ip']}"])
 
     def test_container_environment_unchanged(self):
         services = self.config["services"]
