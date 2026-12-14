@@ -99,17 +99,29 @@ class HealthzTest(unittest.TestCase):
 
 
 class EmbedPrefixTest(unittest.TestCase):
-    def test_query_and_document_prefixes(self):
+    def run_embed(self):
         client = mock.Mock()
-        client.embeddings.return_value = {"embedding": [0.5]}
+        client.embed.side_effect = lambda model, input, truncate: {"embeddings": [[0.5]] * len(input)}
 
         with mock.patch.object(embed, "_client", return_value=client):
-            embed.embed_query("q")
-            embed.embed_documents(["d1", "d2"])
+            query = embed.embed_query("q")
+            documents = embed.embed_documents(["d1", "d2"])
 
-        prompts = [c.kwargs["prompt"] for c in client.embeddings.call_args_list]
-        self.assertEqual(prompts, ["search_query: q", "search_document: d1", "search_document: d2"])
-        self.assertEqual({c.kwargs["model"] for c in client.embeddings.call_args_list}, {"modele-tdd"})
+        return client.embed.call_args_list, query, documents
+
+    def test_query_and_document_prefixes(self):
+        calls, query, documents = self.run_embed()
+
+        inputs = [c.kwargs["input"] for c in calls]
+        self.assertEqual(inputs, [["search_query: q"], ["search_document: d1", "search_document: d2"]])
+        self.assertEqual({c.kwargs["model"] for c in calls}, {"modele-tdd"})
+        self.assertEqual((query, documents), ([0.5], [[0.5], [0.5]]))
+
+    def test_long_inputs_truncated_not_refused(self):
+        # le modèle a 512 tokens de contexte : Ollama refuse un texte plus long sans truncate
+        calls, _, _ = self.run_embed()
+
+        self.assertTrue(all(c.kwargs["truncate"] is True for c in calls))
 
 
 class MainTest(unittest.TestCase):

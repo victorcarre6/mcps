@@ -28,7 +28,7 @@ MUTATIONS = {
     1: ("db.py", "1 - (embedding <=> %(vec)s) AS score", "(embedding <=> %(vec)s) AS score"),
     2: ("db.py", '"lo": chunk_idx - window, "hi": chunk_idx + window', '"lo": chunk_idx - window + 1, "hi": chunk_idx + window + 1'),
     3: ("ingest.py", "chunk_idx >= %s", "chunk_idx > %s"),
-    4: ("embed.py", "prompt=_QUERY_PREFIX + text", "prompt=text"),
+    4: ("embed.py", "_embed([_QUERY_PREFIX + text])", "_embed([text])"),
     5: ("server.py", "k=k or settings.top_k", "k=k"),
     6: ("server.py", "status_code=503)", "status_code=200)"),
 }

@@ -45,8 +45,8 @@ def fake_vector(text):
 class FakeOllamaClient:
     """Remplace ollama.Client dans embed.py."""
 
-    def embeddings(self, model, prompt):
-        return {"embedding": fake_vector(prompt)}
+    def embed(self, model, input, truncate):
+        return {"embeddings": [fake_vector(text) for text in input]}
 
 
 class FakeOllamaEmbedding(BaseEmbedding):

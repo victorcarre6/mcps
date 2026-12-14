@@ -26,14 +26,16 @@ def _client() -> ollama.Client:
     return ollama.Client(host=_BASE_URL)
 
 
+def _embed(inputs: list[str]) -> list[list[float]]:
+    """Embeddings normalisés ; au-delà du contexte du modèle, Ollama tronque au lieu de refuser."""
+    return _client().embed(model=_MODEL, input=inputs, truncate=True)["embeddings"]
+
+
 def embed_query(text: str) -> list[float]:
     """Embedding d'une requête utilisateur (préfixe ``search_query:``)."""
-    return _client().embeddings(model=_MODEL, prompt=_QUERY_PREFIX + text)["embedding"]
+    return _embed([_QUERY_PREFIX + text])[0]
 
 
 def embed_documents(texts: list[str]) -> list[list[float]]:
     """Embeddings d'un lot de chunks de corpus (préfixe ``search_document:``)."""
-    return [
-        _client().embeddings(model=_MODEL, prompt=_DOC_PREFIX + t)["embedding"]
-        for t in texts
-    ]
+    return _embed([_DOC_PREFIX + t for t in texts])
