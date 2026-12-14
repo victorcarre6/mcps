@@ -93,6 +93,20 @@ class LayoutTest(unittest.TestCase):
             self.assertIn(f"`{retired}`", page)
         self.assertIn("](docs/servers/chiron.md)", (ROOT / "README.md").read_text(encoding="utf-8"))
 
+    def test_server_sheets_follow_template(self):
+        servers_doc = ROOT / "docs" / "servers"
+        headings = lambda path: re.findall(r"^## (.+)$", path.read_text(encoding="utf-8"), re.M)
+        template = headings(servers_doc / "_FICHE.md")
+
+        self.assertEqual(template, [
+            "But", "Usages", "Outils pressentis", "Données et logique existantes",
+            "Hôte, transport et port", "Garde-fous", "Boilerplate de départ",
+            "Critère de MVP", "Questions ouvertes", "Sources",
+        ])
+        for sheet in servers_doc.glob("*.md"):
+            if sheet.read_text(encoding="utf-8").startswith("# Fiche — "):
+                self.assertEqual(headings(sheet), template, sheet.name)
+
 
 if __name__ == "__main__":
     unittest.main()
