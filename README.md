@@ -50,7 +50,18 @@ ce dossier en était un miroir. Un contrôle à blanc a montré les deux copies 
 la bascule ; l'ancien script de tirage est archivé dans
 [`lab/archive/pull.sh`](lab/archive/pull.sh). Ne plus le lancer : il écraserait la source.
 
-La livraison depuis ce dépôt passera par `deploy/<hôte>/`. D'ici là, rien n'est envoyé vers Mcphost.
+La livraison depuis ce dépôt passe par `deploy/<hôte>/`, une fois faite la première bascule
+(porte humaine L4.3, dans `lab/docs/HUMAN-TODO.md`). D'ici là, rien n'est envoyé vers Mcphost.
+Ensuite, le transfert précède la reconstruction du seul service `chiron-mcp`, lancée sur l'hôte :
+
+```bash
+deploy/rsync.sh -n --itemize-changes   # dry-run ; cible dans deploy/rsync.local.conf (ignoré)
+deploy/rsync.sh
+ssh -T mcphost 'cd <destination>/deploy/<hôte> && docker compose --env-file servers.env --env-file .env up -d --no-deps --build chiron-mcp'
+```
+
+Le `.env` de l'hôte (secrets, voir `deploy/<hôte>/.env.example`) n'est jamais transféré. Il ne
+reprend aucune clé de `servers.env` : lu en second, il primerait sur `config/servers.toml`.
 
 ## Voir aussi
 

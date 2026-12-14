@@ -52,6 +52,19 @@ class LayoutTest(unittest.TestCase):
             with self.subTest(doc=name):
                 self.assertNotIn("./pull.sh", (ROOT / name).read_text(encoding="utf-8"))
 
+    def test_chiron_activation_matches_mcphost_compose(self):
+        compose = (ROOT / "deploy" / "mcphost" / "compose.yaml").read_text(encoding="utf-8")
+        pattern = r"cd [^ ]+/deploy/<hôte> && docker compose --env-file servers\.env --env-file \.env up -d --no-deps --build ([\w-]+)"
+
+        for name in ("README.md", "AGENTS.md"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            services = re.findall(pattern, text)
+            with self.subTest(doc=name):
+                self.assertTrue(services)
+                self.assertIn("deploy/rsync.sh", text)
+                for service in services:
+                    self.assertIn(f"\n  {service}:\n", compose)
+
 
 if __name__ == "__main__":
     unittest.main()
