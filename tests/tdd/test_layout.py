@@ -1,4 +1,5 @@
 """Disposition du monorepo : la source des serveurs est ici, plus aucun miroir tiré d'un hôte."""
+import os
 import re
 import unittest
 from pathlib import Path
@@ -41,8 +42,16 @@ class LayoutTest(unittest.TestCase):
             targets = re.findall(r"\]\(([^)#\s]+)", text)
             relative = [t for t in targets if "://" not in t]
             for target in relative:
+                path = (doc.parent / target).resolve()
+
+                # lien vers un projet voisin : vérifié seulement si ce projet est présent
+                top = Path(os.path.commonpath([path, ROOT]))
+                project = top / path.relative_to(top).parts[0]
+                if not path.is_relative_to(ROOT) and not project.exists():
+                    continue
+
                 with self.subTest(doc=doc.name, link=target):
-                    self.assertTrue((doc.parent / target).exists())
+                    self.assertTrue(path.exists())
 
     def test_readme_links_convention(self):
         self.assertIn("](docs/servers/CONVENTION.md)", (ROOT / "README.md").read_text(encoding="utf-8"))
@@ -106,6 +115,12 @@ class LayoutTest(unittest.TestCase):
         for sheet in servers_doc.glob("*.md"):
             if sheet.read_text(encoding="utf-8").startswith("# Fiche — "):
                 self.assertEqual(headings(sheet), template, sheet.name)
+
+    def test_ayn_thor_sheet_points_to_its_design(self):
+        sheet = (ROOT / "docs" / "servers" / "ayn-thor.md").read_text(encoding="utf-8")
+
+        for name in ("README.md", "ARCHITECTURE.md", "CONTRAT-OUTILS.md"):
+            self.assertIn(f"ayn-thor/mcp/{name})", sheet)
 
 
 if __name__ == "__main__":
