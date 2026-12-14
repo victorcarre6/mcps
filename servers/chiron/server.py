@@ -11,7 +11,10 @@ Lancer :
 """
 from __future__ import annotations
 
+from typing import Annotated
+
 from fastmcp import FastMCP
+from pydantic import Field
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
@@ -25,13 +28,12 @@ mcp = FastMCP("chiron-mcp")
 
 @mcp.tool
 @audited
-def search_courses(query: str, k: int = 0, doc: str = "") -> list[dict]:
+def search_courses(
+    query: Annotated[str, Field(description="Question ou mots-clés en langage naturel.")],
+    k: Annotated[int, Field(description="Nombre de passages ; 0 = valeur par défaut du serveur (CHIRON_TOP_K).")] = 0,
+    doc: Annotated[str, Field(description="Restreint à un document (chemin relatif) ; vide = tout le corpus.")] = "",
+) -> list[dict]:
     """Recherche sémantique dans les cours (k plus proches passages).
-
-    Args:
-        query: question / mots-clés en langage naturel.
-        k:     nombre de passages (défaut : CHIRON_TOP_K).
-        doc:   restreint à un document précis (chemin relatif), vide = tout le corpus.
 
     Retourne [{doc_path, chunk_idx, content, score, metadata}] trié par similarité décroissante.
     """
@@ -51,7 +53,11 @@ def list_courses() -> list[dict]:
 
 @mcp.tool
 @audited
-def get_chunk(doc_path: str, chunk_idx: int, window: int = 1) -> list[dict]:
+def get_chunk(
+    doc_path: Annotated[str, Field(description="Chemin relatif du document, tel que rendu par search_courses ou list_courses.")],
+    chunk_idx: Annotated[int, Field(description="Position du chunk dans le document.")],
+    window: Annotated[int, Field(description="Nombre de voisins rendus de chaque côté.")] = 1,
+) -> list[dict]:
     """Retourne un chunk et ses ``window`` voisins (contexte de lecture autour d'un hit).
 
     Retourne [{doc_path, chunk_idx, content, metadata}] ordonné par position.
