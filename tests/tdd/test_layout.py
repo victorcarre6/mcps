@@ -77,6 +77,22 @@ class LayoutTest(unittest.TestCase):
         self.assertIn("https://github.com/victorcarre6/webcrawler/blob/main/mcp/README.md", page)
         self.assertIn("](docs/servers/webcrawler.md)", readme)
 
+    def test_chiron_client_page(self):
+        import json
+        import tomllib
+
+        server = tomllib.loads((ROOT / "config" / "servers.toml").read_text(encoding="utf-8"))["servers"]["chiron"]
+        page = (ROOT / "docs" / "servers" / "chiron.md").read_text(encoding="utf-8")
+        snippet = json.loads(re.search(r"```json\n(.*?)```", page, re.S).group(1))
+        entry = snippet["mcpServers"]["chiron"]
+
+        self.assertEqual(entry["type"], "http")
+        self.assertTrue(entry["url"].endswith(f":{server['port']}/mcp"))  # /mcp/ répond 307
+        self.assertEqual(entry["headers"], {"Authorization": "Bearer ${CHIRON_MCP_TOKEN}"})  # variable, jamais une valeur
+        for retired in ("refs", "mnemosyne-refs"):
+            self.assertIn(f"`{retired}`", page)
+        self.assertIn("](docs/servers/chiron.md)", (ROOT / "README.md").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
