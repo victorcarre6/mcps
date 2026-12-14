@@ -1,4 +1,4 @@
-"""Schéma MCP de Chiron vu par un client : figé hors descriptions, entrées décrites, sentinelles acceptées.
+"""Schéma MCP de Chiron vu par un client : figé hors descriptions, entrées décrites, sentinelles acceptées, erreurs.
 
 La TNR appelle les fonctions Python et ne passe pas par ce schéma (CONVENTION.md, C2).
 """
@@ -76,7 +76,7 @@ async def list_tools():
 
 async def call(name, arguments):
     async with Client(server.mcp) as client:
-        return await client.call_tool(name, arguments)
+        return await client.call_tool(name, arguments, raise_on_error=False)
 
 
 class SchemaTest(unittest.TestCase):
@@ -104,6 +104,27 @@ class SchemaTest(unittest.TestCase):
 
         search.assert_called_once_with([0.1], k=7, doc=None)
         self.assertEqual(result.structured_content, {"result": rows})
+
+
+class ErrorTest(unittest.TestCase):
+    """C4 : une erreur arrive au client en `is_error`, message court, sans trace."""
+
+    def test_upstream_failure_is_short_error(self):
+        with mock.patch.object(server.db, "stats", side_effect=RuntimeError("base injoignable")), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            result = asyncio.run(call("course_stats", {}))
+
+        self.assertTrue(result.is_error)
+        self.assertEqual(result.content[0].text, "Error calling tool 'course_stats': base injoignable")
+
+    def test_wrong_type_rejected_before_tool(self):
+        with mock.patch.object(server.db, "get_chunk") as get_chunk, \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            result = asyncio.run(call("get_chunk", {"doc_path": "a.md", "chunk_idx": "x"}))
+
+        self.assertTrue(result.is_error)
+        self.assertNotIn("Traceback", result.content[0].text)
+        get_chunk.assert_not_called()
 
 
 if __name__ == "__main__":
