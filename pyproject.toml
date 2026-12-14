@@ -1,8 +1,8 @@
 # Environnement de test du monorepo (make test, make tnr) — verrouillé par uv.lock.
-# Dépendances = chiron/requirements.txt (image Docker), recopiées ici pour être figées.
+# Dépendances = servers/chiron/requirements.txt (image Docker), recopiées ici pour être figées.
 # Règles :
 # - pas un paquet installable (tool.uv.package = false) ;
-# - toute modification de chiron/requirements.txt se reporte ici, puis `uv lock`.
+# - toute modification de servers/chiron/requirements.txt se reporte ici, puis `uv lock`.
 
 [project]
 name = "mcps-tests"

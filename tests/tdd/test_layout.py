@@ -10,6 +10,24 @@ class LayoutTest(unittest.TestCase):
         self.assertFalse((ROOT / "pull.sh").exists())
         self.assertTrue((ROOT / "lab" / "archive" / "pull.sh").exists())
 
+    def test_servers_layout(self):
+        self.assertTrue((ROOT / "servers" / "chiron" / "server.py").exists())
+        self.assertFalse((ROOT / "chiron").exists())
+        self.assertFalse((ROOT / "webcrawler").is_symlink())
+
+    def test_webcrawler_links_to_firecrawl(self):
+        link = ROOT / "servers" / "webcrawler"
+
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(link.resolve(), (ROOT.parent / "firecrawl" / "mcp").resolve())
+
+    def test_chiron_tests_archived_not_shipped(self):
+        archived = ROOT / "lab" / "archive" / "chiron" / "tests" / "test_chunk.py"
+
+        self.assertTrue(archived.exists())
+        self.assertFalse((ROOT / "servers" / "chiron" / "tests").exists())
+        self.assertIn("chiron/tests/", (ROOT / "lab" / "archive" / "INVENTAIRE.md").read_text(encoding="utf-8"))
+
     def test_docs_do_not_tell_to_pull(self):
         for name in ("README.md", "AGENTS.md"):
             with self.subTest(doc=name):

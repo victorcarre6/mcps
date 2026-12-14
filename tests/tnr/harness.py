@@ -1,7 +1,7 @@
 """Harnais TNR de Chiron : base pgvector éphémère, rejeu des cas, régressions plantées sur copie.
 
 Usage : python tests/tnr/harness.py [--mutation N] [--ids u01,u02] --out FICHIER
-- le code testé est lu dans $CHIRON_DIR (défaut `chiron`) ;
+- le code testé est lu dans $CHIRON_DIR (défaut `servers/chiron`) ;
 - `--mutation N` (1 à 6) applique une régression plantée à une copie temporaire du code ;
 - la sortie JSON donne, par unité et pour les cas globaux, le résultat normalisé et son sha256.
 """
@@ -150,7 +150,7 @@ def main():
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
-    code_dir = (ROOT / os.environ.get("CHIRON_DIR", "chiron")).resolve()
+    code_dir = (ROOT / os.environ.get("CHIRON_DIR", "servers/chiron")).resolve()
     with tempfile.TemporaryDirectory(prefix="chiron-mut-") as tmp:
         if args.mutation:
             code_dir = mutate(code_dir, args.mutation, Path(tmp))

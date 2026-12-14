@@ -26,7 +26,7 @@ BASELINE = harness.ROOT / "lab" / "tnr-baseline" / "chiron"
 MACHINE_REF = harness.ROOT / "data" / "tnr" / "latence.local.json"
 TREES = {
     "baseline": BASELINE,
-    "current": (harness.ROOT / os.environ.get("CHIRON_DIR", "chiron")).resolve(),
+    "current": (harness.ROOT / os.environ.get("CHIRON_DIR", "servers/chiron")).resolve(),
 }
 
 

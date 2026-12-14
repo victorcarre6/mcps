@@ -5,14 +5,14 @@ tourne depuis ce dossier** : les vrais tournent sur Crawlhost et sur Mcphost.
 
 | Dossier | Serveur | Où il tourne | Sens de la synchronisation |
 |---|---|---|---|
-| `webcrawler/` | Webcrawler | Crawlhost, pile `firecrawl` | **source** → poussée vers Crawlhost |
-| `chiron/` | Chiron | Mcphost | **source** → livraison vers Mcphost à venir |
+| `servers/webcrawler/` | Webcrawler | Crawlhost, pile `firecrawl` | **source** → poussée vers Crawlhost |
+| `servers/chiron/` | Chiron | Mcphost | **source** → livraison vers Mcphost à venir |
 | `mnemosyne/` | refs-mcp, memory-mcp, graphrag-mcp | Mcphost (aucun ne tourne) | **source**, archivage prévu |
 
 ## Sens de la synchronisation
 
 Ce dépôt est la source de tous les serveurs : rien n'est plus tiré d'Mcphost. Le dernier tirage
-(13 décembre 2026) a été contrôlé à blanc : `chiron/` et `mnemosyne/` étaient identiques à
+(13 décembre 2026) a été contrôlé à blanc : Chiron et `mnemosyne/` étaient identiques à
 `~/ancienne-copie/mcps/` sur Mcphost. L'ancien script de tirage est archivé dans
 [`lab/archive/pull.sh`](lab/archive/pull.sh), pour mémoire : ne plus le lancer, il écraserait la
 source.

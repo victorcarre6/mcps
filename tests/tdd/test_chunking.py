@@ -1,4 +1,4 @@
-"""Successeur de `chiron/tests/test_chunk.py::test_empty_returns_no_chunks` : découpage sans réseau."""
+"""Successeur de `chiron/tests/test_chunk.py::test_empty_returns_no_chunks` (archivé dans `lab/archive/`) : découpage sans réseau."""
 import unittest
 from types import SimpleNamespace
 from unittest import mock

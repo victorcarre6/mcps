@@ -10,7 +10,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 ROOT = Path(__file__).resolve().parents[2]
-CHIRON_DIR = Path(os.environ.get("CHIRON_DIR", "chiron"))
+CHIRON_DIR = Path(os.environ.get("CHIRON_DIR", "servers/chiron"))
 if not CHIRON_DIR.is_absolute():
     CHIRON_DIR = ROOT / CHIRON_DIR
 

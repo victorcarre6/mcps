@@ -19,7 +19,7 @@ import harness  # noqa: E402
 from metrics import aggregate  # noqa: E402
 
 DATA = harness.ROOT / "data" / "tnr"
-CODE_DIR = (harness.ROOT / os.environ.get("CHIRON_DIR", "chiron")).resolve()
+CODE_DIR = (harness.ROOT / os.environ.get("CHIRON_DIR", "servers/chiron")).resolve()
 
 
 def load(name):

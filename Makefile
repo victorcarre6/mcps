@@ -1,7 +1,7 @@
 # Tests : tests/tdd/ (make test) et non-régression tests/tnr/ (make tnr). Voir lab/docs/TDD-TNR.md.
 
 # seul chemin vers le code de Chiron
-CHIRON_DIR ?= chiron
+CHIRON_DIR ?= servers/chiron
 
 export CHIRON_DIR
 export UV_PROJECT_ENVIRONMENT := $(CURDIR)/.venv
