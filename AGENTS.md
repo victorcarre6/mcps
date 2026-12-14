@@ -12,7 +12,7 @@ Ce dossier regroupe les serveurs MCP du réseau. Il devient le **monorepo canoni
 | `lab/docs/LOOP_PROMPT*.md` | Prompts de boucle des chantiers |
 | `lab/backups/` | Sauvegardes des consignes avant modification |
 
-> **Sens de synchronisation** : tant que `pull.sh` existe, `chiron/` et `mnemosyne/` sont des miroirs écrasables par `rsync --delete` depuis Mcphost. Ne pas y écrire avant que le chantier de bascule ait retiré `pull.sh` (voir ROADMAP).
+> **Sens de synchronisation** : depuis L1.1 (13:12), ce dépôt est la source de `chiron/` et `mnemosyne/` ; le script de tirage est archivé dans `lab/archive/` et ne se lance plus. Mcphost garde sa copie en service : rien n'y est envoyé avant L4.3 (voir ROADMAP).
 
 ## Routine de tâche
 
@@ -41,7 +41,7 @@ Après les vérifications et avant la réponse finale, exécuter un `rsync` vers
 
 Dans la réponse finale, indiquer la destination et donner la commande à lancer sur l’hôte pour reconstruire uniquement les services touchés ou activer leurs changements. L’utilisateur lance cette commande. Toute reconstruction ou relance par l’agent requiert une demande distincte. Si le transfert est bloqué ou sans objet, indiquer le motif et le prochain point de reprise.
 
-Webcrawler part vers Crawlhost via `../firecrawl/rsync.sh`. La commande correspondante est `ssh -T crawlhost 'cd ~/stacks/firecrawl && docker compose up -d --no-deps --build mcp'`. Chiron et Mnemosyne ont leurs sources de référence sur Mcphost sous `~/ancienne-copie/mcps/`. Leurs dossiers locaux sont des miroirs tirés par `pull.sh`. Pour y livrer un changement, identifier une copie de travail de la source de référence et le service Compose avant le `rsync`. Une modification du suivi à la racine de ce catalogue n’a pas de cible de déploiement dédiée. [Sources et miroirs](README.md).
+Webcrawler part vers Crawlhost via `../firecrawl/rsync.sh`. La commande correspondante est `ssh -T crawlhost 'cd ~/stacks/firecrawl && docker compose up -d --no-deps --build mcp'`. Chiron tourne sur Mcphost depuis sa copie `~/ancienne-copie/mcps/chiron`. Depuis L1.1, la source de Chiron et de Mnemosyne est ce dépôt ; la livraison vers Mcphost passera par `deploy/<hôte>/` et n'est permise qu'après L4.3. Une modification du suivi à la racine de ce catalogue n’a pas de cible de déploiement dédiée. [Sources et miroirs](README.md).
 
 ## Communication
 
