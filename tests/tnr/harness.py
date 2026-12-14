@@ -117,7 +117,7 @@ def digest(value):
 
 
 def run(code_dir, ids):
-    """Rejoue les cas sur `code_dir` ; rend {units: {id: {sha, result}}, global: {sha, result}}."""
+    """Rejoue les cas sur `code_dir` ; rend {units: {id: {sha, result}}, global: {sha, result}, seconds}."""
 
     with tempfile.TemporaryDirectory(prefix="chiron-tnr-") as tmp:
         workdir = Path(tmp)
@@ -135,6 +135,7 @@ def run(code_dir, ids):
     output = {
         "units": units,
         "global": {"sha": digest(results["global"]), "result": results["global"]},
+        "seconds": results["seconds"],
     }
 
     return output
@@ -155,6 +156,7 @@ def main():
             code_dir = mutate(code_dir, args.mutation, Path(tmp))
         output = run(code_dir, args.ids)
 
+    output.pop("seconds")  # durée variable : jamais dans les fichiers de référence
     output["mutation"] = args.mutation or 0
     Path(args.out).write_text(json.dumps(output, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

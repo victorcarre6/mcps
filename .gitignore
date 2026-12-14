@@ -11,3 +11,6 @@ __pycache__/
 
 # Bruit OS
 .DS_Store
+
+# Arbre de départ figé du contrôle de latence (machine locale)
+lab/tnr-baseline/

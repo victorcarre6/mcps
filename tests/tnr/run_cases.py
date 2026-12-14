@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import psycopg
@@ -211,8 +212,10 @@ def main():
     conn = psycopg.connect(os.environ["CHIRON_DB_DSN"], autocommit=True)
     results = {"units": {}}
     with contextlib.redirect_stdout(io.StringIO()):
+        started = time.perf_counter()
         for unit in units:
             results["units"][unit["id"]] = run_unit(unit, mods, conn, source)
+        results["seconds"] = time.perf_counter() - started  # latence : unités seules, imports exclus
         results["global"] = run_global(cases, mods, conn, source, container)
 
     Path(out_path).write_text(json.dumps(results, ensure_ascii=False, default=str), encoding="utf-8")
