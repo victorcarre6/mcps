@@ -1,4 +1,5 @@
 """Disposition du monorepo : la source des serveurs est ici, plus aucun miroir tiré d'un hôte."""
+import re
 import unittest
 from pathlib import Path
 
@@ -32,6 +33,15 @@ class LayoutTest(unittest.TestCase):
         self.assertFalse((ROOT / "mnemosyne").exists())
         self.assertTrue((ROOT / "lab" / "archive" / "mnemosyne" / "refs-mcp" / "server.py").exists())
         self.assertIn("mnemosyne/", (ROOT / "lab" / "archive" / "INVENTAIRE.md").read_text(encoding="utf-8"))
+
+    def test_relative_links_resolve(self):
+        for name in ("README.md", "AGENTS.md"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            targets = re.findall(r"\]\(([^)#\s]+)", text)
+            relative = [t for t in targets if "://" not in t]
+            for target in relative:
+                with self.subTest(doc=name, link=target):
+                    self.assertTrue((ROOT / target).exists())
 
     def test_docs_do_not_tell_to_pull(self):
         for name in ("README.md", "AGENTS.md"):

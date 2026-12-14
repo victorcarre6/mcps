@@ -1,45 +1,58 @@
-# Serveurs MCP — miroir local
+# Serveurs MCP — monorepo
 
-Le code des serveurs MCP du réseau, réuni ici pour être lu au même endroit. **Aucun serveur ne
-tourne depuis ce dossier** : les vrais tournent sur Crawlhost et sur Mcphost.
+La source des serveurs MCP du réseau. On les édite et on les teste ici, puis on les livre aux hôtes
+où ils tournent. Le sens est unique : **ce dépôt → les hôtes**. Rien n'est tiré d'un hôte.
 
-| Dossier | Serveur | Où il tourne | Sens de la synchronisation |
-|---|---|---|---|
-| `servers/webcrawler/` | Webcrawler | Crawlhost, pile `firecrawl` | **source** → poussée vers Crawlhost |
-| `servers/chiron/` | Chiron | Mcphost | **source** → livraison vers Mcphost à venir |
-| `lab/archive/mnemosyne/` | refs-mcp, memory-mcp, graphrag-mcp | aucun ne tourne | **archivé** (voir `lab/archive/INVENTAIRE.md`) |
+## Disposition
 
-## Sens de la synchronisation
+| Chemin | Contenu |
+|---|---|
+| `servers/chiron/` | Chiron : recherche sémantique sur les cours (pgvector). Tourne sur Mcphost. |
+| `servers/webcrawler` | Symlink vers `../../firecrawl/mcp`. Webcrawler reste canonique dans le dépôt public firecrawl et tourne dans sa pile, sur Crawlhost. |
+| `tests/tdd/`, `tests/tnr/` | Tests rapides et mockés (`make test`) ; non-régression qualité et latence sur des données fictives (`make tnr`). |
+| `data/tnr/` | Corpus fictif, échantillon et références gelées de la non-régression. |
+| `lab/archive/` | Ce qui est sorti du dépôt actif, avec son [inventaire](lab/archive/INVENTAIRE.md) : Mnemosyne, l'ancien script de tirage, les anciens tests de Chiron. |
+| `lab/docs/` | Suivi du projet et wiki. |
 
-Ce dépôt est la source de tous les serveurs : rien n'est plus tiré d'Mcphost. Le dernier tirage
-(13 décembre 2026) a été contrôlé à blanc : Chiron et `mnemosyne/` étaient identiques à
-`~/ancienne-copie/mcps/` sur Mcphost. L'ancien script de tirage est archivé dans
-[`lab/archive/pull.sh`](lab/archive/pull.sh), pour mémoire : ne plus le lancer, il écraserait la
-source.
+Prévu par le chantier en cours : `config/servers.toml` (ports et hôtes, rendus en variables
+d'environnement), `deploy/<hôte>/` (une pile Compose par hôte) et `docs/servers/` (usage et fiches
+des futurs serveurs).
 
-Mcphost fait encore tourner sa propre copie de Chiron. Tant que la livraison depuis ce dépôt
-(`deploy/<hôte>/`) n'est pas en place, rien n'est envoyé vers Mcphost.
+## Tests
 
-## Déployer Webcrawler
+```bash
+make test             # tests/tdd/, quelques secondes, ni réseau ni Docker
+make tnr              # tests/tnr/, ~35 s, Docker requis (pgvector jetable)
+make tnr-latence      # contrôle de latence alterné, ~2 min
+```
 
-Le transfert se fait depuis `pantone/firecrawl`. L’agent exécute la première commande et remet la reconstruction du service `mcp` à l’utilisateur.
+`make tnr-refs` régénère les références gelées. Il ne se lance qu'à la main, jamais pour faire
+passer un changement.
+
+## Livrer
+
+### Webcrawler
+
+Il part avec le dépôt firecrawl, depuis `../firecrawl`. Le transfert précède la reconstruction du
+seul service `mcp`, lancée sur l'hôte :
 
 ```bash
 cd ../firecrawl && ./rsync.sh
-ssh crawlhost 'cd ~/stacks/firecrawl && docker compose build mcp && docker compose up -d mcp'
+ssh -T crawlhost 'cd ~/stacks/firecrawl && docker compose up -d --no-deps --build mcp'
 ```
 
-`firecrawl/rsync.sh` exclut `mcp/` de son miroir principal puis pousse `mcps/webcrawler/` vers
-`~/stacks/firecrawl/mcp/` : Compose garde son contexte de construction `build: mcp` sans
-savoir que le code a déménagé.
+`servers/webcrawler` n'est jamais transféré depuis ce dépôt : c'est un lien vers la source firecrawl.
 
-## Mnemosyne
+### Chiron
 
-Les trois serveurs de Mnemosyne partagent un dépôt, un `docker-compose.yml`, un dossier `common/`
-et un pipeline d'ingestion. Les séparer en trois dossiers ici aurait cassé ces liens : le miroir
-garde la forme du dépôt distant. Seul `refs-mcp` tourne au dernier relevé.
+Mcphost fait encore tourner sa propre copie, `~/ancienne-copie/mcps/chiron`. Jusqu'au 13 décembre 2026,
+ce dossier en était un miroir. Un contrôle à blanc a montré les deux copies identiques au moment de
+la bascule ; l'ancien script de tirage est archivé dans
+[`lab/archive/pull.sh`](lab/archive/pull.sh). Ne plus le lancer : il écraserait la source.
+
+La livraison depuis ce dépôt passera par `deploy/<hôte>/`. D'ici là, rien n'est envoyé vers Mcphost.
 
 ## Voir aussi
 
-[`omphalos/mcps.md`](../omphalos/mcps.md) décrit ce que chaque serveur expose — outils, ressources,
-sondes, limites — et alimente l'onglet « Serveurs MCPs » d'Omphalos.
+Le catalogue « Serveurs MCPs » d'Omphalos décrivait ce que chaque serveur expose. Son emplacement
+actuel reste à confirmer.

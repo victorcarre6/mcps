@@ -2,17 +2,22 @@
 
 ## But et chemins canoniques
 
-Ce dossier regroupe les serveurs MCP du réseau. Il devient le **monorepo canonique** des serveurs MCP (décision du 13:12, cf. [PROJECT](lab/docs/PROJECT.md)). Les serveurs qui ont leur source dans un sous-projet public restent canoniques là-bas et sont reliés ici par symlink (`webcrawler/` → `../firecrawl/mcp`).
+Ce dossier regroupe les serveurs MCP du réseau. Il devient le **monorepo canonique** des serveurs MCP (décision du 13:12, cf. [PROJECT](lab/docs/PROJECT.md)). Disposition `servers/<nom>/`. Les serveurs qui ont leur source dans un sous-projet public restent canoniques là-bas et sont reliés ici par symlink (`servers/webcrawler` → `../../firecrawl/mcp`).
 
 | Chemin | Rôle |
 |---|---|
-| `README.md` | Rôle de chaque dossier et sens de synchronisation |
+| `README.md` | Disposition, tests et livraison vers les hôtes |
+| `servers/<nom>/` | Code de chaque serveur ; `servers/webcrawler` est un symlink, jamais rsyncé d'ici |
+| `tests/tdd/`, `tests/tnr/` | `make test` (rapides, mockés) ; `make tnr` (non-régression, Docker) |
+| `data/tnr/` | Corpus fictif, échantillon et références gelées (`make tnr-refs` seulement à la main) |
+| `lab/archive/` | Code sorti du dépôt actif, avec `INVENTAIRE.md` (Mnemosyne, `pull.sh`, anciens tests) |
+| `lab/git/` | Séries de commits préparées (`/prepare-commits`), appliquées par l'humain |
 | `lab/docs/` | Suivi : PROJECT, ROADMAP, QUICK_CATCH, EXPLANATIONS, ELN, HUMAN-TODO, AGENT-TODO |
 | `lab/docs/wiki/` | Wiki OKF du projet (savoir durable sourcé) |
 | `lab/docs/LOOP_PROMPT*.md` | Prompts de boucle des chantiers |
 | `lab/backups/` | Sauvegardes des consignes avant modification |
 
-> **Sens de synchronisation** : depuis L1.1 (13:12), ce dépôt est la source de `chiron/` et `mnemosyne/` ; le script de tirage est archivé dans `lab/archive/` et ne se lance plus. Mcphost garde sa copie en service : rien n'y est envoyé avant L4.3 (voir ROADMAP).
+> **Sens de synchronisation** : depuis L1.1 (13:12), ce dépôt est la source des serveurs, et le sens est unique : dépôt → hôtes. Le script de tirage est archivé dans `lab/archive/` et ne se lance plus. Mcphost garde sa copie en service : rien n'y est envoyé avant L4.3 (voir ROADMAP).
 
 ## Routine de tâche
 
@@ -33,7 +38,7 @@ Ce dossier regroupe les serveurs MCP du réseau. Il devient le **monorepo canoni
 - Docstring suivie d'une ligne vide ; blocs logiques introduits par un commentaire court en minuscules ; `# logging` avant les appels de log, contenu construit dans une variable ; ligne vide avant le `return` final non trivial ; dicts à plusieurs clés en vertical.
 - Contrat MCP : la docstring d'un outil est la description vue par le LLM ; `Annotated[…, Field(description=…)]` pour les entrées. Référence : boilerplates `agentic/mcp/` (skill boilerplates).
 - Config : TOML pour ce qu'un humain édite, JSON pour ce qu'une machine produit. Secrets dans `.env`, jamais commités ni rsyncés.
-- Tests en deux étages : `tests/tdd/` (rapides, mockés, `make test`) et `tests/tnr/` (non-régression sur `data/tnr/`, données fictives ou publiques seulement, `make tnr`). Méthode : skill tdd-tnr. Les tests existants (`chiron/tests/`, `mnemosyne/tests/`, `firecrawl/tests/`) ne sont pas déplacés sans table de correspondance.
+- Tests en deux étages : `tests/tdd/` (rapides, mockés, `make test`) et `tests/tnr/` (non-régression sur `data/tnr/`, données fictives ou publiques seulement, `make tnr`). Méthode : skill tdd-tnr. Un test existant n'est pas déplacé ni archivé sans table de correspondance (`lab/docs/TDD-TNR.md` ; `firecrawl/tests/` relève du dépôt firecrawl).
 
 ## Clôture et activation Pantone
 
@@ -41,7 +46,7 @@ Après les vérifications et avant la réponse finale, exécuter un `rsync` vers
 
 Dans la réponse finale, indiquer la destination et donner la commande à lancer sur l’hôte pour reconstruire uniquement les services touchés ou activer leurs changements. L’utilisateur lance cette commande. Toute reconstruction ou relance par l’agent requiert une demande distincte. Si le transfert est bloqué ou sans objet, indiquer le motif et le prochain point de reprise.
 
-Webcrawler part vers Crawlhost via `../firecrawl/rsync.sh`. La commande correspondante est `ssh -T crawlhost 'cd ~/stacks/firecrawl && docker compose up -d --no-deps --build mcp'`. Chiron tourne sur Mcphost depuis sa copie `~/ancienne-copie/mcps/chiron`. Depuis L1.1, la source de Chiron et de Mnemosyne est ce dépôt ; la livraison vers Mcphost passera par `deploy/<hôte>/` et n'est permise qu'après L4.3. Une modification du suivi à la racine de ce catalogue n’a pas de cible de déploiement dédiée. [Sources et miroirs](README.md).
+Webcrawler part vers Crawlhost via `../firecrawl/rsync.sh`. La commande correspondante est `ssh -T crawlhost 'cd ~/stacks/firecrawl && docker compose up -d --no-deps --build mcp'`. Chiron tourne sur Mcphost depuis sa copie `~/ancienne-copie/mcps/chiron`. Depuis L1.1, la source de Chiron est ce dépôt (Mnemosyne est archivé dans `lab/archive/`) ; la livraison vers Mcphost passera par `deploy/<hôte>/` et n'est permise qu'après L4.3. Une modification du suivi à la racine de ce catalogue n’a pas de cible de déploiement dédiée. [Livraison](README.md).
 
 ## Communication
 
