@@ -59,6 +59,11 @@ class AtlasComposeTest(unittest.TestCase):
 
         self.assertEqual((volume["external"], volume["name"]), (True, "chiron_chiron-pgdata"))
 
+    def test_ingest_mounts_course_source_from_servers_toml(self):
+        mounts = [(v["source"], v["target"], v.get("read_only")) for v in self.config["services"]["chiron-ingest"]["volumes"]]
+
+        self.assertEqual(mounts, [("/srv/nas/Cours", "/data/cours", True)])
+
     def test_container_environment_unchanged(self):
         services = self.config["services"]
 
