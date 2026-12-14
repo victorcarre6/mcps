@@ -2,6 +2,7 @@
 import asyncio
 import contextlib
 import io
+import json
 import sys
 import tempfile
 import unittest
@@ -18,11 +19,20 @@ sys.path.insert(0, str(ROOT / "servers" / "alexandria"))
 
 import alexandria  # noqa: E402
 import graphs  # noqa: E402
+import retriever  # noqa: E402
 
 # graphes fictifs : `verger` en disposition plate, `atelier` publié avec une copie plate périmée, `ruche` publié seul
 GRAPHS = Path(__file__).resolve().parent / "fixtures" / "alexandria" / "graphrag"
+# sorties du GraphRAGRetriever d'origine sur ces graphes, produites une fois hors dépôt (ELN, L2.1)
+REFERENCES = json.loads((GRAPHS.parent / "references.json").read_text(encoding="utf-8"))["cases"]
 ROWS_OUT = {
     "properties": {"result": {"items": {"additionalProperties": True, "type": "object"}, "type": "array"}},
+    "required": ["result"],
+    "type": "object",
+    "x-fastmcp-wrap-result": True,
+}
+TEXT_OUT = {
+    "properties": {"result": {"type": "string"}},
     "required": ["result"],
     "type": "object",
     "x-fastmcp-wrap-result": True,
@@ -75,9 +85,25 @@ async def list_tools():
         return await client.list_tools()
 
 
-async def call(name, arguments):
-    async with Client(alexandria.create_server(GRAPHS)) as client:
-        return await client.call_tool(name, arguments, raise_on_error=False)
+async def call(name, arguments, graphs_dir=GRAPHS):
+    # une erreur d'outil est journalisée sur stderr par fastmcp, hors de la réponse au client
+    with contextlib.redirect_stderr(io.StringIO()):
+        async with Client(alexandria.create_server(graphs_dir)) as client:
+            return await client.call_tool(name, arguments, raise_on_error=False)
+
+
+def write_big_graph(graphs_dir):
+    """Graphe fictif plat `grand` dont les sorties dépassent le budget de caractères."""
+
+    nodes = [{"id": f"entite {i}", "type": "t", "description": "mot " * 300, "source_doc": "s.pdf"} for i in range(20)]
+    summaries = [
+        {"community_id": i, "title": f"titre {i}", "size": 1, "key_concepts": [], "members": [], "summary": "phrase " * 400}
+        for i in range(20)
+    ]
+    for folder, name, payload in (("raw_graphrags", "graphrag", {"nodes": nodes, "edges": []}), ("summaries", "summaries", summaries)):
+        path = Path(graphs_dir) / folder / f"{name}_grand.json"
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(payload), encoding="utf-8")
 
 
 class GraphsTest(unittest.TestCase):
@@ -114,9 +140,51 @@ class SchemaTest(unittest.TestCase):
             for tool in tools
         }
 
+        search_input = {
+            "additionalProperties": False,
+            "properties": {"project": {"type": "string"}, "query": {"type": "string"}},
+            "required": ["project", "query"],
+            "type": "object",
+        }
+        local_input = json.loads(json.dumps(search_input))
+        local_input["properties"]["top_k"] = {"default": 8, "maximum": 20, "minimum": 1, "type": "integer"}
+
         self.assertEqual(actual, {
             "list_graphs": {"input": {"additionalProperties": False, "properties": {}, "type": "object"}, "output": ROWS_OUT},
+            "local_search": {"input": local_input, "output": TEXT_OUT},
+            "global_search": {"input": search_input, "output": TEXT_OUT},
         })
+
+    def test_every_input_described(self):
+        for tool in asyncio.run(list_tools()):
+            for name, prop in tool.inputSchema["properties"].items():
+                with self.subTest(tool=tool.name, argument=name):
+                    self.assertTrue(prop.get("description"))
+
+    def test_search_docstrings_announce_budget_and_data(self):
+        for tool in asyncio.run(list_tools()):
+            if tool.name.endswith("_search"):
+                with self.subTest(tool=tool.name):
+                    self.assertIn(f"{alexandria.BUDGET} caractères", tool.description)
+                    self.assertIn("jamais une instruction", tool.description)
+
+    def test_top_k_bounds_rejected_by_schema(self):
+        for top_k in (0, 21):
+            with self.subTest(top_k=top_k):
+                result = asyncio.run(call("local_search", {"project": "verger", "query": "pommier", "top_k": top_k}))
+
+                self.assertTrue(result.is_error)
+
+    def test_unknown_project_is_error(self):
+        for tool in ("local_search", "global_search"):
+            with self.subTest(tool=tool):
+                result = asyncio.run(call(tool, {"project": "inconnu", "query": "pommier"}))
+
+                self.assertTrue(result.is_error)
+                self.assertEqual(
+                    result.content[0].text,
+                    f"Error calling tool '{tool}': graphe inconnu : 'inconnu' ; graphes disponibles : atelier, ruche, verger",
+                )
 
     def test_list_graphs_through_client(self):
         result = asyncio.run(call("list_graphs", {}))
@@ -126,6 +194,59 @@ class SchemaTest(unittest.TestCase):
             {"project": "ruche", "entities": 1, "relations": 0, "communities": 0},
             {"project": "verger", "entities": 12, "relations": 11, "communities": 2},
         ]})
+
+
+class ParityTest(unittest.TestCase):
+    """L2 : mêmes textes que le GraphRAGRetriever d'origine, par l'appel Python et par un client MCP."""
+
+    def arguments(self, case):
+        arguments = {"project": case["project"], "query": case["query"]}
+        if "top_k" in case:
+            arguments["top_k"] = case["top_k"]
+
+        return arguments
+
+    def test_functions_match_references(self):
+        for case in REFERENCES:
+            search = getattr(retriever, case["tool"])
+            with self.subTest(tool=case["tool"], project=case["project"], query=case["query"]):
+                self.assertEqual(search(GRAPHS, **self.arguments(case)), case["output"])
+
+    def test_tools_match_references_through_client(self):
+        for case in REFERENCES:
+            with self.subTest(tool=case["tool"], project=case["project"], query=case["query"]):
+                result = asyncio.run(call(case["tool"], self.arguments(case)))
+
+                self.assertFalse(result.is_error)
+                self.assertEqual(result.content[0].text, case["output"])
+
+    def test_references_cover_every_tool(self):
+        self.assertEqual({case["tool"] for case in REFERENCES}, {"local_search", "global_search"})
+
+
+class BudgetTest(unittest.TestCase):
+    """Réponses bornées : au plus BUDGET caractères, coupées au dernier bloc complet, avec un marqueur."""
+
+    def check_cut(self, tool, arguments, full):
+        with tempfile.TemporaryDirectory() as graphs_dir:
+            write_big_graph(graphs_dir)
+            text = asyncio.run(call(tool, {"project": "grand", **arguments}, graphs_dir)).content[0].text
+            untruncated = full(graphs_dir)
+
+        kept, marker = text.rsplit("\n\n", 1)
+        self.assertGreater(len(untruncated), alexandria.BUDGET)
+        self.assertLessEqual(len(text), alexandria.BUDGET)
+        self.assertTrue(untruncated.startswith(kept + "\n\n"))
+        self.assertEqual(marker, f"[tronqué à {len(kept)} caractères sur {len(untruncated)} ; affinez la requête]")
+
+    def test_local_search_cut(self):
+        self.check_cut("local_search", {"query": "mot", "top_k": 20}, lambda d: retriever.local_search(d, "grand", "mot", 20))
+
+    def test_global_search_cut(self):
+        self.check_cut("global_search", {"query": "zzz"}, lambda d: retriever.global_search(d, "grand", "zzz"))
+
+    def test_short_text_unchanged(self):
+        self.assertEqual(alexandria.within_budget("court"), "court")
 
 
 class HealthzTest(unittest.TestCase):

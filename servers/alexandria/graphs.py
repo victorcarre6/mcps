@@ -78,20 +78,48 @@ def resolve(root, project):
     return artifact_paths(Path(root), project)
 
 
-def counts(root, project):
-    """Comptes d'entités, de relations et de communautés, comme le graphe chargé par Alexandria.
+def load_graph(graph_file):
+    """Nœuds et adjacence d'un fichier de graphe, avec la sémantique de `networkx.Graph` qu'Alexandria charge.
 
-    Les entités sont les identifiants distincts ; une relation est une paire non orientée de
-    nœuds présents (sémantique de `networkx.Graph`) ; les communautés viennent de leur fichier.
+    Rend `(nodes, adjacency)` : `nodes[id]` = attributs, `adjacency[id][voisin]` = attributs de
+    l'arête, partagés dans les deux sens. Un nœud ou une arête en double garde sa première
+    position et prend les attributs de la dernière occurrence ; une arête vers un nœud absent
+    est ignorée. Ordres d'itération = ordres de première insertion, comme networkx.
     """
 
-    paths = resolve(root, project)
-    raw = json.loads(paths["graphrag"].read_text(encoding="utf-8"))
+    raw = json.loads(Path(graph_file).read_text(encoding="utf-8"))
 
-    # graphe non orienté : doublons et arêtes vers un nœud absent ignorés
-    nodes = {node["id"] for node in raw.get("nodes", [])}
-    present = [edge for edge in raw.get("edges", []) if edge.get("source") in nodes and edge.get("target") in nodes]
-    relations = {frozenset((edge["source"], edge["target"])) for edge in present}
+    # nœuds : attributs mis à jour par les doublons, position de la première occurrence
+    nodes = {}
+    adjacency = {}
+    for node in raw.get("nodes", []):
+        attrs = {
+            "type": node.get("type", ""),
+            "description": node.get("description", ""),
+            "source_doc": node.get("source_doc", ""),
+        }
+        nodes.setdefault(node["id"], {}).update(attrs)
+        adjacency.setdefault(node["id"], {})
+
+    # arêtes non orientées : un seul dict d'attributs pour les deux sens
+    for edge in raw.get("edges", []):
+        source, target = edge.get("source"), edge.get("target")
+        if source not in nodes or target not in nodes:
+            continue
+        attrs = adjacency[source].get(target, {})
+        attrs.update(relation=edge.get("relation", ""), weight=float(edge.get("weight", 1.0)))
+        adjacency[source][target] = attrs
+        adjacency[target][source] = attrs
+
+    return nodes, adjacency
+
+
+def counts(root, project):
+    """Comptes d'entités, de relations et de communautés du graphe tel qu'Alexandria le charge."""
+
+    paths = resolve(root, project)
+    nodes, adjacency = load_graph(paths["graphrag"])
+    relations = {frozenset((node, neighbor)) for node, neighbors in adjacency.items() for neighbor in neighbors}
 
     # communautés : fichier absent → 0
     communities = []
