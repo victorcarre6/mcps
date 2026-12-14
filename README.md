@@ -7,7 +7,7 @@ tourne depuis ce dossier** : les vrais tournent sur Crawlhost et sur Mcphost.
 |---|---|---|---|
 | `servers/webcrawler/` | Webcrawler | Crawlhost, pile `firecrawl` | **source** → poussée vers Crawlhost |
 | `servers/chiron/` | Chiron | Mcphost | **source** → livraison vers Mcphost à venir |
-| `mnemosyne/` | refs-mcp, memory-mcp, graphrag-mcp | Mcphost (aucun ne tourne) | **source**, archivage prévu |
+| `lab/archive/mnemosyne/` | refs-mcp, memory-mcp, graphrag-mcp | aucun ne tourne | **archivé** (voir `lab/archive/INVENTAIRE.md`) |
 
 ## Sens de la synchronisation
 

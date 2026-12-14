@@ -28,6 +28,11 @@ class LayoutTest(unittest.TestCase):
         self.assertFalse((ROOT / "servers" / "chiron" / "tests").exists())
         self.assertIn("chiron/tests/", (ROOT / "lab" / "archive" / "INVENTAIRE.md").read_text(encoding="utf-8"))
 
+    def test_mnemosyne_archived(self):
+        self.assertFalse((ROOT / "mnemosyne").exists())
+        self.assertTrue((ROOT / "lab" / "archive" / "mnemosyne" / "refs-mcp" / "server.py").exists())
+        self.assertIn("mnemosyne/", (ROOT / "lab" / "archive" / "INVENTAIRE.md").read_text(encoding="utf-8"))
+
     def test_docs_do_not_tell_to_pull(self):
         for name in ("README.md", "AGENTS.md"):
             with self.subTest(doc=name):
