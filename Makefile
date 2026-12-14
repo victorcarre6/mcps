@@ -15,12 +15,15 @@ PY := uv run --quiet --frozen python
 # budget de make test : 2 × 2,71 s (médiane de 5 passes, T2 13:12)
 TEST_BUDGET ?= 5.4
 
-.PHONY: test tnr-refs
+.PHONY: test tnr tnr-refs
 
 test:  ## tests/tdd/ sous budget, base et embeddings simulés ; synchro uv hors chrono
 	uv sync --quiet --frozen
 	timeout $(TEST_BUDGET) $(PY) -m unittest discover -s tests/tdd \
 		|| { rc=$$?; [ $$rc -eq 124 ] && echo "make test : budget de $(TEST_BUDGET) s dépassé" >&2; exit $$rc; }
+
+tnr:  ## tests/tnr/ : échantillon data/tnr/ contre les références gelées (Docker requis)
+	$(PY) -m unittest discover -s tests/tnr
 
 tnr-refs:  ## régénère data/tnr/full.json et refs.json — jamais automatique
 	$(PY) tests/tnr/freeze_refs.py
