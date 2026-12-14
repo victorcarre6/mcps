@@ -2,7 +2,9 @@
 # Dépendances = servers/chiron/requirements.txt (image Docker), recopiées ici pour être figées.
 # Règles :
 # - pas un paquet installable (tool.uv.package = false) ;
-# - toute modification de servers/chiron/requirements.txt se reporte ici, puis `uv lock`.
+# - toute modification de servers/chiron/requirements.txt se reporte ici, puis `uv lock`,
+#   puis `uv export --frozen --no-hashes --no-emit-project > servers/chiron/requirements.lock`
+#   (versions installées dans l'image, vérifiées par tests/tdd/test_lock.py).
 
 [project]
 name = "mcps-tests"
