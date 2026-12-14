@@ -9,7 +9,7 @@ modifiés ; les chunks en trop (document raccourci) sont supprimés en fin de do
 Lancement (sur Mcphost, où le NAS est monté :ro et Ollama Gpuhost est joignable) :
     docker compose --profile ingest run --rm chiron-ingest
 ou en direct :
-    SOURCE_PATH=/srv/nas/Chiron/cards/cours CHIRON_DB_DSN="host=mcphost port=5433 ..." python ingest.py
+    SOURCE_PATH=/srv/nas/Cours CHIRON_DB_DSN="host=mcphost port=5433 ..." python ingest.py
 """
 from __future__ import annotations
 
@@ -45,8 +45,13 @@ def _connect() -> psycopg.Connection:
 
 
 def _iter_files(root: Path):
+    """Cours .md et .txt sous `root`, hors chemins cachés (`._*` macOS, `.backups/`, marqueurs de synchro)."""
+
     for pattern in _EXTS:
-        yield from sorted(root.rglob(pattern))
+        for path in sorted(root.rglob(pattern)):
+            hidden = any(part.startswith(".") for part in path.relative_to(root).parts)
+            if not hidden:
+                yield path
 
 
 def ingest() -> None:
