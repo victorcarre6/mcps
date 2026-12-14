@@ -55,7 +55,7 @@ restent dans l'interface d'Alexandria.
   écrit dans le dépôt public).
 - Transport : `http`, dans la pile Compose d'Alexandria si le serveur vit dans son dépôt (question
   ouverte n°1), sinon dans `deploy/<hôte>/` de ce monorepo.
-- Port : à réserver en L8.8 (le squelette archivé utilisait 8768).
+- Port : `8785`, réservé dans `config/servers.toml` (`[reserved.alexandria]`), hôte pressenti `crawlhost`.
 - Auth : jeton bearer `MCP_AUTH_TOKEN` (C6).
 
 ## Garde-fous

@@ -48,7 +48,7 @@ RAG d'Argos (`POST /api/assistant`) n'est pas relayé au MVP (question ouverte n
 - Hôte : celui qui sert Argos (le serveur lit son API sur le réseau local, ou sa base sur le même
   hôte selon la question ouverte n°1).
 - Transport : `http`.
-- Port : à réserver en L8.8.
+- Port : `8788`, réservé dans `config/servers.toml` (`[reserved.argos]`), hôte pressenti `mcphost`.
 - Auth : jeton bearer `MCP_AUTH_TOKEN` (C6).
 
 ## Garde-fous

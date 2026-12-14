@@ -54,7 +54,7 @@ validation humaine (boilerplate `agentic/hitl/`).
 
 - Hôte : la machine de supervision (celle d'Omphalos), qui joint les autres par SSH.
 - Transport : `http`.
-- Port : à réserver en L8.8. **Pas 8766** : défaut du relais d'Omphalos (et ancien port de `refs`).
+- Port : `8787`, réservé dans `config/servers.toml` (`[reserved.sysadmin]`), hôte pressenti `crawlhost`.
 - Auth : jeton bearer `MCP_AUTH_TOKEN` (C6) ; côté SSH, un compte dédié par machine.
 
 ## Garde-fous

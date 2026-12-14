@@ -30,6 +30,30 @@ class ServersConfigTest(unittest.TestCase):
 
         self.assertEqual(duplicates, [])
 
+    def test_reserved_ports_cover_future_servers(self):
+        reserved = tomllib.loads(CONFIG.read_text(encoding="utf-8"))["reserved"]
+        sheets = [p for p in (ROOT / "docs" / "servers").glob("*.md") if p.read_text(encoding="utf-8").startswith("# Fiche — ")]
+        expected = {p.stem for p in sheets} - {"ayn-thor"}  # ayn-thor : stdio local, sans port
+
+        self.assertEqual(set(reserved), expected)
+        for name, entry in reserved.items():
+            with self.subTest(server=name):
+                self.assertIsInstance(entry["host"], str)
+                self.assertIsInstance(entry["port"], int)
+                sheet = (ROOT / "docs" / "servers" / f"{name}.md").read_text(encoding="utf-8")
+                self.assertIn(f"`{entry['port']}`", sheet)
+
+    def test_reserved_ports_unique_and_free(self):
+        config = tomllib.loads(CONFIG.read_text(encoding="utf-8"))
+        used = [s["port"] for s in config["servers"].values()]
+        gateways = [s["gateway_port"] for s in config["servers"].values() if "gateway_port" in s]
+        reserved = [r["port"] for r in config["reserved"].values()]
+        ports = used + gateways + reserved
+        duplicates = [port for port, count in Counter(ports).items() if count > 1]
+
+        self.assertEqual(duplicates, [])
+        self.assertNotIn(8766, reserved)  # relais de métriques d'Omphalos, en écoute (relevé L8.8)
+
     def test_deployed_services_have_entries(self):
         servers = load()
 

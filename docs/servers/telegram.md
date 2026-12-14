@@ -47,7 +47,7 @@ destinataires de la configuration, jamais un identifiant passé en argument.
 - Hôte : n'importe quel hôte qui joint `api.telegram.org` ; Mcphost par défaut, avec les autres
   serveurs de la pile `deploy/<hôte>/`.
 - Transport : `http`.
-- Port : à réserver en L8.8.
+- Port : `8786`, réservé dans `config/servers.toml` (`[reserved.telegram]`), hôte pressenti `mcphost`.
 - Auth : jeton bearer `MCP_AUTH_TOKEN` (C6), distinct du jeton du bot.
 
 ## Garde-fous

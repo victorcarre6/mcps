@@ -48,7 +48,7 @@ instruction (annoncé dans les docstrings).
 
 - Hôte : Mcphost (exports sur le NAS, base locale).
 - Transport : `http`, pile `deploy/<hôte>/`.
-- Port : à réserver en L8.8 (le squelette utilisait 8767, libre aujourd'hui).
+- Port : `8784`, réservé dans `config/servers.toml` (`[reserved.memory]`), hôte pressenti `mcphost`.
 - Auth : jeton bearer `MCP_AUTH_TOKEN` (C6), à la place de `X-API-Key`.
 
 ## Garde-fous

@@ -49,8 +49,7 @@ Chiron.
 
 - Hôte : Mcphost, près de la base de Chiron et du montage NAS.
 - Transport : `http`, pile `deploy/<hôte>/`, à côté de Chiron pendant la phase de parité.
-- Port : à réserver en L8.8 dans `config/servers.toml`. Éviter 8766 (ancien port de `refs`) tant
-  qu'un client peut garder une entrée `refs`.
+- Port : `8783`, réservé dans `config/servers.toml` (`[reserved.knowledge]`), hôte pressenti `mcphost`.
 - Auth : jeton bearer `MCP_AUTH_TOKEN` (C6).
 
 ## Garde-fous
