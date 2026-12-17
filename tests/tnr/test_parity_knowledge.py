@@ -1,19 +1,18 @@
-"""Parité de knowledge avec Chiron sur data/tnr/ : mêmes passages, et le passage attendu par Chiron dans le top-k de `search`.
+"""Non-régression de knowledge sur data/tnr/, contre les sorties gelées de Chiron, son prédécesseur : mêmes passages, et le passage attendu par Chiron dans le top-k de `search`.
 
 Deux niveaux : le classement dense seul doit égaler celui de Chiron (mêmes passages, même ordre) ;
 la recherche hybride doit garder le premier passage de Chiron dans son top-k (critère de la fiche),
 la fusion avec le plein texte ayant le droit de réordonner le reste.
 
 Les attendus sont les sorties gelées de Chiron (full.json, toutes les unités et les cas globaux), jamais
-régénérées ici. Knowledge est rejoué avec le découpage et les embeddings factices de la TNR de Chiron
-(run_cases.py), sur une base pgvector éphémère qui porte déjà la table de Chiron. Lancé par `make tnr`.
+régénérées : Chiron est retiré (17:12). Une différence se corrige dans le code, pas dans la référence.
+Base pgvector éphémère et embeddings factices de harness.py. Lancé par `make tnr`.
 """
 import asyncio
 import contextlib
 import hashlib
 import io
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -25,7 +24,6 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).parent))
 
 import harness  # noqa: E402
-import run_cases  # noqa: E402
 
 sys.path.insert(0, str(harness.ROOT / "servers" / "knowledge"))
 import embedder  # noqa: E402
@@ -34,13 +32,13 @@ import knowledge  # noqa: E402
 import splitter  # noqa: E402
 import store  # noqa: E402
 
+import psycopg  # noqa: E402
 from fastmcp import Client  # noqa: E402
 
 DATA = harness.ROOT / "data" / "tnr"
-CHIRON_DIR = (harness.ROOT / os.environ.get("CHIRON_DIR", "servers/chiron")).resolve()
-# k par défaut de Chiron dans la TNR (CHIRON_TOP_K de harness.worker_env)
+# k des recherches gelées de Chiron
 TOP_K = 3
-# réglages de découpage et d'embedding de la TNR de Chiron
+# réglages de découpage et d'embedding des références
 ENV = {
     "EMBED_MODEL": "fake-embed",
     "EMBED_QUERY_PREFIX": "search_query: ",
@@ -74,9 +72,9 @@ class Knowledge:
     def ingest(self, docs, key):
         """Remplace les cours par `docs` (texte `key`) et les ingère."""
 
-        run_cases.write_docs(self.root, docs, key)
+        harness.write_docs(self.root, docs, key)
         with contextlib.redirect_stdout(io.StringIO()):
-            indexer.ingest(lambda: run_cases.psycopg.connect(self.dsn), "cours", self.root, splitter.split, embedder.embed_documents)
+            indexer.ingest(lambda: psycopg.connect(self.dsn), "cours", self.root, splitter.split, embedder.embed_documents)
 
     def dense(self, query, n, doc=""):
         """Classement dense seul : celui de Chiron, à comparer sans la fusion."""
@@ -87,7 +85,7 @@ class Knowledge:
         """Table des passages, comme `ingest_v1` de Chiron."""
 
         sql = "SELECT doc_path, chunk_idx, content FROM passages ORDER BY doc_path, chunk_idx"
-        with run_cases.psycopg.connect(self.dsn) as conn:
+        with psycopg.connect(self.dsn) as conn:
             rows = conn.execute(sql).fetchall()
 
         return [(doc, idx, sha(content)) for doc, idx, content in rows]
@@ -114,19 +112,19 @@ class ParityTest(unittest.TestCase):
         cls.cases = json.loads((DATA / "cases.json").read_text(encoding="utf-8"))
         cls.full = json.loads((DATA / "full.json").read_text(encoding="utf-8"))
 
-        # découpage et embeddings factices de la TNR de Chiron
+        # embeddings factices, les mêmes que pour les références
         cls.patches = [
             mock.patch.dict("os.environ", ENV),
-            mock.patch.object(splitter, "OllamaEmbedding", run_cases.FakeOllamaEmbedding),
-            mock.patch.object(embedder, "client", run_cases.FakeOllamaClient),
+            mock.patch.object(splitter, "OllamaEmbedding", harness.FakeOllamaEmbedding),
+            mock.patch.object(embedder, "client", harness.FakeOllamaClient),
         ]
         for patch in cls.patches:
             patch.start()
         splitter.semantic_splitter.cache_clear()
 
-        # base éphémère, schéma de knowledge appliqué une fois
-        cls.container, cls.dsn = harness.start_db(CHIRON_DIR)
-        with run_cases.psycopg.connect(cls.dsn, autocommit=True) as conn:
+        # base éphémère, schéma appliqué une fois
+        cls.container, cls.dsn = harness.start_db()
+        with psycopg.connect(cls.dsn, autocommit=True) as conn:
             conn.execute(indexer.SCHEMA.read_text(encoding="utf-8"))
         cls.tmp = tempfile.TemporaryDirectory(prefix="knowledge-parite-")
         cls.kb = Knowledge(cls.dsn, Path(cls.tmp.name) / "cours")
@@ -140,7 +138,7 @@ class ParityTest(unittest.TestCase):
         splitter.semantic_splitter.cache_clear()
 
     def truncate(self):
-        with run_cases.psycopg.connect(self.dsn, autocommit=True) as conn:
+        with psycopg.connect(self.dsn, autocommit=True) as conn:
             conn.execute("TRUNCATE passages")
 
     def assert_expected_in_top_k(self, expected, found, k):

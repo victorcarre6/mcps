@@ -1,4 +1,4 @@
-"""Génère le jeu complet TNR de Chiron : des cours **fictifs** (lexique inventé), graine fixe.
+"""Génère le jeu complet de la TNR : des cours **fictifs** (lexique inventé), graine fixe.
 
 Sortie : data/tnr/cases.json, stable d'une exécution à l'autre.
 - `units` : 60 documents, 10 par strate (format .md/.txt × taille vide/court/long),
