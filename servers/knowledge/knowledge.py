@@ -48,7 +48,7 @@ def create_server(base):
         Base vide : zéros et sources = [].
         """
 
-        # TODO: état de l'index (fiche) : à définir avec l'ingestion (L2.2), pas avant
+        # TODO: état de l'index (fiche) : date de la dernière passe par source, si un client en a l'usage
         sources = base.source_counts()
         docs = sum(row["docs"] for row in sources)
         passages = sum(row["passages"] for row in sources)
