@@ -2,6 +2,7 @@
 import asyncio
 import contextlib
 import io
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -200,6 +201,32 @@ class MainTest(unittest.TestCase):
 
         store_class.assert_called_once_with("postgresql://tdd@db/knowledge")
         create.return_value.run.assert_called_once_with(transport="http", host="127.0.0.1", port=9001)
+
+
+class SchemaSqlTest(unittest.TestCase):
+    """schema.sql est rejoué sur la base de Chiron avant chaque ingestion : idempotent, sans toucher `chunks`."""
+
+    sql = (ROOT / "servers" / "knowledge" / "schema.sql").read_text(encoding="utf-8")
+    statements = [s.strip() for s in re.sub(r"--[^\n]*", "", sql).split(";") if s.strip()]
+
+    def test_every_create_is_idempotent(self):
+        for statement in self.statements:
+            with self.subTest(statement=statement.split("\n")[0]):
+                self.assertRegex(statement, r"^CREATE (EXTENSION|TABLE|INDEX) IF NOT EXISTS ")
+
+    def test_chiron_table_never_named(self):
+        self.assertNotRegex("\n".join(self.statements), r"\bchunks\b")
+
+    def test_full_text_is_french_and_generated(self):
+        self.assertIn("GENERATED ALWAYS AS (to_tsvector('french', content)) STORED", self.sql)
+
+    def test_store_columns_exist(self):
+        table = self.statements[1]
+
+        self.assertTrue(table.startswith("CREATE TABLE IF NOT EXISTS passages ("))
+        for column in ("source", "doc_path", "chunk_idx", "content", "embedding", "tsv"):
+            with self.subTest(column=column):
+                self.assertRegex(table, rf"\n\s*{column}\s")
 
 
 class StoreTest(unittest.TestCase):
