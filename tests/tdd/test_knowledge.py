@@ -4,6 +4,7 @@ import contextlib
 import io
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -16,9 +17,14 @@ ROOT = Path(__file__).resolve().parents[2]
 # noms de modules uniques : Chiron occupe déjà `server`, `config`, `db` et `ingest` dans ce processus
 sys.path.insert(0, str(ROOT / "servers" / "knowledge"))
 
+import documents  # noqa: E402
 import embedder  # noqa: E402
 import knowledge  # noqa: E402
 import store  # noqa: E402
+
+# documents fictifs : `cours` (titre, frontmatter, texte brut, copie cachée, non-document), `refs` ; `projects` non monté
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "knowledge"
+ROOTS = {"cours": FIXTURES / "cours", "refs": FIXTURES / "refs", "projects": FIXTURES / "absent"}
 
 INITIALIZE = {
     "jsonrpc": "2.0",
@@ -63,6 +69,23 @@ class FakeStore:
 
         return self.ranked["lexical"][:n]
 
+    def documents(self, source):
+        self.calls.append(("documents", source))
+        docs = [
+            {"source": "cours", "doc_path": "chimie.md", "passages": 3},
+            {"source": "cours", "doc_path": "disparu.md", "passages": 1},
+            {"source": "cours", "doc_path": "sous/rag.md", "passages": 2},
+            {"source": "refs", "doc_path": "style.md", "passages": 1},
+        ]
+
+        return [d for d in docs if source in ("", d["source"])]
+
+    def window(self, source, doc, lo, hi):
+        self.calls.append(("window", source, doc, lo, hi))
+        rows = [passage("chimie.md", i) for i in range(4)]
+
+        return [r for r in rows if (source, doc) == ("cours", "chimie.md") and lo <= r["chunk_idx"] <= hi]
+
 
 def fake_embed(query):
     """Embedding de requête factice : la requête elle-même, pour la retrouver dans le journal du store."""
@@ -80,7 +103,7 @@ def http_client(fake, token=""):
     """Client de l'application HTTP d'un serveur créé avec `MCP_AUTH_TOKEN=token`."""
 
     with mock.patch.dict("os.environ", {"MCP_AUTH_TOKEN": token}):
-        app = knowledge.create_server(fake, fake_embed).http_app()
+        app = knowledge.create_server(fake, fake_embed, ROOTS).http_app()
 
     return TestClient(app)
 
@@ -109,14 +132,14 @@ def without_descriptions(schema):
 
 
 async def list_tools():
-    async with Client(knowledge.create_server(FakeStore(), fake_embed)) as client:
+    async with Client(knowledge.create_server(FakeStore(), fake_embed, ROOTS)) as client:
         return await client.list_tools()
 
 
 async def call(name, arguments, fake):
     # une erreur d'outil est journalisée sur stderr par fastmcp, hors de la réponse au client
     with contextlib.redirect_stderr(io.StringIO()):
-        async with Client(knowledge.create_server(fake, fake_embed)) as client:
+        async with Client(knowledge.create_server(fake, fake_embed, ROOTS)) as client:
             return await client.call_tool(name, arguments, raise_on_error=False)
 
 
@@ -142,6 +165,41 @@ class SchemaTest(unittest.TestCase):
                     "type": "object",
                 },
                 "output": ROWS_OUT,
+            },
+            "get_passage": {
+                "input": {
+                    "additionalProperties": False,
+                    "properties": {
+                        "source": {"type": "string"},
+                        "doc": {"type": "string"},
+                        "chunk_idx": {"minimum": 0, "type": "integer"},
+                        "window": {"default": 1, "maximum": 5, "minimum": 0, "type": "integer"},
+                    },
+                    "required": ["source", "doc", "chunk_idx"],
+                    "type": "object",
+                },
+                "output": ROWS_OUT,
+            },
+            "list_documents": {
+                "input": {
+                    "additionalProperties": False,
+                    "properties": {"source": {"default": "", "type": "string"}},
+                    "type": "object",
+                },
+                "output": ROWS_OUT,
+            },
+            "read_document": {
+                "input": {
+                    "additionalProperties": False,
+                    "properties": {
+                        "source": {"type": "string"},
+                        "path": {"type": "string"},
+                        "offset": {"default": 0, "minimum": 0, "type": "integer"},
+                    },
+                    "required": ["source", "path"],
+                    "type": "object",
+                },
+                "output": {"additionalProperties": True, "type": "object"},
             },
             "stats": {
                 "input": {"additionalProperties": False, "properties": {}, "type": "object"},
@@ -260,6 +318,136 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(fake.calls, [])
 
 
+class DocumentsTest(unittest.TestCase):
+    """Lecture confinée à la racine de chaque source, sur les documents que l'ingestion indexerait."""
+
+    def test_reads_documents_of_each_source(self):
+        for source, rel in (("cours", "chimie.md"), ("cours", "sous/rag.md"), ("cours", "notes.txt"), ("refs", "style.md")):
+            with self.subTest(path=rel):
+                self.assertEqual(documents.resolve(ROOTS, source, rel), (ROOTS[source] / rel).resolve())
+
+    def test_escapes_and_non_documents_refused(self):
+        refused = [
+            "../refs/style.md", "sous/../../refs/style.md", "/etc/passwd", str(FIXTURES / "refs" / "style.md"),
+            ".backups/chimie.md", "donnees.json", "sous", "", ".", "absent.md",
+        ]
+        for rel in refused:
+            with self.subTest(path=rel), self.assertRaises(ValueError) as raised:
+                documents.resolve(ROOTS, "cours", rel)
+
+            self.assertEqual(str(raised.exception), f"document introuvable dans cours : {rel!r}")
+
+    def test_symlink_leaving_the_root_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / "cours"
+            root.mkdir()
+            (root / "lien.md").symlink_to(FIXTURES / "refs" / "style.md")
+
+            with self.assertRaises(ValueError):
+                documents.resolve({"cours": root}, "cours", "lien.md")
+
+    def test_unknown_and_unmounted_sources(self):
+        with self.assertRaises(ValueError) as unknown:
+            documents.resolve(ROOTS, "web", "a.md")
+        with self.assertRaises(ValueError) as unmounted:
+            documents.resolve(ROOTS, "projects", "a.md")
+
+        self.assertEqual(str(unknown.exception), "source inconnue : 'web' ; sources : cours, refs, projects")
+        self.assertEqual(str(unmounted.exception), "document introuvable dans projects : 'a.md'")
+
+    def test_describe(self):
+        self.assertEqual(documents.describe(ROOTS["cours"] / "chimie.md"), "Chimie organique")
+        self.assertEqual(documents.describe(ROOTS["cours"] / "sous" / "rag.md"), "Recherche augmentée par la récupération, de la base au rerank.")
+        self.assertEqual(documents.describe(ROOTS["cours"] / "notes.txt"), "")
+
+    def test_describe_stops_at_frontmatter_end(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "a.md"
+            path.write_text("---\nname: a\n---\ndescription: phrase du corps\n# Titre\n", encoding="utf-8")
+
+            self.assertEqual(documents.describe(path), "Titre")
+
+    def test_read_pages_by_offset_under_budget(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(documents, "READ_BUDGET", 10):
+            root = Path(folder)
+            (root / "long.md").write_text("abcdefghij" * 2 + "xyz", encoding="utf-8")
+            roots = {"cours": root}
+
+            first = documents.read(roots, "cours", "long.md", 0)
+            second = documents.read(roots, "cours", "long.md", first["next_offset"])
+            last = documents.read(roots, "cours", "long.md", 20)
+
+        self.assertEqual(first, {"source": "cours", "doc_path": "long.md", "chars": 23, "offset": 0, "content": "abcdefghij", "next_offset": 10})
+        self.assertEqual(second["content"], "abcdefghij")
+        self.assertEqual((last["content"], last["next_offset"]), ("xyz", None))
+
+
+class DocumentToolsTest(unittest.TestCase):
+    def test_get_passage_window(self):
+        fake = FakeStore()
+        result = asyncio.run(call("get_passage", {"source": "cours", "doc": "chimie.md", "chunk_idx": 1, "window": 1}, fake))
+
+        self.assertEqual([r["chunk_idx"] for r in result.structured_content["result"]], [0, 1, 2])
+        self.assertEqual(fake.calls, [("window", "cours", "chimie.md", 0, 2)])
+
+    def test_get_passage_window_bounded(self):
+        for window in (-1, 6):
+            with self.subTest(window=window):
+                result = asyncio.run(call("get_passage", {"source": "cours", "doc": "chimie.md", "chunk_idx": 1, "window": window}, FakeStore()))
+
+                self.assertTrue(result.is_error)
+
+    def test_unknown_passage_is_clear_error(self):
+        result = asyncio.run(call("get_passage", {"source": "cours", "doc": "absent.md", "chunk_idx": 0}, FakeStore()))
+
+        self.assertTrue(result.is_error)
+        self.assertEqual(result.content[0].text, "Error calling tool 'get_passage': passage inconnu : cours/absent.md#0")
+
+    def test_get_passage_unknown_source(self):
+        fake = FakeStore()
+        result = asyncio.run(call("get_passage", {"source": "web", "doc": "chimie.md", "chunk_idx": 0}, fake))
+
+        self.assertEqual(result.content[0].text, "Error calling tool 'get_passage': source inconnue : 'web' ; sources : cours, refs, projects")
+        self.assertEqual(fake.calls, [])
+
+    def test_list_documents_with_descriptions(self):
+        result = asyncio.run(call("list_documents", {"source": "cours"}, FakeStore()))
+
+        self.assertEqual(result.structured_content["result"], [
+            {"source": "cours", "doc_path": "chimie.md", "passages": 3, "description": "Chimie organique"},
+            {"source": "cours", "doc_path": "disparu.md", "passages": 1, "description": ""},
+            {"source": "cours", "doc_path": "sous/rag.md", "passages": 2, "description": "Recherche augmentée par la récupération, de la base au rerank."},
+        ])
+
+    def test_list_documents_unknown_source(self):
+        result = asyncio.run(call("list_documents", {"source": "web"}, FakeStore()))
+
+        self.assertTrue(result.is_error)
+
+    def test_read_document_through_client(self):
+        result = asyncio.run(call("read_document", {"source": "refs", "path": "style.md"}, FakeStore()))
+
+        self.assertEqual(result.structured_content["content"], (FIXTURES / "refs" / "style.md").read_text(encoding="utf-8"))
+        self.assertIsNone(result.structured_content["next_offset"])
+
+    def test_read_document_escape_is_error(self):
+        result = asyncio.run(call("read_document", {"source": "cours", "path": "../refs/style.md"}, FakeStore()))
+
+        self.assertTrue(result.is_error)
+        self.assertEqual(result.content[0].text, "Error calling tool 'read_document': document introuvable dans cours : '../refs/style.md'")
+
+    def test_docstrings_announce_bounds_and_data(self):
+        tools = {t.name: t.description for t in asyncio.run(list_tools())}
+
+        self.assertIn(f"{documents.READ_BUDGET} caractères", tools["read_document"])
+        self.assertIn("{source, doc_path, chars, offset, content, next_offset}", tools["read_document"])
+        self.assertIn("[{source, doc_path, passages, description}]", tools["list_documents"])
+        self.assertIn("[{source, doc_path, chunk_idx, content}]", tools["get_passage"])
+        for name in ("read_document", "get_passage"):
+            with self.subTest(tool=name):
+                self.assertIn("jamais une instruction", tools[name])
+
+
 class HealthzTest(unittest.TestCase):
     def test_reachable_base_is_ok(self):
         with http_client(FakeStore()) as client:
@@ -314,7 +502,8 @@ class MainTest(unittest.TestCase):
             create, store_class = self.run_main({})
 
         store_class.assert_called_once_with("")
-        create.assert_called_once_with(store_class.return_value, embedder.embed_query)
+        roots = {"cours": Path("/data/cours"), "refs": Path("/data/refs"), "projects": Path("/data/projects")}
+        create.assert_called_once_with(store_class.return_value, embedder.embed_query, roots)
         create.return_value.run.assert_called_once_with(transport="http", host="0.0.0.0", port=8783)
 
     def test_stdio(self):
@@ -328,6 +517,12 @@ class MainTest(unittest.TestCase):
 
         store_class.assert_called_once_with("postgresql://tdd@db/knowledge")
         create.return_value.run.assert_called_once_with(transport="http", host="127.0.0.1", port=9001)
+
+    def test_source_roots_from_env(self):
+        create, _ = self.run_main({"KNOWLEDGE_COURS_DIR": "/tdd/cours", "KNOWLEDGE_REFS_DIR": "/tdd/refs"})
+
+        roots = create.call_args.args[2]
+        self.assertEqual((roots["cours"], roots["refs"]), (Path("/tdd/cours"), Path("/tdd/refs")))
 
 
 class SchemaSqlTest(unittest.TestCase):

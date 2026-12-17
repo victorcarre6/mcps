@@ -16,6 +16,13 @@ SOURCES = ("cours", "refs", "projects")
 FILTERS = "(%(source)s = '' OR source = %(source)s) AND (%(doc)s = '' OR doc_path = %(doc)s)"
 
 
+def check_source(source):
+    """ValueError si `source` n'est pas une source connue."""
+
+    if source not in SOURCES:
+        raise ValueError(f"source inconnue : {source!r} ; sources : {', '.join(SOURCES)}")
+
+
 def read_only(conn):
     """Force chaque connexion du pool en transaction read-only (repris de servers/chiron/db.py, `_configure`)."""
 
@@ -78,6 +85,31 @@ class Store:
         params = {"query": query, "n": n, "source": source, "doc": doc}
 
         return self.rows(sql, params)
+
+    def documents(self, source):
+        """Documents indexés : [{source, doc_path, passages}] trié par source puis chemin, filtré par source."""
+
+        sql = f"""
+            SELECT source, doc_path, count(*) AS passages
+            FROM passages
+            WHERE {FILTERS}
+            GROUP BY source, doc_path
+            ORDER BY source, doc_path
+        """
+
+        return self.rows(sql, {"source": source, "doc": ""})
+
+    def window(self, source, doc, lo, hi):
+        """Passages du document de position `lo` à `hi` incluses, dans l'ordre."""
+
+        sql = """
+            SELECT source, doc_path, chunk_idx, content
+            FROM passages
+            WHERE source = %(source)s AND doc_path = %(doc)s AND chunk_idx BETWEEN %(lo)s AND %(hi)s
+            ORDER BY chunk_idx
+        """
+
+        return self.rows(sql, {"source": source, "doc": doc, "lo": lo, "hi": hi})
 
     def rows(self, sql, params):
         """Lignes de `sql` en dicts."""
