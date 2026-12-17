@@ -1,14 +1,14 @@
 # Fiche — knowledge
 
-Statut : cours implémentés et livrés sur Mcphost (port `8783`), sources `refs` et `projects` en attente
+Statut : cours en service sur Mcphost (port `8783`), avec sa propre base depuis le retrait de Chiron (17:12) ; sources `refs` et `projects` en attente
 (question n°3). Usage client : [configuration client](knowledge-client.md). Gabarit : [`_FICHE.md`](_FICHE.md).
 
 ## But
 
 Un seul serveur de connaissance pour les agents : retrouver un passage de cours, une référence
 de travail (guidelines, profil, format de réponse) ou une doc de projet, par une recherche qui
-combine sens (dense) et mots exacts (BM25). Il remplace Chiron (cours, dense seul) et reprend
-l'intention de `refs` (Mnemosyne, archivé), une fois la parité prouvée.
+combine sens (dense) et mots exacts (BM25). Il remplace Chiron (cours, dense seul), retiré
+le 17:12 une fois la parité prouvée, et reprend l'intention de `refs` (Mnemosyne, archivé).
 
 ## Usages
 
@@ -33,7 +33,7 @@ Chiron.
 
 ## Données et logique existantes
 
-- **Chiron** (`servers/chiron/`, en service) : pgvector, embeddings Ollama, ingestion des `.md`/`.txt`
+- **Chiron** (`lab/archive/chiron/serveur/`, archivé) : pgvector, embeddings Ollama, ingestion des `.md`/`.txt`
   avec chemins cachés ignorés et purge des documents absents (L6.1), outils `search_courses`,
   `list_courses`, `get_chunk`, `course_stats`, `/healthz`. Corpus cible : `/srv/nas/Cours` (27 cours).
 - **refs** (`lab/archive/mnemosyne/refs-mcp/server.py`, archivé, éteint) : trois sources montées en
@@ -48,8 +48,8 @@ Chiron.
 
 ## Hôte, transport et port
 
-- Hôte : Mcphost, près de la base de Chiron et du montage NAS.
-- Transport : `http`, pile `deploy/<hôte>/`, à côté de Chiron pendant la phase de parité.
+- Hôte : Mcphost, près de sa base et du montage NAS.
+- Transport : `http`, pile `deploy/<hôte>/` (services `knowledge-db`, `knowledge-mcp`, `knowledge-ingest`).
 - Port : `8783`, déclaré dans `config/servers.toml` (`[servers.knowledge]`), hôte `mcphost`.
 - Auth : jeton bearer `MCP_AUTH_TOKEN` (C6).
 
@@ -60,7 +60,6 @@ Chiron.
 - Ingestion : chemins cachés ignorés, source vide refusée avant toute purge (acquis de L6.1).
 - Réponses bornées : `k` plafonné, fenêtre de voisins plafonnée, budget de caractères annoncé
   dans la docstring de l'outil.
-- Retrait de Chiron seulement après le test de parité (MVP), jamais avant.
 
 ## Boilerplate de départ
 
@@ -97,7 +96,7 @@ documents. Puis un appel client réel sur `/srv/nas/Cours` : `stats` = 27 docume
 
 ## Sources
 
-- `servers/chiron/server.py`, `servers/chiron/ingest.py`, `docs/servers/chiron.md`
+- `lab/archive/chiron/serveur/` (`server.py`, `ingest.py`), `lab/archive/chiron/chiron-client.md`
 - `lab/archive/mnemosyne/refs-mcp/server.py`, `lab/archive/mnemosyne/docker-compose.yml` (montages), `lab/archive/mnemosyne/docs/PROJECT.md`
 - `/srv/nas/boilerplates/rag/GUIDELINES.md`, `rag/ingest/hybrid.py`, `rag/retrieval/hybrid.py`
 - `/srv/nas/boilerplates/agentic/mcp/server_reader.py`

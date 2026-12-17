@@ -12,7 +12,7 @@ from llama_index.core.utils import get_tokenizer
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
-# noms de modules uniques : Chiron occupe déjà `ingest`, `chunking` et `embed` dans ce processus
+# noms de modules uniques : tous les serveurs se chargent à plat dans ce processus
 sys.path.insert(0, str(ROOT / "servers" / "knowledge"))
 
 import embedder  # noqa: E402

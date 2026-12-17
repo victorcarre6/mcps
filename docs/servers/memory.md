@@ -79,8 +79,8 @@ Vérifié par un test `tdd` sur un export fictif (masquage compris) et un appel 
 
 1. **Garder l'idée ?** Rien n'a jamais été ingéré : le besoin est-il réel ? Tranche :
    l'humain.
-2. **Stockage** : ChromaDB (choix archivé, une base de plus) ou pgvector déjà en service pour
-   Chiron, ou le stockage de `knowledge`. Tranche : l'humain, après la question n°1 de `knowledge`.
+2. **Stockage** : ChromaDB (choix archivé, une base de plus) ou pgvector, comme
+   `knowledge`. Tranche : l'humain, après la question n°1 de `knowledge`.
 3. **Modèle d'embedding** : le code archivé dit `mxbai-embed-large` (1024 d), `PROJECT.md` dit
    `nomic-embed-text-v2-moe` (768 d). Tranche : aligner sur le modèle de `knowledge`.
 4. **Fusion avec `knowledge`** : une source `memory` de plus dans `knowledge` plutôt qu'un serveur

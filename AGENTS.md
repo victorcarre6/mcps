@@ -8,9 +8,9 @@ Ce dossier regroupe les serveurs MCP du réseau. Il devient le **monorepo canoni
 |---|---|
 | `README.md` | Disposition, tests et livraison vers les hôtes |
 | `servers/<nom>/` | Code de chaque serveur ; `servers/webcrawler` est un symlink, jamais rsyncé d'ici |
-| `tests/tdd/`, `tests/tnr/` | `make test` (rapides, mockés) ; `make tnr` (non-régression, Docker) |
-| `data/tnr/` | Corpus fictif, échantillon et références gelées (`make tnr-refs` seulement à la main) |
-| `lab/archive/` | Code sorti du dépôt actif, avec `INVENTAIRE.md` (Mnemosyne, `pull.sh`, anciens tests) |
+| `tests/tdd/`, `tests/tnr/` | `make test` (rapides, mockés) ; `make tnr` (non-régression de knowledge, Docker) |
+| `data/tnr/` | Corpus fictif et références gelées (sorties de Chiron, retiré : jamais régénérées) |
+| `lab/archive/` | Code sorti du dépôt actif, avec `INVENTAIRE.md` (Chiron, Mnemosyne, `pull.sh`, anciens tests) |
 | `lab/git/` | Séries de commits préparées (`/prepare-commits`), appliquées par l'humain |
 | `lab/docs/` | Suivi : PROJECT, ROADMAP, QUICK_CATCH, EXPLANATIONS, ELN, HUMAN-TODO, AGENT-TODO |
 | `lab/docs/wiki/` | Wiki OKF du projet (savoir durable sourcé) |
@@ -50,7 +50,7 @@ Après les vérifications et avant la réponse finale, exécuter un `rsync` vers
 
 Dans la réponse finale, indiquer la destination et donner la commande à lancer sur l’hôte pour reconstruire uniquement les services touchés ou activer leurs changements. L’utilisateur lance cette commande. Toute reconstruction ou relance par l’agent requiert une demande distincte. Si le transfert est bloqué ou sans objet, indiquer le motif et le prochain point de reprise.
 
-Webcrawler part vers Crawlhost via `../firecrawl/rsync.sh`. La commande correspondante est `ssh -T crawlhost 'cd ~/stacks/firecrawl && docker compose up -d --no-deps --build mcp'`. Chiron part vers Mcphost par `deploy/rsync.sh` (cible dans `deploy/rsync.local.conf`, ignoré ; dry-run : `deploy/rsync.sh -n --itemize-changes`), qui envoie `deploy/<hôte>/` et `servers/chiron/` sans `.env` ni `servers/webcrawler`. La commande correspondante est `ssh -T mcphost 'cd <destination>/deploy/<hôte> && docker compose --env-file servers.env --env-file .env up -d --no-deps --build chiron-mcp'` (`<destination>` = chemin de `rsync.local.conf`). Toute commande Compose de `deploy/<hôte>/` passe ces deux `--env-file` ; le `.env` de l'hôte, lu en second, ne porte aucune clé de `servers.env` (il primerait). Knowledge part par le même `deploy/rsync.sh` ; ses commandes sont `ssh -T mcphost 'cd <destination>/deploy/<hôte> && docker compose --env-file servers.env --env-file .env --profile ingest run --rm --build knowledge-ingest'` (ingestion, après un changement des cours) puis `ssh -T mcphost 'cd <destination>/deploy/<hôte> && docker compose --env-file servers.env --env-file .env up -d --no-deps --build knowledge-mcp'`. Une modification du suivi à la racine de ce catalogue n’a pas de cible de déploiement dédiée. [Livraison](README.md).
+Webcrawler part vers Crawlhost via `../firecrawl/rsync.sh`. La commande correspondante est `ssh -T crawlhost 'cd ~/stacks/firecrawl && docker compose up -d --no-deps --build mcp'`. Knowledge part vers Mcphost par `deploy/rsync.sh` (cible dans `deploy/rsync.local.conf`, ignoré ; dry-run : `deploy/rsync.sh -n --itemize-changes`), qui envoie `deploy/<hôte>/` et `servers/` sans `.env` ni `servers/webcrawler` (`<destination>` = chemin de `rsync.local.conf`). Toute commande Compose de `deploy/<hôte>/` passe ces deux `--env-file` ; le `.env` de l'hôte, lu en second, ne porte aucune clé de `servers.env` (il primerait). Les commandes sont `ssh -T mcphost 'cd <destination>/deploy/<hôte> && docker compose --env-file servers.env --env-file .env --profile ingest run --rm --build knowledge-ingest'` (ingestion, après un changement des cours) puis `ssh -T mcphost 'cd <destination>/deploy/<hôte> && docker compose --env-file servers.env --env-file .env up -d --no-deps --build knowledge-mcp'`. Une modification du suivi à la racine de ce catalogue n’a pas de cible de déploiement dédiée. [Livraison](README.md).
 
 ## Communication
 

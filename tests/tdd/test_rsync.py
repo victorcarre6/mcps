@@ -29,7 +29,7 @@ class RsyncTest(unittest.TestCase):
         write(self.source / "deploy" / "rsync.local.conf", f"{self.target}/\n")
         write(self.source / "deploy" / "mcphost" / "compose.yaml", "services: {}\n")
         write(self.source / "deploy" / "mcphost" / ".env", "PG_PASSWORD=source\n")
-        write(self.source / "servers" / "chiron" / "server.py", "print()\n")
+        write(self.source / "servers" / "knowledge" / "knowledge.py", "print()\n")
         (self.source / "servers" / "webcrawler").symlink_to("../../firecrawl/mcp")
         for internal in ("lab/docs/ELN.md", "tests/tdd/t.py", "data/tnr/refs.json", ".venv/bin/python", ".outil/etat"):
             write(self.source / internal, "interne\n")
@@ -47,7 +47,7 @@ class RsyncTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual((self.target / "deploy" / "mcphost" / ".env").read_text(), "PG_PASSWORD=hote\n")
         self.assertTrue((self.target / "deploy" / "mcphost" / "compose.yaml").exists())
-        self.assertTrue((self.target / "servers" / "chiron" / "server.py").exists())
+        self.assertTrue((self.target / "servers" / "knowledge" / "knowledge.py").exists())
         self.assertFalse((self.target / "obsolete.py").exists())
         for absent in ("servers/webcrawler", "lab", "tests", "data", ".venv", ".outil", "deploy/rsync.local.conf"):
             with self.subTest(absent=absent):

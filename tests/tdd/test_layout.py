@@ -19,8 +19,8 @@ class LayoutTest(unittest.TestCase):
         self.assertTrue((ROOT / "lab" / "archive" / "pull.sh").exists())
 
     def test_servers_layout(self):
-        self.assertTrue((ROOT / "servers" / "chiron" / "server.py").exists())
-        self.assertFalse((ROOT / "chiron").exists())
+        self.assertTrue((ROOT / "servers" / "knowledge" / "knowledge.py").exists())
+        self.assertFalse((ROOT / "servers" / "chiron" / "server.py").exists())
         self.assertFalse((ROOT / "webcrawler").is_symlink())
 
     def test_webcrawler_links_to_firecrawl(self):
@@ -30,12 +30,12 @@ class LayoutTest(unittest.TestCase):
         self.assertEqual(link.resolve(), (ROOT.parent / "firecrawl" / "mcp").resolve())
 
     @unittest.skipUnless(ARCHIVE.exists(), "lab/ absent")
-    def test_chiron_tests_archived_not_shipped(self):
-        archived = ROOT / "lab" / "archive" / "chiron" / "tests" / "test_chunk.py"
+    def test_chiron_archived(self):
+        inventory = (ROOT / "lab" / "archive" / "INVENTAIRE.md").read_text(encoding="utf-8")
 
-        self.assertTrue(archived.exists())
-        self.assertFalse((ROOT / "servers" / "chiron" / "tests").exists())
-        self.assertIn("chiron/tests/", (ROOT / "lab" / "archive" / "INVENTAIRE.md").read_text(encoding="utf-8"))
+        for name in ("serveur/server.py", "tests/test_chunk.py", "tdd/test_tools.py", "tnr/test_quality.py"):
+            self.assertTrue((ROOT / "lab" / "archive" / "chiron" / name).exists(), name)
+            self.assertIn(f"chiron/{name.split('/')[0]}/", inventory)
 
     @unittest.skipUnless(ARCHIVE.exists(), "lab/ absent")
     def test_mnemosyne_archived(self):
@@ -74,10 +74,10 @@ class LayoutTest(unittest.TestCase):
                 self.assertNotIn("./pull.sh", (ROOT / name).read_text(encoding="utf-8"))
 
     @unittest.skipUnless(DEPLOY.exists(), "deploy/ absent")
-    def test_chiron_activation_matches_mcphost_compose(self):
+    def test_activation_matches_mcphost_compose(self):
         import tomllib
 
-        host = tomllib.loads(CONFIG.read_text(encoding="utf-8"))["servers"]["chiron"]["host"]
+        host = tomllib.loads(CONFIG.read_text(encoding="utf-8"))["servers"]["knowledge"]["host"]
         compose = (DEPLOY / host / "compose.yaml").read_text(encoding="utf-8")
         pattern = r"cd [^ ]+/deploy/<hôte> && docker compose --env-file servers\.env --env-file \.env up -d --no-deps --build ([\w-]+)"
 
@@ -102,23 +102,6 @@ class LayoutTest(unittest.TestCase):
         self.assertIn("Authorization: Bearer", page)
         self.assertIn("https://github.com/victorcarre6/webcrawler/blob/main/mcp/README.md", page)
         self.assertIn("](docs/servers/webcrawler.md)", readme)
-
-    @unittest.skipUnless(CONFIG.exists(), "config/servers.toml absent")
-    def test_chiron_client_page(self):
-        import json
-        import tomllib
-
-        server = tomllib.loads((ROOT / "config" / "servers.toml").read_text(encoding="utf-8"))["servers"]["chiron"]
-        page = (ROOT / "docs" / "servers" / "chiron.md").read_text(encoding="utf-8")
-        snippet = json.loads(re.search(r"```json\n(.*?)```", page, re.S).group(1))
-        entry = snippet["mcpServers"]["chiron"]
-
-        self.assertEqual(entry["type"], "http")
-        self.assertTrue(entry["url"].endswith(f":{server['port']}/mcp"))  # /mcp/ répond 307
-        self.assertEqual(entry["headers"], {"Authorization": "Bearer ${CHIRON_MCP_TOKEN}"})  # variable, jamais une valeur
-        for retired in ("refs", "mnemosyne-refs"):
-            self.assertIn(f"`{retired}`", page)
-        self.assertIn("](docs/servers/chiron.md)", (ROOT / "README.md").read_text(encoding="utf-8"))
 
     @unittest.skipUnless(CONFIG.exists(), "config/servers.toml absent")
     def test_knowledge_client_page(self):
