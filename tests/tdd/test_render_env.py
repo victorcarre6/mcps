@@ -64,7 +64,7 @@ class RenderEnvTest(unittest.TestCase):
 
     def test_committed_mcphost_env_is_up_to_date(self):
         servers = tomllib.loads((ROOT / "config" / "servers.toml").read_text(encoding="utf-8"))["servers"]
-        host = servers["chiron"]["host"]
+        host = servers["knowledge"]["host"]
         committed = (ROOT / "deploy" / host / "servers.env").read_text(encoding="utf-8")
 
         self.assertEqual(committed, render_env.render(servers, host))

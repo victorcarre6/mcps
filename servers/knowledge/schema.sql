@@ -1,8 +1,7 @@
 -- knowledge — schéma des passages : dense (pgvector) + plein texte français (tsvector).
--- Base partagée avec Chiron (sa table reste `chunks`, jamais touchée ici) : aucun service ni volume neuf.
 -- Appliqué par le profil d'ingestion avant chaque passe ; idempotent (IF NOT EXISTS), sans DROP.
 --
--- La dimension vector(768) suit le modèle d'embedding de Chiron (nomic-embed-text-v2-moe) ;
+-- La dimension vector(768) suit le modèle d'embedding (nomic-embed-text-v2-moe) ;
 -- la changer impose de reconstruire la table.
 
 CREATE EXTENSION IF NOT EXISTS vector;

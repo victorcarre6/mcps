@@ -14,7 +14,7 @@ from starlette.testclient import TestClient
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
-# noms de modules uniques : Chiron occupe déjà `server`, `config`, `db` et `ingest` dans ce processus
+# noms de modules uniques : tous les serveurs se chargent à plat dans ce processus
 sys.path.insert(0, str(ROOT / "servers" / "knowledge"))
 
 import documents  # noqa: E402
@@ -526,7 +526,7 @@ class MainTest(unittest.TestCase):
 
 
 class SchemaSqlTest(unittest.TestCase):
-    """schema.sql est rejoué sur la base de Chiron avant chaque ingestion : idempotent, sans toucher `chunks`."""
+    """schema.sql est rejoué avant chaque ingestion : idempotent, sans DROP."""
 
     sql = (ROOT / "servers" / "knowledge" / "schema.sql").read_text(encoding="utf-8")
     statements = [s.strip() for s in re.sub(r"--[^\n]*", "", sql).split(";") if s.strip()]

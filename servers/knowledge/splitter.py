@@ -1,6 +1,6 @@
 """Découpage sémantique des documents, sous un plafond de tokens (repris de servers/chiron/chunking.py).
 
-Même découpage que Chiron : les passages sont comparables un à un pendant la phase de parité.
+Même découpage que Chiron, son prédécesseur : les références de la TNR en viennent.
 Le splitter embedde des groupes de phrases (Ollama) et coupe aux ruptures de sens ; un fragment
 trop long pour le modèle d'embedding est redécoupé en phrases.
 

@@ -9,30 +9,7 @@
 # - [reserved.<nom>] : port réservé d'un futur serveur (fiche docs/servers/<nom>.md), ni rendu ni déployé.
 # Les valeurs ci-dessous sont fictives (IP de documentation 192.0.2.0/24).
 
-# Chiron : recherche sémantique sur les cours
-[servers.chiron]
-host = "hote-a"
-port = 9001
-published = true
-transport = "http"
-source = "servers/chiron"
-compose_service = "chiron-mcp"
-# cours indexés par le profil ingest (montés en lecture seule ; chemins cachés ignorés)
-source_dir = "/chemin/vers/cours"
-# IP de l'hôte d'embeddings (Ollama), déclarée aux conteneurs par extra_hosts
-embed_host_ip = "192.0.2.10"
-
-# base pgvector de Chiron ; `bind` = interface de publication
-[servers.chiron-db]
-host = "hote-a"
-port = 9002
-published = true
-bind = "0.0.0.0"
-source = "servers/chiron"
-compose_service = "chiron-db"
-volume = "projet_volume-pgdata"
-
-# knowledge : recherche hybride sur les cours, dans la base de Chiron (table `passages`)
+# knowledge : recherche hybride sur les cours (table `passages`)
 [servers.knowledge]
 host = "hote-a"
 port = 9011
@@ -44,6 +21,16 @@ compose_service = "knowledge-mcp"
 source_dir = "/chemin/vers/cours"
 # IP de l'hôte d'embeddings (Ollama), déclarée aux conteneurs par extra_hosts
 embed_host_ip = "192.0.2.10"
+
+# base pgvector de knowledge ; `bind` = interface de publication ; le volume se crée avant le premier lancement
+[servers.knowledge-db]
+host = "hote-a"
+port = 9002
+published = true
+bind = "0.0.0.0"
+source = "servers/knowledge"
+compose_service = "knowledge-db"
+volume = "nom-du-volume"
 
 # Webcrawler : déployé par la pile firecrawl (dépôt voisin, qui fait foi) ; ni rendu ni livré d'ici
 [servers.webcrawler]

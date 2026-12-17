@@ -2,8 +2,7 @@
 
 Le pool s'ouvre au premier appel, jamais à l'import ni à la création du serveur. Chaque connexion
 est en transaction read-only : les écritures passent par le profil d'ingestion, pas par le serveur.
-Requêtes figées et paramétrées sur la table `passages` (schema.sql, base partagée avec Chiron,
-dont la table reste `chunks`). Les classements départagent les égalités par (source, doc_path, chunk_idx).
+Requêtes figées et paramétrées sur la table `passages` (schema.sql). Les classements départagent les égalités par (source, doc_path, chunk_idx).
 """
 from functools import cached_property
 

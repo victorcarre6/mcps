@@ -76,17 +76,16 @@ class ServersConfigTest(unittest.TestCase):
     def test_deployed_services_have_entries(self):
         servers = load()
 
-        host = servers["chiron"]["host"]
+        host = servers["knowledge"]["host"]
 
-        # chiron et sa base sur le même hôte, qui a sa pile dans deploy/ ; webcrawler n'est pas publié
-        self.assertEqual(servers["chiron"]["port"], 8782)
-        self.assertEqual((servers["chiron-db"]["host"], servers["chiron-db"]["port"]), (host, 5432))
+        # knowledge et sa base sur le même hôte, qui a sa pile dans deploy/ ; webcrawler n'est pas publié
+        self.assertEqual(servers["knowledge"]["port"], 8783)
+        self.assertEqual((servers["knowledge-db"]["host"], servers["knowledge-db"]["port"]), (host, 5432))
         self.assertTrue((ROOT / "deploy" / host / "compose.yaml").exists())
         self.assertFalse(servers["webcrawler"]["published"])
 
-        # knowledge à côté de Chiron, sur le port réservé par sa fiche (libre sur l'hôte au relevé du 14:12)
-        self.assertEqual((servers["knowledge"]["host"], servers["knowledge"]["port"]), (host, 8783))
-        self.assertEqual(servers["knowledge"]["source_dir"], servers["chiron"]["source_dir"])
+        # Chiron est retiré (17:12)
+        self.assertEqual([name for name in servers if name.startswith("chiron")], [])
 
 
 @unittest.skipUnless((FIRECRAWL / "compose.yaml").exists(), "dépôt firecrawl absent")
