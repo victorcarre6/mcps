@@ -15,6 +15,15 @@ def client():
     return ollama.Client(host=os.environ.get("OLLAMA_BASE_URL", "http://gpuhost:11434"))
 
 
+def embed_query(text):
+    """Embedding d'une requête de recherche."""
+
+    prefix = os.environ.get("EMBED_QUERY_PREFIX", "search_query: ")
+    model = os.environ.get("EMBED_MODEL", "nomic-embed-text-v2-moe")
+
+    return client().embed(model=model, input=[prefix + text], truncate=True)["embeddings"][0]
+
+
 def embed_documents(texts):
     """Embeddings d'un lot de passages du corpus, dans l'ordre de `texts`."""
 

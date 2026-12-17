@@ -2,13 +2,18 @@
 
 Le pool s'ouvre au premier appel, jamais à l'import ni à la création du serveur. Chaque connexion
 est en transaction read-only : les écritures passent par le profil d'ingestion, pas par le serveur.
-Requêtes figées et paramétrées ; table `passages` (schéma en L2.1, base partagée avec Chiron,
-dont la table reste `chunks`).
+Requêtes figées et paramétrées sur la table `passages` (schema.sql, base partagée avec Chiron,
+dont la table reste `chunks`). Les classements départagent les égalités par (source, doc_path, chunk_idx).
 """
 from functools import cached_property
 
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
+
+SOURCES = ("cours", "refs", "projects")
+
+# filtres optionnels : chaîne vide = toutes les sources, tous les documents
+FILTERS = "(%(source)s = '' OR source = %(source)s) AND (%(doc)s = '' OR doc_path = %(doc)s)"
 
 
 def read_only(conn):
@@ -42,8 +47,43 @@ class Store:
             GROUP BY source
             ORDER BY source
         """
-        with self.pool.connection() as conn, conn.cursor(row_factory=dict_row) as cur:
-            cur.execute(sql)
-            rows = cur.fetchall()
+        return self.rows(sql, {})
 
-        return rows
+    def dense(self, vector, n, source, doc):
+        """`n` passages les plus proches de `vector` (distance cosinus), filtrés par source et document."""
+
+        # ponytail: tri exact sur toute la table, l'index HNSW n'est pas utilisé ; il le faudra au-delà de ~100 k passages
+        sql = f"""
+            SELECT source, doc_path, chunk_idx, content
+            FROM passages
+            WHERE {FILTERS}
+            ORDER BY embedding <=> %(vector)s::vector, source, doc_path, chunk_idx
+            LIMIT %(n)s
+        """
+        params = {"vector": str(vector), "n": n, "source": source, "doc": doc}
+
+        return self.rows(sql, params)
+
+    def lexical(self, query, n, source, doc):
+        """`n` passages qui contiennent au moins un terme de `query` (plein texte français), par `ts_rank_cd` décroissant."""
+
+        # termes de la requête reliés par OU : une question longue garde ses passages partiels
+        sql = f"""
+            SELECT source, doc_path, chunk_idx, content
+            FROM passages, to_tsquery('french', replace(plainto_tsquery('french', %(query)s)::text, ' & ', ' | ')) AS q
+            WHERE tsv @@ q AND {FILTERS}
+            ORDER BY ts_rank_cd(tsv, q) DESC, source, doc_path, chunk_idx
+            LIMIT %(n)s
+        """
+        params = {"query": query, "n": n, "source": source, "doc": doc}
+
+        return self.rows(sql, params)
+
+    def rows(self, sql, params):
+        """Lignes de `sql` en dicts."""
+
+        with self.pool.connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(sql, params)
+            result = cur.fetchall()
+
+        return result

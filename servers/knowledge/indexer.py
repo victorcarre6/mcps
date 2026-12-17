@@ -18,8 +18,8 @@ import psycopg
 
 import embedder
 import splitter
+from store import SOURCES
 
-SOURCES = ("cours", "refs", "projects")
 EXTENSIONS = ("*.md", "*.txt")
 # dimension de `vector(768)` dans schema.sql
 DIM = 768

@@ -215,6 +215,16 @@ class EmbedderTest(unittest.TestCase):
         self.assertEqual(vectors, [[1.0], [2.0]])
         fake.embed.assert_called_once_with(model="modele-tdd", input=["doc: a", "doc: b"], truncate=True)
 
+    def test_query_prefix(self):
+        fake = mock.Mock()
+        fake.embed.return_value = {"embeddings": [[3.0]]}
+        env = {"EMBED_MODEL": "modele-tdd", "EMBED_QUERY_PREFIX": "question: "}
+        with mock.patch.dict("os.environ", env), mock.patch.object(embedder, "client", return_value=fake):
+            vector = embedder.embed_query("a")
+
+        self.assertEqual(vector, [3.0])
+        fake.embed.assert_called_once_with(model="modele-tdd", input=["question: a"], truncate=True)
+
 
 if __name__ == "__main__":
     unittest.main()
