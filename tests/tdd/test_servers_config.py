@@ -51,7 +51,8 @@ class ServersConfigTest(unittest.TestCase):
     def test_reserved_ports_cover_future_servers(self):
         reserved = tomllib.loads(CONFIG.read_text(encoding="utf-8"))["reserved"]
         sheets = [p for p in (ROOT / "docs" / "servers").glob("*.md") if p.read_text(encoding="utf-8").startswith("# Fiche — ")]
-        expected = {p.stem for p in sheets} - {"ayn-thor"}  # ayn-thor : stdio local, sans port
+        # ayn-thor : stdio local, sans port ; serveur déployé : sa fiche reste comme trace de conception
+        expected = {p.stem for p in sheets} - {"ayn-thor"} - set(load())
 
         self.assertEqual(set(reserved), expected)
         for name, entry in reserved.items():
@@ -82,6 +83,10 @@ class ServersConfigTest(unittest.TestCase):
         self.assertEqual((servers["chiron-db"]["host"], servers["chiron-db"]["port"]), (host, 5432))
         self.assertTrue((ROOT / "deploy" / host / "compose.yaml").exists())
         self.assertFalse(servers["webcrawler"]["published"])
+
+        # knowledge à côté de Chiron, sur le port réservé par sa fiche (libre sur l'hôte au relevé du 14:12)
+        self.assertEqual((servers["knowledge"]["host"], servers["knowledge"]["port"]), (host, 8783))
+        self.assertEqual(servers["knowledge"]["source_dir"], servers["chiron"]["source_dir"])
 
 
 @unittest.skipUnless((FIRECRAWL / "compose.yaml").exists(), "dépôt firecrawl absent")

@@ -1,6 +1,7 @@
 # Fiche — knowledge
 
-Statut : cadrage, aucune implémentation. Gabarit : [`_FICHE.md`](_FICHE.md).
+Statut : cours implémentés et livrés sur Mcphost (port `8783`), sources `refs` et `projects` en attente
+(question n°3). Usage client : [configuration client](knowledge-client.md). Gabarit : [`_FICHE.md`](_FICHE.md).
 
 ## But
 
@@ -49,7 +50,7 @@ Chiron.
 
 - Hôte : Mcphost, près de la base de Chiron et du montage NAS.
 - Transport : `http`, pile `deploy/<hôte>/`, à côté de Chiron pendant la phase de parité.
-- Port : `8783`, réservé dans `config/servers.toml` (`[reserved.knowledge]`), hôte pressenti `mcphost`.
+- Port : `8783`, déclaré dans `config/servers.toml` (`[servers.knowledge]`), hôte `mcphost`.
 - Auth : jeton bearer `MCP_AUTH_TOKEN` (C6).
 
 ## Garde-fous

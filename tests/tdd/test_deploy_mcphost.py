@@ -24,6 +24,12 @@ MCP_ENV = {"PG_HOST", "PG_PORT", "PG_DB", "PG_USER", "PG_PASSWORD", "OLLAMA_BASE
            "CHIRON_PORT", "MCP_TRANSPORT", "MCP_HTTP_PORT", "MCP_AUTH_TOKEN"}
 INGEST_ENV = {"PG_HOST", "PG_PORT", "PG_DB", "PG_USER", "PG_PASSWORD", "OLLAMA_BASE_URL", "EMBED_MODEL", "SOURCE_PATH"}
 
+# knowledge : base de Chiron par les variables libpq (le mot de passe reste hors de tout DSN rendu)
+KNOWLEDGE = tomllib.loads(CONFIG.read_text(encoding="utf-8"))["servers"]["knowledge"]
+LIBPQ_ENV = {"PGHOST", "PGPORT", "PGDATABASE", "PGUSER", "PGPASSWORD", "OLLAMA_BASE_URL", "EMBED_MODEL"}
+KNOWLEDGE_MCP_ENV = LIBPQ_ENV | {"KNOWLEDGE_COURS_DIR", "MCP_TRANSPORT", "MCP_HTTP_PORT", "MCP_AUTH_TOKEN"}
+KNOWLEDGE_INGEST_ENV = LIBPQ_ENV | {"KNOWLEDGE_SOURCE", "KNOWLEDGE_SOURCE_PATH"}
+
 
 def compose_config(*env_files):
     """`docker compose config` en JSON dans deploy/<hôte>/, avec ces fichiers d'interpolation."""
@@ -87,6 +93,39 @@ class AtlasComposeTest(unittest.TestCase):
         self.assertEqual(set(services["chiron-ingest"]["environment"]), INGEST_ENV)
         self.assertEqual(services["chiron-mcp"]["environment"]["MCP_AUTH_TOKEN"], "")
         self.assertFalse(any("env_file" in s for s in services.values()))
+
+    def test_knowledge_port_from_servers_toml(self):
+        self.assertEqual(self.published("knowledge-mcp"), [("", str(KNOWLEDGE["port"]), 8783)])
+
+    def test_knowledge_reads_chiron_database_without_new_volume(self):
+        services = self.config["services"]
+
+        self.assertEqual(set(self.config["volumes"]), {"chiron-pgdata"})
+        for name, expected in (("knowledge-mcp", KNOWLEDGE_MCP_ENV), ("knowledge-ingest", KNOWLEDGE_INGEST_ENV)):
+            service = services[name]
+            with self.subTest(service=name):
+                self.assertEqual(set(service["environment"]), expected)
+                self.assertEqual(service["environment"]["PGHOST"], "chiron-db")
+                self.assertEqual(service["environment"]["PGPASSWORD"], services["chiron-mcp"]["environment"]["PG_PASSWORD"])
+                self.assertEqual(service["depends_on"]["chiron-db"]["condition"], "service_healthy")
+        self.assertEqual(services["knowledge-ingest"]["profiles"], ["ingest"])
+
+    def test_knowledge_mounts_courses_read_only_at_same_path(self):
+        # même cible au serveur et à l'ingestion : les chemins indexés se relisent par read_document
+        for name in ("knowledge-mcp", "knowledge-ingest"):
+            service = self.config["services"][name]
+            mounts = [(v["source"], v["target"], v.get("read_only")) for v in service["volumes"]]
+            with self.subTest(service=name):
+                self.assertEqual(mounts, [(KNOWLEDGE["source_dir"], "/data/cours", True)])
+        self.assertEqual(self.config["services"]["knowledge-mcp"]["environment"]["KNOWLEDGE_COURS_DIR"], "/data/cours")
+        self.assertEqual(self.config["services"]["knowledge-ingest"]["environment"]["KNOWLEDGE_SOURCE_PATH"], "/data/cours")
+
+    def test_knowledge_embedding_host_resolvable(self):
+        for name in ("knowledge-mcp", "knowledge-ingest"):
+            service = self.config["services"][name]
+            embed_host = urlparse(service["environment"]["OLLAMA_BASE_URL"]).hostname
+            with self.subTest(service=name):
+                self.assertEqual(service["extra_hosts"], [f"{embed_host}={KNOWLEDGE['embed_host_ip']}"])
 
     def test_missing_servers_env_fails(self):
         result = compose_config(self.env)

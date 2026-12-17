@@ -32,6 +32,19 @@ source = "servers/chiron"
 compose_service = "chiron-db"
 volume = "projet_volume-pgdata"
 
+# knowledge : recherche hybride sur les cours, dans la base de Chiron (table `passages`)
+[servers.knowledge]
+host = "hote-a"
+port = 9011
+published = true
+transport = "http"
+source = "servers/knowledge"
+compose_service = "knowledge-mcp"
+# cours indexés par le profil ingest et relus par read_document (montés en lecture seule)
+source_dir = "/chemin/vers/cours"
+# IP de l'hôte d'embeddings (Ollama), déclarée aux conteneurs par extra_hosts
+embed_host_ip = "192.0.2.10"
+
 # Webcrawler : déployé par la pile firecrawl (dépôt voisin, qui fait foi) ; ni rendu ni livré d'ici
 [servers.webcrawler]
 host = "hote-b"
@@ -44,10 +57,6 @@ gateway_port = 9004
 gateway_path = "/mcp"
 
 # ports réservés des futurs serveurs (une table par fiche de docs/servers/)
-[reserved.knowledge]
-host = "hote-a"
-port = 9011
-
 [reserved.memory]
 host = "hote-a"
 port = 9012

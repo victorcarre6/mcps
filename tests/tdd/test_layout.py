@@ -120,6 +120,22 @@ class LayoutTest(unittest.TestCase):
             self.assertIn(f"`{retired}`", page)
         self.assertIn("](docs/servers/chiron.md)", (ROOT / "README.md").read_text(encoding="utf-8"))
 
+    @unittest.skipUnless(CONFIG.exists(), "config/servers.toml absent")
+    def test_knowledge_client_page(self):
+        import json
+        import tomllib
+
+        server = tomllib.loads(CONFIG.read_text(encoding="utf-8"))["servers"]["knowledge"]
+        page = (ROOT / "docs" / "servers" / "knowledge-client.md").read_text(encoding="utf-8")
+        snippet = json.loads(re.search(r"```json\n(.*?)```", page, re.S).group(1))
+        entry = snippet["mcpServers"]["knowledge"]
+
+        self.assertEqual(entry["type"], "http")
+        self.assertTrue(entry["url"].endswith(f":{server['port']}/mcp"))
+        self.assertEqual(entry["headers"], {"Authorization": "Bearer ${KNOWLEDGE_MCP_TOKEN}"})
+        self.assertIn("](docs/servers/knowledge-client.md)", (ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertIn("](knowledge-client.md)", (ROOT / "docs" / "servers" / "knowledge.md").read_text(encoding="utf-8"))
+
     def test_server_sheets_follow_template(self):
         servers_doc = ROOT / "docs" / "servers"
         headings = lambda path: re.findall(r"^## (.+)$", path.read_text(encoding="utf-8"), re.M)
