@@ -72,14 +72,44 @@ class Store:
         return self.rows(sql, params)
 
     def lexical(self, query, n, source, doc):
-        """`n` passages qui contiennent au moins un terme de `query` (plein texte français), par `ts_rank_cd` décroissant."""
+        """
+        `n` passages qui contiennent au moins un terme de `query` (plein texte français), par score BM25 décroissant.
+
+        BM25 (k1 = 1,2, b = 0,75) sur les passages filtrés : un terme rare pèse plus qu'un terme répété partout,
+        et un passage long n'est pas favorisé par sa seule longueur. Longueur d'un passage = nombre de lexèmes
+        distincts de sa `tsvector`.
+        """
 
         # termes de la requête reliés par OU : une question longue garde ses passages partiels
         sql = f"""
-            SELECT source, doc_path, chunk_idx, content
-            FROM passages, to_tsquery('french', replace(plainto_tsquery('french', %(query)s)::text, ' & ', ' | ')) AS q
-            WHERE tsv @@ q AND {FILTERS}
-            ORDER BY ts_rank_cd(tsv, q) DESC, source, doc_path, chunk_idx
+            WITH q AS (
+                SELECT to_tsquery('french', replace(plainto_tsquery('french', %(query)s)::text, ' & ', ' | ')) AS tsq,
+                       tsvector_to_array(to_tsvector('french', %(query)s)) AS lexemes
+            ),
+            scope AS (
+                SELECT id, source, doc_path, chunk_idx, content, tsv FROM passages WHERE {FILTERS}
+            ),
+            corpus AS (
+                SELECT count(*) AS n, avg(length(tsv)) AS avgdl FROM scope
+            ),
+            hits AS (
+                SELECT s.id, t.lexeme, cardinality(t.positions) AS tf, length(s.tsv) AS dl
+                FROM scope s, q, unnest(s.tsv) AS t
+                WHERE s.tsv @@ q.tsq AND t.lexeme = ANY(q.lexemes)
+            ),
+            df AS (
+                SELECT lexeme, count(*) AS df FROM hits GROUP BY lexeme
+            ),
+            bm25 AS (
+                SELECT h.id,
+                       sum(ln(1 + (c.n - df.df + 0.5) / (df.df + 0.5))
+                           * h.tf * 2.2 / (h.tf + 1.2 * (0.25 + 0.75 * h.dl / c.avgdl))) AS score
+                FROM hits h JOIN df USING (lexeme) CROSS JOIN corpus c
+                GROUP BY h.id
+            )
+            SELECT s.source, s.doc_path, s.chunk_idx, s.content
+            FROM bm25 b JOIN scope s USING (id)
+            ORDER BY b.score DESC, s.source, s.doc_path, s.chunk_idx
             LIMIT %(n)s
         """
         params = {"query": query, "n": n, "source": source, "doc": doc}
